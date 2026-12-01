@@ -63,11 +63,12 @@ nav .btn{padding:11px 24px;font-size:.72rem}
 .hero h1 em{font-style:italic;color:var(--rose)}
 .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:470px;margin-bottom:36px}
 .hero>*{min-width:0}
-.hero .meta{flex-wrap:wrap}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero .meta{display:flex;gap:36px;margin-top:54px;padding-top:28px;border-top:1px solid var(--line);max-width:470px}
-.hero .meta b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500}
-.hero .meta span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:54px;padding-top:28px;border-top:1px solid var(--line);max-width:470px}
+.hero .meta>div{padding:0 22px;border-left:1px solid var(--line)}
+.hero .meta>div:first-child{padding-left:0;border-left:0}
+.hero .meta b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,5.4vw,2rem);font-weight:500;line-height:1.1;white-space:nowrap}
+.hero .meta span{display:block;margin-top:6px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .hero-img{position:relative;aspect-ratio:1/1.02;max-height:680px}
 .hero-img .main{position:absolute;inset:0 0 0 8%;border-radius:999px 999px 18px 18px / 46% 46% 18px 18px;overflow:hidden;background:var(--blush)}
 /* Skiltbildet er liggende – utsnittet er satt så hele logoen på veggen vises */
@@ -226,7 +227,8 @@ footer .soc a:hover{color:var(--rose)}
   .card .r{font-size:.6rem}
   .card .r b{font-size:1.5rem}
   .products{grid-template-columns:1fr}
-  .hero .meta{gap:22px}
+  .hero .meta{grid-template-columns:repeat(3,1fr)}
+  .hero .meta>div{padding:0 14px}
   .contact .info{padding:44px 28px}
   .mbook{display:block;position:fixed;bottom:16px;left:16px;right:16px;z-index:60;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.2)}
   footer{padding-bottom:100px}
