@@ -213,7 +213,10 @@ body.tp-open{overflow:hidden}
 #cart .q{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px}
 #cart .q button{background:none;border:0;width:28px;height:28px;cursor:pointer;font-size:1rem;color:var(--ink)}
 #cart .q span{min-width:18px;text-align:center;font-size:.85rem}
-#cart .rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.75rem;text-decoration:underline}
+#cart .rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.3rem;line-height:1;width:30px;height:30px;border-radius:50%;flex:none;transition:.2s}
+#cart .rm:hover{background:var(--sand);color:var(--ink)}
+#cart .clr{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.78rem;text-decoration:underline;cursor:pointer}
+#cart .clr[data-sure]{color:#c0574a}
 #cart .empty{text-align:center;color:var(--muted);padding:60px 0}
 #cart .cf{border-top:1px solid var(--line);padding:18px 24px 24px;background:#fff}
 #cart .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.35rem;margin-bottom:4px}
@@ -617,7 +620,6 @@ footer .soc a:hover{color:var(--rose)}
   </div>
 </div>
 
-<a class="btn mbook" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Bestill time</a>
 
 <script>
 /* PIN-gate: koden lagres kun som SHA-256-hash */
@@ -779,7 +781,8 @@ document.querySelectorAll('.cat').forEach(function(c){
   var step='cart';
   function line(i){
     var x='<div class="it"><img src="'+i.img+'" alt=""><div class="n">'+i.n+'<small>'+(i.t==='p'?kr(i.p):(i.p?(i.fra?'fra ':'')+kr(i.p)+' · betales i salongen':'Pris i salong'))+'</small></div>';
-    x+=i.t==='p'?'<div class="q"><button data-q="-1" data-k="'+i.k+'" aria-label="Færre">−</button><span>'+i.q+'</span><button data-q="1" data-k="'+i.k+'" aria-label="Flere">+</button></div>':'<button class="rm" data-rm="'+i.k+'">Fjern</button>';
+    x+=i.t==='p'?'<div class="q"><button data-q="-1" data-k="'+i.k+'" aria-label="Færre">−</button><span>'+i.q+'</span><button data-q="1" data-k="'+i.k+'" aria-label="Flere">+</button></div>':'';
+    x+='<button class="rm" data-rm="'+i.k+'" aria-label="Fjern '+i.n+'" title="Fjern">&times;</button>';
     return x+'</div>';
   }
   function render(){
@@ -791,7 +794,7 @@ document.querySelectorAll('.cat').forEach(function(c){
       var f='';
       if(P.length)f+='<div class="tot"><span>Produkter</span><span>'+kr(prodSum())+'</span></div><div class="sub">Frakt velges i kassen. Gratis henting i salongen.</div><button class="btn" data-go="checkout">Til kassen</button>';
       if(B.length)f+=(P.length?'':'<div class="sub">Behandlinger betales i salongen.</div>')+'<button class="btn'+(P.length?' ghost':'')+'" data-go="book">Velg tid for '+(B.length>1?B.length+' behandlinger':'behandling')+'</button>';
-      foot.innerHTML=f+'<div class="demo">Demo – ingen bestilling sendes.</div>';
+      foot.innerHTML=f+'<button class="clr" data-clear>Tøm handlekurven</button><div class="demo">Demo – ingen bestilling sendes.</div>';
     } else if(step==='checkout'){
       title.textContent='Kassen';
       body.innerHTML='<form id="co"><label>Navn<input type="text" name="n" required autocomplete="name"></label><label>E-post<input type="email" name="e" required autocomplete="email"></label><label>Mobil<input type="tel" name="t" required autocomplete="tel"></label>'+
@@ -810,9 +813,10 @@ document.querySelectorAll('.cat').forEach(function(c){
   function closeCart(){el.classList.remove('open');el.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');}
   btn.addEventListener('click',openCart);
   el.addEventListener('click',function(e){
-    var t=e.target.closest('[data-close],[data-q],[data-rm],[data-go]');if(!t)return;
+    var t=e.target.closest('[data-close],[data-q],[data-rm],[data-go],[data-clear]');if(!t)return;
     if(t.hasAttribute('data-close')){closeCart();return;}
     if(t.dataset.q){var it=find(t.dataset.k);it.q+=+t.dataset.q;if(it.q<1)cart.splice(cart.indexOf(it),1);save();updBadge();render();return;}
+    if(t.hasAttribute('data-clear')){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Trykk igjen for å tømme';setTimeout(function(){if(t.isConnected){delete t.dataset.sure;t.textContent='Tøm handlekurven'}},2500);return;}cart=[];save();updBadge();render();return;}
     if(t.dataset.rm){cart.splice(cart.indexOf(find(t.dataset.rm)),1);save();updBadge();render();return;}
     var g=t.dataset.go;
     if(g==='pay'){var f=document.getElementById('co');if(!f.reportValidity())return;window._elName=f.n.value;var keepB=treats();cart=keepB;save();updBadge();step='done';render();return;}
