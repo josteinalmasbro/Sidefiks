@@ -477,10 +477,11 @@ footer .soc a:hover{color:var(--rose)}
 <script>
 /* PIN-gate: koden lagres kun som SHA-256-hash */
 (function(){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   var HASH='03282df671db5c706acb6054bc0af2af9987b5a80a33c73bd6a102f6b230df6d';
   var KEY='eurolash_ok', LEN=8;
   var gate=document.getElementById('gate'), wrap=document.getElementById('pins'), msg=document.getElementById('msg');
-  function unlock(){gate.remove();document.body.classList.remove('locked');}
+  function unlock(){if(document.activeElement)document.activeElement.blur();gate.remove();document.body.classList.remove('locked');window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},80);}
   try{if(sessionStorage.getItem(KEY)===HASH){unlock();return;}}catch(e){}
   var inputs=[];
   for(var i=0;i<LEN;i++){var el=document.createElement('input');el.type='tel';el.inputMode='numeric';el.maxLength=1;el.setAttribute('aria-label','Siffer '+(i+1));wrap.appendChild(el);inputs.push(el);}
@@ -505,7 +506,7 @@ footer .soc a:hover{color:var(--rose)}
   var TIMMA_EMBED_URL=''; // tom = https://timma.no/salong/eurolash-trondheim
   var url=TIMMA_EMBED_URL||'https://timma.no/salong/eurolash-trondheim';
   var inline=document.getElementById('timma-inline'), bm=document.getElementById('bm'), fr=document.getElementById('bm-frame');
-  inline.src=url;
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){inline.src=url;o.disconnect();}},{rootMargin:'300px'}).observe(inline);
   document.querySelectorAll('.tm-tab').forEach(function(a){a.href=url});
   function open(){if(!fr.getAttribute('src'))fr.src=url;bm.classList.add('open');document.body.classList.add('bm-open');}
   function close(){bm.classList.remove('open');document.body.classList.remove('bm-open');}
