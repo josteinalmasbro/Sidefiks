@@ -314,6 +314,14 @@ footer .soc a:hover{color:var(--rose)}
 }
 @media (max-width:600px){
   .logo img{height:44px}
+  .hero{padding-top:134px;gap:26px}
+  .hero-img{order:-1;aspect-ratio:16/10;max-width:none;margin:0}
+  .hero-img .main{inset:0;border-radius:22px}
+  .hero-img .main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(252,246,243,.35));pointer-events:none}
+  .hero-img .main img{object-position:45% 30%}
+  .hero-img .badge{display:none}
+  .hero h1{margin:12px 0 16px}
+  .hero p.lead{margin-bottom:26px}
   .cats{gap:18px}
   .cat .ci{aspect-ratio:auto;height:175px}
   .cat .ci .lbl{top:12px;left:12px}
