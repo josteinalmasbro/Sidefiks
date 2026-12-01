@@ -31,7 +31,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing
 /* ---------- PIN-gate ---------- */
 #gate{position:fixed;inset:0;z-index:100;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate .box{text-align:center;max-width:380px;width:100%}
-#gate h1{font-size:2.6rem;margin:10px 0 6px}
+#gate h1{margin:22px 0 14px;line-height:0}
+#gate h1 img{width:220px;max-width:70%;margin:0 auto}
 #gate p{color:var(--muted);font-size:.95rem;margin-bottom:28px}
 .pins{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
 .pins input{width:38px;height:50px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;font:500 1.3rem var(--sans);color:var(--ink);outline:none;transition:.2s}
@@ -46,8 +47,8 @@ body.locked main,body.locked header,body.locked footer{visibility:hidden}
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
 header.solid{background:rgba(252,246,243,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{font-family:var(--serif);font-size:1.7rem;font-weight:600;text-decoration:none;letter-spacing:.04em}
-.logo small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose);font-weight:400;margin-top:-2px}
+.logo{display:block;text-decoration:none;line-height:0}
+.logo img{height:54px;width:auto}
 nav ul{display:flex;gap:34px;list-style:none;align-items:center}
 nav a{text-decoration:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
 nav a:not(.btn):hover{color:var(--rose)}
@@ -65,10 +66,11 @@ nav .btn{padding:11px 24px;font-size:.72rem}
 .hero .meta{display:flex;gap:36px;margin-top:54px;padding-top:28px;border-top:1px solid var(--line);max-width:470px}
 .hero .meta b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500}
 .hero .meta span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hero-img{position:relative;height:min(78vh,680px)}
-.hero-img .main{position:absolute;inset:0 0 0 12%;border-radius:220px 220px 14px 14px;overflow:hidden;background:var(--blush)}
-.hero-img .main img{width:100%;height:100%;object-fit:cover}
-.hero-img .badge{position:absolute;left:0;bottom:12%;background:#fff;padding:20px 24px;border-radius:14px;box-shadow:0 20px 50px rgba(43,33,30,.12);max-width:230px}
+.hero-img{position:relative;aspect-ratio:1/1.02;max-height:680px}
+.hero-img .main{position:absolute;inset:0 0 0 8%;border-radius:999px 999px 18px 18px / 46% 46% 18px 18px;overflow:hidden;background:var(--blush)}
+/* Skiltbildet er liggende – utsnittet er satt så hele logoen på veggen vises */
+.hero-img .main img{width:100%;height:100%;object-fit:cover;object-position:43% 28%}
+.hero-img .badge{position:absolute;left:0;bottom:-26px;background:#fff;padding:20px 24px;border-radius:14px;box-shadow:0 20px 50px rgba(43,33,30,.12);max-width:230px}
 .hero-img .badge .eyebrow{font-size:.62rem}
 .hero-img .badge p{font-family:var(--serif);font-size:1.25rem;line-height:1.25;margin-top:6px}
 
@@ -132,7 +134,7 @@ section{padding:120px 0}
 .gift .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .gift .btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
 .card{aspect-ratio:1.6/1;border-radius:16px;background:linear-gradient(135deg,#e9cfc4,#b9826f);padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-4deg)}
-.card .l{font-family:var(--serif);font-size:1.8rem;font-weight:600}
+.card .l img{height:64px;width:auto}
 .card .r{display:flex;justify-content:space-between;align-items:flex-end;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .card .r b{font-family:var(--serif);font-size:2.2rem;letter-spacing:0;font-weight:500}
 
@@ -141,6 +143,10 @@ section{padding:120px 0}
 .insta a{aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--blush);position:relative}
 .insta img{width:100%;height:100%;object-fit:cover;transition:.4s}
 .insta a:hover img{transform:scale(1.05);opacity:.85}
+#ig-feed{display:none}
+.ig-live #ig-feed{display:block}
+.ig-live #ig-fallback{display:none}
+.ig-follow{text-align:center;margin-top:36px}
 
 /* Kontakt */
 .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:0;border-radius:20px;overflow:hidden;background:#fff}
@@ -173,7 +179,7 @@ footer .soc a:hover{color:var(--rose)}
   nav ul a:not(.btn){display:block;padding:16px 0}
   .burger{display:block}
   .hero{grid-template-columns:1fr;gap:40px;padding-top:110px;min-height:auto;padding-bottom:40px}
-  .hero-img{height:480px}
+  .hero-img{max-width:520px;width:100%;margin:0 auto 26px}
   .cats{grid-template-columns:1fr;max-width:560px;margin:0 auto}
   .products{grid-template-columns:1fr 1fr}
   .about-grid,.gift,.contact{grid-template-columns:1fr}
@@ -183,6 +189,7 @@ footer .soc a:hover{color:var(--rose)}
   section{padding:84px 0}
 }
 @media (max-width:600px){
+  .logo img{height:44px}
   .products{grid-template-columns:1fr}
   .hero .meta{gap:22px}
   .contact .info{padding:44px 28px}
@@ -197,7 +204,7 @@ footer .soc a:hover{color:var(--rose)}
 <div id="gate">
   <div class="box">
     <div class="eyebrow">Forslag · Ny nettside</div>
-    <h1>EuroLash</h1>
+    <h1><img src="img/eurolash-logo.png" alt="EuroLash Trondheim"></h1>
     <p>Skriv inn den 8-sifrede koden for å se forslaget.</p>
     <form id="pinform" autocomplete="off">
       <div class="pins" id="pins"></div>
@@ -208,7 +215,7 @@ footer .soc a:hover{color:var(--rose)}
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="logo">EuroLash<small>Trondheim · Lash &amp; Brow</small></a>
+    <a href="#" class="logo"><img src="img/eurolash-logo.png" alt="EuroLash Trondheim"></a>
     <nav>
       <button class="burger" aria-label="Meny" id="burger"><span></span><span></span><span></span></button>
       <ul id="menu">
@@ -356,26 +363,34 @@ footer .soc a:hover{color:var(--rose)}
         <a class="btn" href="https://eurolash-trondheim.no/gavekort/" target="_blank" rel="noopener">Kjøp gavekort</a>
       </div>
       <div class="card">
-        <div class="l">EuroLash</div>
+        <div class="l"><img src="img/eurolash-logo.png" alt="EuroLash"></div>
         <div class="r"><span>Gavekort · Trondheim</span><b>♡</b></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Instagram ===== -->
-<section style="padding-top:0">
+<!-- ===== Instagram =====
+     Feeden hentes automatisk fra Instagram via Behold.so.
+     Når feeden er opprettet hos Behold: lim inn feed-ID-en i BEHOLD_FEED_ID nederst i fila.
+     Til da vises reservebildene under. -->
+<section id="instagram" style="padding-top:0">
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:40px">
       <div class="eyebrow">@eurolash.trd</div>
       <h2>Følg oss på Instagram</h2>
+      <p>Siste bilder og videoer fra salongen.</p>
     </div>
-    <div class="insta reveal">
-      <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/client.jpg" alt=""></a>
-      <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Euro-lash.jpg" alt=""></a>
-      <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Eurolash-salong.jpg" alt=""></a>
-      <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Produkter.jpg" alt=""></a>
+    <div class="reveal">
+      <div id="ig-feed"></div>
+      <div class="insta" id="ig-fallback">
+        <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/client.jpg" alt=""></a>
+        <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Euro-lash.jpg" alt=""></a>
+        <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Eurolash-salong.jpg" alt=""></a>
+        <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/06/Produkter.jpg" alt=""></a>
+      </div>
     </div>
+    <div class="ig-follow"><a class="btn ghost" href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener">Følg @eurolash.trd</a></div>
   </div>
 </section>
 
@@ -401,7 +416,7 @@ footer .soc a:hover{color:var(--rose)}
 </main>
 
 <footer>
-  <a href="#" class="logo">EuroLash<small>Trondheim · Lash &amp; Brow</small></a>
+  <a href="#" class="logo"><img src="img/eurolash-logo.png" alt="EuroLash Trondheim" style="height:84px;margin:0 auto"></a>
   <div class="soc">
     <a href="https://www.instagram.com/eurolash.trd/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.facebook.com/Eurolash-115213890180321/" target="_blank" rel="noopener">Facebook</a>
@@ -436,6 +451,16 @@ footer .soc a:hover{color:var(--rose)}
     el.addEventListener('paste',function(e){e.preventDefault();var d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,LEN);d.split('').forEach(function(c,j){inputs[j].value=c});inputs[Math.min(d.length,LEN-1)].focus();check();});
   });
   document.getElementById('pinform').addEventListener('submit',function(e){e.preventDefault();check();});
+})();
+
+/* Instagram-feed via Behold.so – lim inn feed-ID fra Behold-dashbordet */
+(function(){
+  var BEHOLD_FEED_ID=''; // f.eks. 'AbCdEf123456'
+  if(!BEHOLD_FEED_ID)return;
+  var w=document.createElement('behold-widget');w.setAttribute('feed-id',BEHOLD_FEED_ID);
+  document.getElementById('ig-feed').appendChild(w);
+  var sc=document.createElement('script');sc.type='module';sc.src='https://w.behold.so/widget.js';document.head.appendChild(sc);
+  document.getElementById('instagram').classList.add('ig-live');
 })();
 
 /* Skjul bilder som ikke laster (gradient vises i stedet) */
