@@ -23,6 +23,14 @@
     {
       "source": "/hockey/",
       "destination": "/hockey/index.html"
+    },
+    {
+      "source": "/deli",
+      "destination": "/deli/index.html"
+    },
+    {
+      "source": "/deli/",
+      "destination": "/deli/index.html"
     }
   ]
 }
