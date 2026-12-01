@@ -137,16 +137,74 @@ section{padding:120px 0;scroll-margin-top:-80px}
 .timeline b{font-family:var(--serif);font-size:1.6rem;font-weight:500;display:block}
 .timeline span{font-size:.85rem;color:var(--muted)}
 
-/* Produkter */
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.prod{background:#fff;border-radius:16px;overflow:hidden;transition:.3s}
-.prod:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(43,33,30,.08)}
-.prod .pi{aspect-ratio:1/1;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:36px}
-.prod .pi img{max-height:100%;object-fit:contain}
-.prod .pt{padding:24px 26px 28px}
-.prod h3{font-size:1.5rem;margin-bottom:6px}
-.prod p{font-size:.92rem;color:var(--muted)}
-
+/* Nettbutikk (demo) */
+.shop-note{display:inline-block;margin-top:14px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);border:1px solid var(--blush);border-radius:99px;padding:5px 14px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:0 auto}
+.prod{display:flex;align-items:center;gap:18px;background:#fff;border-radius:16px;padding:16px 18px;transition:box-shadow .3s}
+.prod:hover{box-shadow:0 16px 36px rgba(43,33,30,.07)}
+.prod .pi{width:72px;height:72px;flex:none;border-radius:14px;background:var(--sand);display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+.prod .pi img{max-width:100%;max-height:100%;object-fit:contain}
+.prod .pi.gc{background:linear-gradient(135deg,#e9cfc4,#b9826f);padding:12px}
+.prod .pt{flex:1;min-width:0}
+.prod h3{font-size:1.3rem;margin-bottom:2px}
+.prod p{font-size:.86rem;color:var(--muted);line-height:1.45}
+.prod .pp{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.prod .pr{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.prod select{font:inherit;font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:5px 10px;background:#fff;color:var(--ink)}
+.add{border:1px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:99px;padding:7px 14px;font:500 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.25s;white-space:nowrap}
+.add:hover{background:var(--rose);border-color:var(--rose)}
+.add.ok{background:var(--rose);border-color:var(--rose)}
+/* Behandlinger: pris + legg til */
+.cat li .tx{flex:1}
+.cat li .tp{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.cat li .tp em{font-style:normal;font-size:.8rem;color:var(--ink);white-space:nowrap}
+.cat li .tadd{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
+.cat li .tadd:hover,.cat li .tadd.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Handlekurv */
+.cartbtn{position:relative;background:none;border:0;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-left:6px}
+.cartbtn svg{width:24px;height:24px}
+.cartbtn b{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--rose);color:#fff;font:500 .66rem/18px var(--sans);text-align:center;transform:scale(0);transition:transform .25s}
+.cartbtn b.has{transform:scale(1)}
+.cartbtn.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.navr{display:flex;align-items:center;gap:4px}
+#cart{position:fixed;inset:0;z-index:95;pointer-events:none}
+#cart .sh{position:absolute;inset:0;background:rgba(43,33,30,.45);opacity:0;transition:opacity .3s}
+#cart .pn{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s ease;box-shadow:-20px 0 60px rgba(0,0,0,.15)}
+#cart.open{pointer-events:auto}
+#cart.open .sh{opacity:1}
+#cart.open .pn{transform:none}
+#cart .ch{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+#cart .ch h3{font-size:1.7rem}
+#cart .ch button{background:none;border:0;font-size:1.8rem;cursor:pointer;line-height:1;color:var(--ink)}
+#cart .cb{flex:1;overflow:auto;padding:8px 24px 20px}
+#cart .grp{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:18px 0 6px}
+#cart .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#cart .it img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--sand);flex:none}
+#cart .it .n{flex:1;font-size:.92rem;line-height:1.3}
+#cart .it .n small{display:block;color:var(--muted);font-size:.78rem}
+#cart .q{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+#cart .q button{background:none;border:0;width:28px;height:28px;cursor:pointer;font-size:1rem;color:var(--ink)}
+#cart .q span{min-width:18px;text-align:center;font-size:.85rem}
+#cart .rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.75rem;text-decoration:underline}
+#cart .empty{text-align:center;color:var(--muted);padding:60px 0}
+#cart .cf{border-top:1px solid var(--line);padding:18px 24px 24px;background:#fff}
+#cart .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.35rem;margin-bottom:4px}
+#cart .sub{font-size:.78rem;color:var(--muted);margin-bottom:14px}
+#cart .cf .btn{display:block;width:100%;text-align:center;margin-top:8px;cursor:pointer}
+#cart form{display:grid;gap:12px;margin-top:10px}
+#cart label{font-size:.78rem;color:var(--muted);display:grid;gap:4px}
+#cart input[type=text],#cart input[type=email],#cart input[type=tel]{font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+#cart .opt{display:flex;gap:8px;flex-wrap:wrap}
+#cart .opt label{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:.85rem;cursor:pointer;background:#fff}
+#cart .opt input{accent-color:var(--rose)}
+#cart .done{text-align:center;padding:40px 6px}
+#cart .done h4{font-family:var(--serif);font-size:2rem;font-weight:500;margin:8px 0 10px}
+#cart .done p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+#cart .demo{font-size:.72rem;color:var(--muted);text-align:center;margin-top:10px}
+#bm .chosen{padding:10px 18px;background:var(--cream);border-bottom:1px solid var(--line);font-size:.85rem}
+#bm .chosen b{font-weight:500}
+body.cart-open{overflow:hidden}
 /* Gavekort */
 .gift{background:var(--ink);color:var(--cream);border-radius:24px;padding:80px 70px;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
 .gift h2{font-size:clamp(2.3rem,4vw,3.3rem);margin:14px 0 18px}
@@ -206,6 +264,8 @@ footer .soc a:hover{color:var(--rose)}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
+  .products{grid-template-columns:1fr}
+  .cartbtn{order:-1;margin:0 6px 0 0}
   nav ul{position:fixed;inset:118px 0 auto 0;background:var(--cream);flex-direction:column;gap:0;padding:10px 24px 30px;box-shadow:0 20px 30px rgba(0,0,0,.06);transform:translateY(-130%);transition:.35s;z-index:-1}
   nav ul.open{transform:none}
   nav li{width:100%;border-bottom:1px solid var(--line)}
@@ -215,7 +275,6 @@ footer .soc a:hover{color:var(--rose)}
   .hero{grid-template-columns:1fr;gap:40px;padding-top:150px;min-height:auto;padding-bottom:40px}
   .hero-img{max-width:520px;width:100%;margin:0 auto 26px}
   .cats{grid-template-columns:1fr;max-width:560px;margin:0 auto}
-  .products{grid-template-columns:1fr 1fr}
   .about-grid,.gift,.contact{grid-template-columns:1fr}
   .about-imgs{height:460px}
   .gift{padding:56px 32px}
@@ -234,6 +293,9 @@ footer .soc a:hover{color:var(--rose)}
   .card .r{font-size:.6rem}
   .card .r b{font-size:1.5rem}
   .products{grid-template-columns:1fr}
+  .prod{padding:14px}
+  .prod .pi{width:62px;height:62px}
+  .cat li .tp em{display:none}
   .hero .meta{grid-template-columns:repeat(3,1fr)}
   .hero .meta>div{padding:0 14px}
   .contact .info{padding:44px 28px}
@@ -262,18 +324,21 @@ footer .soc a:hover{color:var(--rose)}
 <header id="top">
   <div class="wrap nav">
     <a href="#" class="logo"><img src="/deli/img/eurolash-logo.png" alt="EuroLash Trondheim"></a>
+    <div class="navr">
     <nav>
       <button class="burger" aria-label="Meny" id="burger"><span></span><span></span><span></span></button>
       <ul id="menu">
         <li><a href="#behandlinger">Behandlinger</a></li>
         <li><a href="#om">Om Delaram</a></li>
-        <li><a href="#produkter">Produkter</a></li>
+        <li><a href="#produkter">Nettbutikk</a></li>
         <li><a href="#gavekort">Gavekort</a></li>
         <li><a href="#bestill">Booking</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a class="btn" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Bestill time</a></li>
       </ul>
     </nav>
+    <button class="cartbtn" id="cartbtn" aria-label="Handlekurv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="cartn">0</b></button>
+    </div>
   </div>
   <div class="strip" aria-label="Behandlinger"><div class="track"><span><a href="#behandlinger" data-t="Vippe Extensions">Vippe Extensions</a><i>✦</i><a href="#behandlinger" data-t="Påfyll">Påfyll</a><i>✦</i><a href="#behandlinger" data-t="Vippeløft &amp; farge">Vippeløft &amp; farge</a><i>✦</i><a href="#behandlinger" data-t="Brynslaminering">Brynslaminering</a><i>✦</i><a href="#behandlinger" data-t="Henna Brows">Henna Brows</a><i>✦</i><a href="#behandlinger" data-t="Forming &amp; farge">Forming &amp; farge</a><i>✦</i><a href="#behandlinger" data-t="Threading &amp; voksing">Threading &amp; voksing</a><i>✦</i><a href="#behandlinger" data-t="Microblading">Microblading</a><i>✦</i><a href="#behandlinger" data-t="Fjerning">Fjerning</a><i>✦</i></span><span aria-hidden="true"><a href="#behandlinger" data-t="Vippe Extensions" tabindex="-1">Vippe Extensions</a><i>✦</i><a href="#behandlinger" data-t="Påfyll" tabindex="-1">Påfyll</a><i>✦</i><a href="#behandlinger" data-t="Vippeløft &amp; farge" tabindex="-1">Vippeløft &amp; farge</a><i>✦</i><a href="#behandlinger" data-t="Brynslaminering" tabindex="-1">Brynslaminering</a><i>✦</i><a href="#behandlinger" data-t="Henna Brows" tabindex="-1">Henna Brows</a><i>✦</i><a href="#behandlinger" data-t="Forming &amp; farge" tabindex="-1">Forming &amp; farge</a><i>✦</i><a href="#behandlinger" data-t="Threading &amp; voksing" tabindex="-1">Threading &amp; voksing</a><i>✦</i><a href="#behandlinger" data-t="Microblading" tabindex="-1">Microblading</a><i>✦</i><a href="#behandlinger" data-t="Fjerning" tabindex="-1">Fjerning</a><i>✦</i></span></div></div>
 </header>
@@ -378,18 +443,21 @@ footer .soc a:hover{color:var(--rose)}
   </div>
 </section>
 
-<!-- ===== Produkter ===== -->
+<!-- ===== Nettbutikk (demo) =====
+     Produktdata og priser ligger i SHOP-objektet i scriptet. Prisene er eksempler. -->
 <section id="produkter">
   <div class="wrap">
     <div class="head reveal">
-      <div class="eyebrow">Egne produkter</div>
+      <div class="eyebrow">Nettbutikk</div>
       <h2>Utviklet av fagfolk</h2>
-      <p>Produktene er utviklet sammen med min søster Sara Roohi, erfaren vippestylist i Canada. Kjøp i salongen eller i nettbutikken.</p>
+      <p>Produktene er utviklet sammen med min søster Sara Roohi, erfaren vippestylist i Canada. Hent i salongen eller få det tilsendt.</p>
+      <span class="shop-note">Demo · eksempelpriser</span>
     </div>
-    <div class="products">
-      <div class="prod reveal"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/Vipper-.png" alt="Vipper"></div><div class="pt"><h3>Vipper</h3><p>Myke, lette vipper i flere lengder og krøller.</p></div></div>
-      <div class="prod reveal"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/Lim.png" alt="Lim"></div><div class="pt"><h3>Lim</h3><p>Sterkt og stabilt lim for lang holdbarhet.</p></div></div>
-      <div class="prod reveal"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/TWEEZERS.png" alt="Pinsett"></div><div class="pt"><h3>Pinsett</h3><p>Presisjonspinsetter for isolering og volum.</p></div></div>
+    <div class="products reveal">
+      <div class="prod" data-id="vipper"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/Vipper-.png" alt="Vipper"></div><div class="pt"><h3>Vipper</h3><p>Myke, lette vipper i flere lengder og krøller.</p><div class="pp"><span class="pr">249 kr</span><button class="add" data-add="vipper">Legg i kurv</button></div></div></div>
+      <div class="prod" data-id="lim"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/Lim.png" alt="Lim"></div><div class="pt"><h3>Lim</h3><p>Sterkt og stabilt lim for lang holdbarhet.</p><div class="pp"><span class="pr">299 kr</span><button class="add" data-add="lim">Legg i kurv</button></div></div></div>
+      <div class="prod" data-id="pinsett"><div class="pi"><img src="https://eurolash-trondheim.no/wp-content/uploads/2020/05/TWEEZERS.png" alt="Pinsett"></div><div class="pt"><h3>Pinsett</h3><p>Presisjonspinsetter for isolering og volum.</p><div class="pp"><span class="pr">349 kr</span><button class="add" data-add="pinsett">Legg i kurv</button></div></div></div>
+      <div class="prod" data-id="gavekort"><div class="pi gc"><img src="/deli/img/eurolash-logo.png" alt="Gavekort"></div><div class="pt"><h3>Gavekort</h3><p>Til en behandling eller et valgfritt beløp.</p><div class="pp"><select id="gcval" aria-label="Beløp"><option value="500">500 kr</option><option value="1000" selected>1 000 kr</option><option value="1500">1 500 kr</option><option value="2000">2 000 kr</option></select><button class="add" data-add="gavekort">Legg i kurv</button></div></div></div>
     </div>
   </div>
 </section>
@@ -402,7 +470,7 @@ footer .soc a:hover{color:var(--rose)}
         <div class="eyebrow" style="color:var(--blush)">Gavekort</div>
         <h2>Gi bort en liten luksus</h2>
         <p>Et gavekort fra EuroLash passer til bursdag, jul eller bare fordi. Velg beløp eller en bestemt behandling.</p>
-        <a class="btn" href="https://eurolash-trondheim.no/gavekort/" target="_blank" rel="noopener">Kjøp gavekort</a>
+        <a class="btn" href="#produkter" data-gc="1">Kjøp gavekort</a>
       </div>
       <div class="card">
         <div class="l"><img src="/deli/img/eurolash-logo.png" alt="EuroLash"></div>
@@ -484,6 +552,16 @@ footer .soc a:hover{color:var(--rose)}
   © <span id="yr"></span> EuroLash Trondheim
 </footer>
 
+<!-- Handlekurv (demo) -->
+<div id="cart" aria-hidden="true">
+  <div class="sh" data-close></div>
+  <aside class="pn" role="dialog" aria-label="Handlekurv">
+    <div class="ch"><h3 id="cart-title">Handlekurv</h3><button type="button" data-close aria-label="Lukk">&times;</button></div>
+    <div class="cb" id="cart-body"></div>
+    <div class="cf" id="cart-foot"></div>
+  </aside>
+</div>
+
 <!-- Booking-vindu -->
 <div id="bm" role="dialog" aria-modal="true" aria-label="Bestill time">
   <div class="bx">
@@ -492,6 +570,7 @@ footer .soc a:hover{color:var(--rose)}
       <a class="tm-tab" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Åpne i ny fane ↗</a>
       <button type="button" id="bm-close" aria-label="Lukk">&times;</button>
     </div>
+    <div class="chosen" id="bm-chosen" hidden></div>
     <iframe id="bm-frame" title="Bestill time hos EuroLash"></iframe>
   </div>
 </div>
@@ -533,6 +612,7 @@ footer .soc a:hover{color:var(--rose)}
   new IntersectionObserver(function(es,o){if(es[0].isIntersecting){inline.src=url;o.disconnect();}},{rootMargin:'300px'}).observe(inline);
   document.querySelectorAll('.tm-tab').forEach(function(a){a.href=url});
   function open(){if(!fr.getAttribute('src'))fr.src=url;bm.classList.add('open');document.body.classList.add('bm-open');}
+  window.ELBook=open;
   function close(){bm.classList.remove('open');document.body.classList.remove('bm-open');}
   document.querySelectorAll('a[href*="timma.no"]:not(.tm-tab)').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();open();});
@@ -580,6 +660,102 @@ document.querySelectorAll('.cat').forEach(function(c){
     else if(up)b.classList.add('show');
     if(up||down)last=y;
   },{passive:true});
+})();
+
+/* ===== Nettbutikk + handlekurv (DEMO – ingen ordre sendes) ===== */
+(function(){
+  var U='https://eurolash-trondheim.no/wp-content/uploads/';
+  var SHOP={ // produkter: id → navn, pris (eksempel), bilde
+    vipper:{n:'Vipper',p:249,img:U+'2020/05/Vipper-.png'},
+    lim:{n:'Lim',p:299,img:U+'2020/05/Lim.png'},
+    pinsett:{n:'Pinsett',p:349,img:U+'2020/05/TWEEZERS.png'},
+    gavekort:{n:'Gavekort',p:0,img:'/deli/img/eurolash-logo.png'}
+  };
+  var TREAT={ // behandlinger: navn → fra-pris hos Timma (des. 2026)
+    'Vippe Extensions':{p:999,fra:1},'Påfyll':{p:760,fra:1},'Vippeløft & farge':{p:880},
+    'Brynslaminering':{p:950},'Henna Brows':{p:null},'Forming & farge':{p:660},
+    'Threading & voksing':{p:260,fra:1},'Microblading':{p:3500},'Fjerning':{p:899}
+  };
+  var SHIP=79, KEY='eurolash_cart', cart=[];
+  try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+  function kr(n){return n.toLocaleString('nb-NO')+' kr'}
+  function find(k){for(var i=0;i<cart.length;i++)if(cart[i].k===k)return cart[i]}
+  var el=document.getElementById('cart'), body=document.getElementById('cart-body'), foot=document.getElementById('cart-foot'), title=document.getElementById('cart-title');
+  var btn=document.getElementById('cartbtn'), badge=document.getElementById('cartn');
+  function count(){return cart.reduce(function(a,i){return a+i.q},0)}
+  function prodSum(){return cart.filter(function(i){return i.t==='p'}).reduce(function(a,i){return a+i.p*i.q},0)}
+  function treats(){return cart.filter(function(i){return i.t==='b'})}
+  function updBadge(bump){var c=count();badge.textContent=c;badge.classList.toggle('has',c>0);if(bump){btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');}}
+  function add(it){var e=find(it.k);if(e){if(it.t==='p')e.q++}else{it.q=1;cart.push(it)}save();updBadge(true);render();}
+  function flash(b,txt){var o=b.textContent;b.classList.add('ok');b.textContent=txt;setTimeout(function(){b.classList.remove('ok');b.textContent=o},1200)}
+  // produkter
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.add, d=SHOP[id], it={k:id,t:'p',n:d.n,p:d.p,img:d.img};
+      if(id==='gavekort'){var v=+document.getElementById('gcval').value;it.k='gavekort-'+v;it.n='Gavekort '+kr(v);it.p=v;}
+      add(it);flash(b,'Lagt i kurv ✓');
+    });
+  });
+  document.querySelectorAll('[data-gc]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){var g=document.querySelector('.prod[data-id="gavekort"]');if(g){g.style.boxShadow='0 0 0 2px var(--rose)';setTimeout(function(){g.style.boxShadow=''},1600)}},600)})});
+  // behandlinger: pris + «+»
+  document.querySelectorAll('.cat li').forEach(function(li){
+    var name=li.querySelector('b').textContent.trim(), d=TREAT[name]; if(!d)return;
+    var tp=document.createElement('span');tp.className='tp';
+    tp.innerHTML='<em>'+(d.p?(d.fra?'fra ':'')+kr(d.p):'Pris i salong')+'</em><button class="tadd" type="button" aria-label="Legg '+name+' i kurven">+</button>';
+    li.appendChild(tp);
+    tp.querySelector('.tadd').addEventListener('click',function(e){
+      e.stopPropagation();
+      add({k:'b:'+name,t:'b',n:name,p:d.p,fra:d.fra,img:li.dataset.img});
+      var b=e.currentTarget;b.classList.add('ok');b.textContent='✓';setTimeout(function(){b.classList.remove('ok');b.textContent='+'},1200);
+    });
+  });
+  // visning
+  var step='cart';
+  function line(i){
+    var x='<div class="it"><img src="'+i.img+'" alt=""><div class="n">'+i.n+'<small>'+(i.t==='p'?kr(i.p):(i.p?(i.fra?'fra ':'')+kr(i.p)+' · betales i salongen':'Pris i salong'))+'</small></div>';
+    x+=i.t==='p'?'<div class="q"><button data-q="-1" data-k="'+i.k+'" aria-label="Færre">−</button><span>'+i.q+'</span><button data-q="1" data-k="'+i.k+'" aria-label="Flere">+</button></div>':'<button class="rm" data-rm="'+i.k+'">Fjern</button>';
+    return x+'</div>';
+  }
+  function render(){
+    var P=cart.filter(function(i){return i.t==='p'}), B=treats();
+    if(step==='cart'){
+      title.textContent='Handlekurv';
+      if(!cart.length){body.innerHTML='<div class="empty">Kurven er tom.<br><br><a class="btn ghost" href="#produkter" data-close>Til nettbutikken</a></div>';foot.innerHTML='';return;}
+      body.innerHTML=(P.length?'<div class="grp">Produkter</div>'+P.map(line).join(''):'')+(B.length?'<div class="grp">Behandlinger</div>'+B.map(line).join(''):'');
+      var f='';
+      if(P.length)f+='<div class="tot"><span>Produkter</span><span>'+kr(prodSum())+'</span></div><div class="sub">Frakt velges i kassen. Gratis henting i salongen.</div><button class="btn" data-go="checkout">Til kassen</button>';
+      if(B.length)f+=(P.length?'':'<div class="sub">Behandlinger betales i salongen.</div>')+'<button class="btn'+(P.length?' ghost':'')+'" data-go="book">Velg tid for '+(B.length>1?B.length+' behandlinger':'behandling')+'</button>';
+      foot.innerHTML=f+'<div class="demo">Demo – ingen bestilling sendes.</div>';
+    } else if(step==='checkout'){
+      title.textContent='Kassen';
+      body.innerHTML='<form id="co"><label>Navn<input type="text" name="n" required autocomplete="name"></label><label>E-post<input type="email" name="e" required autocomplete="email"></label><label>Mobil<input type="tel" name="t" required autocomplete="tel"></label>'+
+        '<div class="grp">Levering</div><div class="opt"><label><input type="radio" name="lev" value="0" checked>Hent i salong</label><label><input type="radio" name="lev" value="'+SHIP+'">Posten · '+SHIP+' kr</label></div>'+
+        '<div class="grp">Betaling</div><div class="opt"><label><input type="radio" name="pay" value="Vipps" checked>Vipps</label><label><input type="radio" name="pay" value="Kort">Kort</label></div></form>';
+      function tot(){var l=+(body.querySelector('input[name=lev]:checked')||{value:0}).value;foot.querySelector('#cot').textContent=kr(prodSum()+l)}
+      foot.innerHTML='<div class="tot"><span>Totalt</span><span id="cot"></span></div><div class="sub">Inkl. mva.</div><button class="btn" data-go="pay">Fullfør bestilling</button><button class="btn ghost" data-go="cart">Tilbake</button><div class="demo">Demo – ingenting blir betalt eller sendt.</div>';
+      body.querySelectorAll('input[name=lev]').forEach(function(x){x.addEventListener('change',tot)});tot();
+    } else if(step==='done'){
+      title.textContent='Takk!';
+      body.innerHTML='<div class="done"><div class="eyebrow">Ordre mottatt (demo)</div><h4>Takk'+(window._elName?', '+window._elName.split(' ')[0]:'')+'!</h4><p>I en ekte nettbutikk ville du nå fått ordrebekreftelse på e-post'+(B.length?', og kan velge tid for behandlingene':'')+'.<br><br>Dette er en demo – ingen ordre er sendt og ingenting er betalt.</p></div>';
+      foot.innerHTML=(B.length?'<button class="btn" data-go="book">Velg tid for behandling</button>':'')+'<button class="btn ghost" data-close>Lukk</button>';
+    }
+  }
+  function openCart(){step='cart';render();el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');var m=document.querySelector('.mbook');if(m)m.classList.remove('show');}
+  function closeCart(){el.classList.remove('open');el.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');}
+  btn.addEventListener('click',openCart);
+  el.addEventListener('click',function(e){
+    var t=e.target.closest('[data-close],[data-q],[data-rm],[data-go]');if(!t)return;
+    if(t.hasAttribute('data-close')){closeCart();return;}
+    if(t.dataset.q){var it=find(t.dataset.k);it.q+=+t.dataset.q;if(it.q<1)cart.splice(cart.indexOf(it),1);save();updBadge();render();return;}
+    if(t.dataset.rm){cart.splice(cart.indexOf(find(t.dataset.rm)),1);save();updBadge();render();return;}
+    var g=t.dataset.go;
+    if(g==='pay'){var f=document.getElementById('co');if(!f.reportValidity())return;window._elName=f.n.value;var keepB=treats();cart=keepB;save();updBadge();step='done';render();return;}
+    if(g==='book'){var ch=document.getElementById('bm-chosen'),names=treats().map(function(i){return i.n});ch.innerHTML='Du har valgt: <b>'+names.join(', ')+'</b> – velg samme behandling og tid i kalenderen under.';ch.hidden=false;closeCart();if(window.ELBook)window.ELBook();return;}
+    step=g;render();
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeCart()});
+  updBadge();
 })();
 
 /* Bånd: trykk på behandling → vis den i kortet */
