@@ -160,6 +160,32 @@ section{padding:120px 0;scroll-margin-top:-80px}
 .cat li .tp em{font-style:normal;font-size:.8rem;color:var(--ink);white-space:nowrap}
 .cat li .tadd{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
 .cat li .tadd:hover,.cat li .tadd.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Behandling-popup */
+#tpop{position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(43,33,30,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+#tpop.open{opacity:1;pointer-events:auto}
+#tpop .tb{width:min(460px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:22px;background:rgba(252,246,243,.82);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 80px rgba(43,33,30,.28);transform:translateY(16px) scale(.98);transition:transform .35s ease}
+#tpop.open .tb{transform:none}
+#tpop .ti{height:170px;background-size:cover;position:relative;border-radius:22px 22px 0 0}
+#tpop .ti::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 55%,rgba(252,246,243,.85))}
+#tpop .tx{position:absolute;top:12px;right:12px;z-index:1;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+#tpop .tc{padding:6px 24px 22px}
+#tpop h4{font-family:var(--serif);font-size:2rem;font-weight:500;line-height:1.1;margin:6px 0 10px}
+#tpop p{color:var(--muted);font-size:.93rem;line-height:1.55;margin-bottom:16px}
+#tpop .to{display:grid;gap:6px;margin-bottom:18px}
+#tpop .to label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(230,216,209,.9);cursor:pointer;font-size:.88rem;transition:border-color .2s}
+#tpop .to label:has(input:checked){border-color:var(--rose);background:#fff}
+#tpop .to input{accent-color:var(--rose)}
+#tpop .to span{flex:1;line-height:1.3}
+#tpop .to small{display:block;color:var(--muted);font-size:.74rem}
+#tpop .to b{font-family:var(--serif);font-size:1.1rem;font-weight:500;white-space:nowrap}
+#tpop .to.none{color:var(--muted);font-size:.9rem;padding:4px 0}
+#tpop .ta{display:flex;gap:10px}
+#tpop .ta .btn{flex:1;text-align:center;padding:13px 10px;font-size:.72rem;cursor:pointer}
+#tpop .ta .btn.ok{background:var(--rose);border-color:var(--rose);color:#fff}
+#tpop .tn{font-size:.72rem;color:var(--muted);text-align:center;margin-top:10px}
+body.tp-open{overflow:hidden}
+@media (max-width:600px){#tpop{align-items:flex-end;padding:0}#tpop .tb{width:100%;max-height:88vh;border-radius:22px 22px 0 0}#tpop .ti{height:140px}}
+
 /* Handlekurv */
 .cartbtn{position:relative;background:none;border:0;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-left:6px}
 .cartbtn svg{width:24px;height:24px}
@@ -552,6 +578,9 @@ footer .soc a:hover{color:var(--rose)}
   © <span id="yr"></span> EuroLash Trondheim
 </footer>
 
+<!-- Behandling-popup -->
+<div id="tpop" aria-hidden="true" role="dialog" aria-label="Behandling"><div class="tb"></div></div>
+
 <!-- Handlekurv (demo) -->
 <div id="cart" aria-hidden="true">
   <div class="sh" data-close></div>
@@ -671,11 +700,18 @@ document.querySelectorAll('.cat').forEach(function(c){
     pinsett:{n:'Pinsett',p:349,img:U+'2020/05/TWEEZERS.png'},
     gavekort:{n:'Gavekort',p:0,img:'/deli/img/eurolash-logo.png'}
   };
-  var TREAT={ // behandlinger: navn → fra-pris hos Timma (des. 2026)
-    'Vippe Extensions':{p:999,fra:1},'Påfyll':{p:760,fra:1},'Vippeløft & farge':{p:880},
-    'Brynslaminering':{p:950},'Henna Brows':{p:null},'Forming & farge':{p:660},
-    'Threading & voksing':{p:260,fra:1},'Microblading':{p:3500},'Fjerning':{p:899}
+  var TREAT={ // behandlinger: navn → beskrivelse + priser fra Timma (des. 2026). Første pris = «fra»-pris i lista.
+    'Vippe Extensions':{fra:1,d:'Vi fester lette extensions på dine egne vipper – fra en naturlig mascara-look til fyldig volum. Snakk med teknikeren om hvilket uttrykk du ønsker.',o:[['Mix (4D) – mest populær',999,'Tilbud, ord. 1 599 kr'],['Singel / klassisk',1499],['Volum (6D)',1899],['Mega volum (8D)',2600],['Fjerning av extensions',350]]},
+    'Påfyll':{fra:1,d:'Hold vippene fyldige med påfyll hver 2.–4. uke. Garantien gjelder fra påfyll nr. 2 når forrige sett er tatt hos oss.',o:[['Quick fix, 1 uke',580],['Singel, 2 uker',760,'3 uker 860 kr · 4 uker 960 kr'],['Mix, 2 uker',790,'3 uker 890 kr · 4 uker 990 kr'],['Volum, 2 uker',860,'3 uker 960 kr · 4 uker 1 060 kr'],['Mega volum, 2 uker',1200,'3 uker 1 300 kr · 4 uker 1 499 kr']]},
+    'Vippeløft & farge':{d:'Vi løfter og farger dine egne vipper – åpent blikk uten extensions. Holder seg i 6–8 uker.',o:[['Vippeløft inkl. farge',880],['Korean lash lift inkl. farge',980],['Vippeløft + forming og farge av bryn',1440],['Farging av vipper',350]]},
+    'Brynslaminering':{d:'Gir fyldige, velformede bryn som holder seg på plass i flere uker. Inkluderer forming og farge.',o:[['Brynslaminering',950],['Korean brynslaminering',1050],['Vippeløft + brynslaminering',1690],['Korean lash lift + brynslaminering',1790]]},
+    'Henna Brows':{d:'Henna farger både hårstråene og huden under, for et fyldigere og mer definert bryn som varer lenger enn vanlig farge.',o:[]},
+    'Forming & farge':{d:'Klassisk brynstell – vi former og farger brynene så de passer ansiktet ditt.',o:[['Forming og farge av bryn',660],['Forming av bryn',450],['Farging av bryn',350],['Forming og farge av bryn + farge av vipper',920]]},
+    'Threading & voksing':{fra:1,d:'Presis hårfjerning med tråd eller voks – for bryn og ansikt.',o:[['Threading av overleppe',260],['Threading av bryn',450],['Threading av ansikt',550],['Threading av ansikt og bryn',670],['Voksing av bryn',450],['Voksing av ansikt inkl. bryn',650]]},
+    'Microblading':{d:'Semipermanente hårstrå tegnet for hånd. Vi starter med en konsultasjon, og et påfyll etter 4–6 uker gir det beste resultatet.',o:[['Microblading, første gang',3500],['Konsultasjon',250],['Påfyll innen 4–6 uker',1980],['Påfyll etter 1 år',3100],['Powder brows',3500]]},
+    'Fjerning':{d:'Skånsom fjerning av gammel microblading og tatovering i brynområdet.',o:[['Fjerning av gammel microblading / tatovering',899]]}
   };
+  Object.keys(TREAT).forEach(function(k){var t=TREAT[k];t.p=t.o.length?t.o[0][1]:null});
   var SHIP=79, KEY='eurolash_cart', cart=[];
   try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
@@ -698,17 +734,33 @@ document.querySelectorAll('.cat').forEach(function(c){
     });
   });
   document.querySelectorAll('[data-gc]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){var g=document.querySelector('.prod[data-id="gavekort"]');if(g){g.style.boxShadow='0 0 0 2px var(--rose)';setTimeout(function(){g.style.boxShadow=''},1600)}},600)})});
-  // behandlinger: pris + «+»
+  // behandlinger: pris + «+» + popup med forklaring og priser
+  var tp=document.getElementById('tpop'), tpb=tp.querySelector('.tb'), cur=null;
+  function closeTP(){tp.classList.remove('open');tp.setAttribute('aria-hidden','true');document.body.classList.remove('tp-open');}
+  function openTP(name,li){
+    var d=TREAT[name]; cur={name:name,li:li,d:d};
+    var h='<div class="ti" style="background-image:url(\''+li.dataset.img+'\');background-position:'+(li.dataset.pos||'50% 50%')+'"><button class="tx" data-tclose aria-label="Lukk">&times;</button></div><div class="tc"><div class="eyebrow">'+li.closest('.cat').querySelector('h3').textContent+'</div><h4>'+name+'</h4><p>'+d.d+'</p>';
+    if(d.o.length){h+='<div class="to">';d.o.forEach(function(o,i){h+='<label><input type="radio" name="tv" value="'+i+'"'+(i?'':' checked')+'><span>'+o[0]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span><b>'+kr(o[1])+'</b></label>'});h+='</div>';}
+    else h+='<div class="to none">Pris oppgis i salongen.</div>';
+    h+='<div class="ta"><button class="btn ghost" data-tadd>Legg i kurv</button><button class="btn" data-tbook>Bestill time</button></div><div class="tn">Priser fra Timma · betales i salongen</div></div>';
+    tpb.innerHTML=h; tp.classList.add('open'); tp.setAttribute('aria-hidden','false'); document.body.classList.add('tp-open');
+    var m=document.querySelector('.mbook');if(m)m.classList.remove('show');
+  }
+  function chosen(){var d=cur.d,r=tpb.querySelector('input[name=tv]:checked');if(!r)return {k:'b:'+cur.name,t:'b',n:cur.name,p:null,img:cur.li.dataset.img};var o=d.o[+r.value];return {k:'b:'+cur.name+':'+r.value,t:'b',n:cur.name+(d.o.length>1?' – '+o[0]:''),p:o[1],img:cur.li.dataset.img};}
+  tp.addEventListener('click',function(e){
+    if(e.target===tp||e.target.closest('[data-tclose]')){closeTP();return;}
+    if(e.target.closest('[data-tadd]')){add(chosen());var b=e.target.closest('[data-tadd]');b.textContent='Lagt i kurv ✓';b.classList.add('ok');setTimeout(closeTP,700);return;}
+    if(e.target.closest('[data-tbook]')){var c=chosen(),ch=document.getElementById('bm-chosen');ch.innerHTML='Du har valgt: <b>'+c.n+'</b>'+(c.p?' ('+kr(c.p)+')':'')+' – velg samme behandling og tid i kalenderen under.';ch.hidden=false;closeTP();if(window.ELBook)window.ELBook();}
+  });
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeTP()});
   document.querySelectorAll('.cat li').forEach(function(li){
     var name=li.querySelector('b').textContent.trim(), d=TREAT[name]; if(!d)return;
-    var tp=document.createElement('span');tp.className='tp';
-    tp.innerHTML='<em>'+(d.p?(d.fra?'fra ':'')+kr(d.p):'Pris i salong')+'</em><button class="tadd" type="button" aria-label="Legg '+name+' i kurven">+</button>';
-    li.appendChild(tp);
-    tp.querySelector('.tadd').addEventListener('click',function(e){
-      e.stopPropagation();
-      add({k:'b:'+name,t:'b',n:name,p:d.p,fra:d.fra,img:li.dataset.img});
-      var b=e.currentTarget;b.classList.add('ok');b.textContent='✓';setTimeout(function(){b.classList.remove('ok');b.textContent='+'},1200);
-    });
+    var sp=document.createElement('span');sp.className='tp';
+    sp.innerHTML='<em>'+(d.p?(d.fra?'fra ':'')+kr(d.p):'Pris i salong')+'</em><span class="tadd" aria-hidden="true">+</span>';
+    li.appendChild(sp);
+    li.setAttribute('role','button');li.setAttribute('aria-label',name+' – se pris og detaljer');
+    li.addEventListener('click',function(){openTP(name,li)});
+    li.addEventListener('keydown',function(e){if(e.key==='Enter')openTP(name,li)});
   });
   // visning
   var step='cart';
