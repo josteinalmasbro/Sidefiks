@@ -148,6 +148,20 @@ section{padding:120px 0}
 .ig-live #ig-fallback{display:none}
 .ig-follow{text-align:center;margin-top:36px}
 
+/* Booking (Timma) */
+.booking{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(43,33,30,.06)}
+.booking iframe{display:block;width:100%;height:760px;border:0;background:#fff}
+.booking .alt{text-align:center;color:var(--muted);font-size:.9rem;padding:16px 20px;border-top:1px solid var(--line)}
+#bm{position:fixed;inset:0;z-index:90;background:rgba(43,33,30,.55);display:none;align-items:center;justify-content:center;padding:24px}
+#bm.open{display:flex}
+#bm .bx{background:#fff;border-radius:18px;width:100%;max-width:820px;height:min(88vh,860px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#bm .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+#bm .bh img{height:34px;width:auto}
+#bm .bh a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--rose);margin-left:auto}
+#bm .bh button{background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--ink);padding:0 4px}
+#bm iframe{flex:1;width:100%;border:0}
+body.bm-open{overflow:hidden}
+
 /* Kontakt */
 .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:0;border-radius:20px;overflow:hidden;background:#fff}
 .contact .info{padding:60px 54px}
@@ -185,6 +199,7 @@ footer .soc a:hover{color:var(--rose)}
   .about-grid,.gift,.contact{grid-template-columns:1fr}
   .about-imgs{height:460px}
   .gift{padding:56px 32px}
+  .booking iframe{height:680px}
   .insta{grid-template-columns:repeat(2,1fr)}
   section{padding:84px 0}
 }
@@ -195,6 +210,8 @@ footer .soc a:hover{color:var(--rose)}
   .contact .info{padding:44px 28px}
   .mbook{display:block;position:fixed;bottom:16px;left:16px;right:16px;z-index:60;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.2)}
   footer{padding-bottom:100px}
+  #bm{padding:0}
+  #bm .bx{max-width:none;height:100%;border-radius:0}
 }
 </style>
 </head>
@@ -223,6 +240,7 @@ footer .soc a:hover{color:var(--rose)}
         <li><a href="#om">Om Delaram</a></li>
         <li><a href="#produkter">Produkter</a></li>
         <li><a href="#gavekort">Gavekort</a></li>
+        <li><a href="#bestill">Booking</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a class="btn" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Bestill time</a></li>
       </ul>
@@ -394,6 +412,23 @@ footer .soc a:hover{color:var(--rose)}
   </div>
 </section>
 
+<!-- ===== Bestill time (Timma) =====
+     Iframen og booking-vinduet bruker TIMMA_EMBED_URL i scriptet nederst.
+     Tom verdi = vanlig Timma-side for salongen. -->
+<section id="bestill" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:40px">
+      <div class="eyebrow">Bestill time</div>
+      <h2>Finn en ledig time</h2>
+      <p>Velg behandling og tidspunkt – bekreftelse kommer på SMS og e-post.</p>
+    </div>
+    <div class="booking reveal">
+      <iframe id="timma-inline" title="Bestill time hos EuroLash" loading="lazy"></iframe>
+      <div class="alt">Vises ikke bookingen? <a class="tm-tab" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Åpne Timma i ny fane →</a></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Kontakt ===== -->
 <section id="kontakt" style="padding-top:0">
   <div class="wrap">
@@ -425,6 +460,18 @@ footer .soc a:hover{color:var(--rose)}
   © <span id="yr"></span> EuroLash Trondheim
 </footer>
 
+<!-- Booking-vindu -->
+<div id="bm" role="dialog" aria-modal="true" aria-label="Bestill time">
+  <div class="bx">
+    <div class="bh">
+      <img src="/deli/img/eurolash-logo.png" alt="EuroLash">
+      <a class="tm-tab" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Åpne i ny fane ↗</a>
+      <button type="button" id="bm-close" aria-label="Lukk">&times;</button>
+    </div>
+    <iframe id="bm-frame" title="Bestill time hos EuroLash"></iframe>
+  </div>
+</div>
+
 <a class="btn mbook" href="https://timma.no/salong/eurolash-trondheim" target="_blank" rel="noopener">Bestill time</a>
 
 <script>
@@ -451,6 +498,23 @@ footer .soc a:hover{color:var(--rose)}
     el.addEventListener('paste',function(e){e.preventDefault();var d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,LEN);d.split('').forEach(function(c,j){inputs[j].value=c});inputs[Math.min(d.length,LEN-1)].focus();check();});
   });
   document.getElementById('pinform').addEventListener('submit',function(e){e.preventDefault();check();});
+})();
+
+/* Timma-booking: lim inn src-URL fra Timma (Firma → Informasjon → Embed) */
+(function(){
+  var TIMMA_EMBED_URL=''; // tom = https://timma.no/salong/eurolash-trondheim
+  var url=TIMMA_EMBED_URL||'https://timma.no/salong/eurolash-trondheim';
+  var inline=document.getElementById('timma-inline'), bm=document.getElementById('bm'), fr=document.getElementById('bm-frame');
+  inline.src=url;
+  document.querySelectorAll('.tm-tab').forEach(function(a){a.href=url});
+  function open(){if(!fr.getAttribute('src'))fr.src=url;bm.classList.add('open');document.body.classList.add('bm-open');}
+  function close(){bm.classList.remove('open');document.body.classList.remove('bm-open');}
+  document.querySelectorAll('a[href*="timma.no"]:not(.tm-tab)').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();open();});
+  });
+  document.getElementById('bm-close').onclick=close;
+  bm.addEventListener('click',function(e){if(e.target===bm)close();});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 
 /* Instagram-feed via Behold.so – lim inn feed-ID fra Behold-dashbordet */
