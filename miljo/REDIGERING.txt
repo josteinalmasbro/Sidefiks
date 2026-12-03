@@ -1,52 +1,27 @@
-MILJØ OG LANDSKAPSENTREPRENØRENE AS – NETTSIDEDEMO
+MILJØ OG LANDSKAPSENTREPRENØRENE AS
 
-Plassering: /miljo i Sidefiks-prosjektet på GitHub og Vercel.
+NETTSIDEINNHOLD
+Norsk og engelsk tekst ligger i content.js. Oppdater begge språkversjonene
+når synlige tekster endres. Prosjektgalleriet i samme fil bruker bildene
+i assets-mappen. Prosjektbildene er levert for bedriftens arbeid.
 
-REDIGER INNHOLD
-Åpne content.js. SITE_CONTENT inneholder norsk (nb) og engelsk (en).
-Endre samme tekstnøkkel i begge språk. Behold anførselstegn og komma.
-Telefon, e-post, adresse og eksterne lenker står i index.html.
+KONTAKT
+Kontaktinformasjon og skjema står i index.html. Skjemaet sender henvendelsen
+til bedriftens e-post via api/contact.js, og sender en profilert bekreftelse
+til e-postadressen kunden oppgir. Telefonlenken går til bedriftens nummer.
 
-REDIGER GALLERI
-SITE_PROJECTS i content.js inneholder galleriet. Hvert element har:
-- id: unik verdi
-- category: garden, ground eller concrete
-- image: bildefil, for eksempel ./assets/arbeid-1.jpg
-- position: utsnitt, vanligvis center
-- demo: true for oppdiktede prosjekteksempler; false for faktiske arbeidsbilder
-- nb og en: title, summary, description og alt
-Legg nye bilder i assets og legg til et nytt element i listen.
-Fjern et element fra listen for å fjerne det fra galleriet.
-Arbeidsbildene er levert av oppdragsgiver. Ingen kundenavn, datoer eller
-prosjektsteder er lagt til. Bildetekstene er nøytrale utkast.
+E-POSTTJENESTE
+API-et bruker Resend. Før skjemaet kan sende e-post, må Vercel-prosjektet ha
+miljøvariablene RESEND_API_KEY og CONTACT_FROM_EMAIL. CONTACT_FROM_EMAIL må
+være en avsenderadresse på et domene som er verifisert i Resend. CONTACT_TO_EMAIL
+kan brukes til å endre mottaker; standardmottaker er arnt@m-le.no. Legg aldri
+API-nøkler i nettleserkoden eller i Git.
 
-KONTAKTSKJEMA
-Skjemaet er kun en demo. Ingen opplysninger sendes, lagres eller publiseres.
-Det validerer navn, e-post og melding. Suksessmeldingen sier uttrykkelig
-at ingen melding er sendt. Telefon- og e-postlenkene kan brukes direkte.
-Før ekte innsending må en backend/skjematjeneste settes opp med validering,
-misbruksbeskyttelse, mottaker, personverninformasjon og test av levering.
-Nøkler til en e-posttjeneste skal aldri legges i nettleserkoden.
-
-PROFIL OG KILDER
-Trelogoen er hentet fra Skilt_dibond_3mm_cut.pdf. Grønn/brun profil og
-tjenesteområder er hentet fra Roll up.pdf. Tilleggsopplysninger og bilder
-kommer fra brukerens materiale og m-le.no. Designet er oppdatert etter designillustrasjonen brukeren leverte 14.10.2026.
-Fire demobilder er gjenskapt med bildeverktøyet fra denne referansen og merkes
-som illustrasjoner. De tre første galleribildene vises først; Se alle prosjekter
-åpner resten, inkludert bedriftens tolv arbeidsbilder. Tre-elementet i tree.svg
-er hentet som vektor direkte fra originalskiltet, med hvit bakgrunn fjernet.
-Tekst og prosjektopplysninger må godkjennes av kunden før endelig lansering.
+SØKEMOTORER
+Siden er satt opp med indeksering, canonical-adresse på https://m-le.no/,
+tittel og beskrivelse for søkemotorer og sosiale delinger.
 
 TEKNISK
-Ingen byggesteg eller eksterne biblioteker. Kun HTML, CSS og JavaScript.
-Språkvalg lagres lokalt i nettleseren. Ingen analyseverktøy er lagt inn.
-Demoen har noindex,nofollow slik at søkemotorer bes om ikke å indeksere den.
-Lokal forhåndsvisning: server mappen over miljo og åpne /miljo/.
-Nettsiden bruker /miljo/ som base. Ved flytting må base-adressen oppdateres.
-
-OPPDATERING: Siden viser ett av fem skjermbilder om gangen via #hjem,
-#tjenester, #prosjekter, #om-oss og #kontakt. Prosjektgalleriet har paginering.
-Header og footer bruker logo.svg, hentet direkte fra PDF uten hvit bakgrunn.
-Britisk flagg: assets/flag-uk.svg, Wikimedia Commons, public domain.
-Kilde: https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg
+Siden bruker ren HTML, CSS og JavaScript uten byggesteg eller eksterne
+biblioteker. Relative filstier gjør at den fungerer både på /miljo/ og som
+egen Vercel-side fra prosjektets rotmappe.
