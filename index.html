@@ -94,14 +94,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .build .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
 .build .intro p{margin:0;color:var(--muted);max-width:48ch}
 @media (max-width:760px){.build .intro{grid-template-columns:1fr}}
-.feats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
-.feats li{
-  font-size:clamp(1.1rem,2vw,1.6rem);font-weight:600;letter-spacing:-.02em;
-  padding:.5em 1em;border-radius:999px;background:var(--white);border:1.5px solid var(--line);
-}
-.feats li:nth-child(4n+1){background:var(--lilac);border-color:var(--lilac)}
-.feats li:nth-child(5n+3){background:var(--ink);color:var(--white);border-color:var(--ink)}
-.feats li:nth-child(7n+5){background:var(--sun);border-color:var(--sun)}
+.caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.caps li{padding:22px 24px 24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.caps b{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.caps span{color:var(--muted)}
+@media (max-width:860px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.caps{grid-template-columns:1fr}.caps li{padding:18px 0}}
 
 /* Work */
 .work{background:var(--white);padding:clamp(56px,8vw,104px) 0 0;border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0}
@@ -109,10 +107,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .work-head p{margin:12px 0 0;color:var(--muted);max-width:52ch}
 .project{padding:clamp(40px,6vw,72px) 0 0}
 .project:last-child{padding-bottom:clamp(56px,8vw,104px)}
-.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 48px;align-items:end;margin-bottom:22px}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 48px;align-items:start;margin-bottom:22px}
 .phead h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.04;letter-spacing:-.035em;font-weight:750}
 .phead .where{display:block;margin-top:6px;color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:0}
-.phead p{margin:0 0 10px;max-width:52ch}
+.phead p{margin:0 0 14px;max-width:52ch}
+.flist{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-weight:550}
+.flist li{position:relative;padding-left:20px}
+.flist li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:12px;background:var(--cobalt);clip-path:polygon(0 0,62% 0,100% 33%,100% 100%,0 100%)}
+@media (max-width:420px){.flist{grid-template-columns:1fr}}
 .visit{font-weight:650;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .visit:hover{color:var(--cobalt-deep);text-decoration-thickness:2.5px}
 @media (max-width:760px){.phead{grid-template-columns:1fr}}
@@ -202,18 +204,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <h2 id="bygger">Mer enn en pen forside.</h2>
         <p>Vi bygger inn det bedriften trenger for å selge, informere og holde kontakten med kundene.</p>
       </div>
-      <ul class="feats">
-        <li>Nettbutikk</li>
-        <li>SMS-varsler</li>
-        <li>Nyhetsbrev</li>
-        <li>Flere språk</li>
-        <li>Timebestilling</li>
-        <li>Billettsalg</li>
-        <li>Bestillingsportal for bedriftskunder</li>
-        <li>Kontaktskjema</li>
-        <li>Innlogging for kunder</li>
-        <li>Synlighet i Google</li>
-        <li>Integrasjoner med systemene dere bruker</li>
+      <ul class="caps">
+        <li><b>Nettbutikk</b><span>Produkter, handlekurv og betaling.</span></li>
+        <li><b>SMS-varsler</b><span>Påminnelser og beskjeder rett på mobilen.</span></li>
+        <li><b>Nyhetsbrev</b><span>Egne maler og utsending til kundelista.</span></li>
+        <li><b>Flere språk</b><span>Samme side på norsk, engelsk og flere språk.</span></li>
+        <li><b>Booking og billetter</b><span>Kundene bestiller selv, når det passer dem.</span></li>
+        <li><b>Innlogging for drift</b><span>Eget verktøy for lager, kunder, avtaler og salg.</span></li>
       </ul>
     </div>
   </section>
@@ -229,7 +226,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>Winemakers Tour<span class="where">Turné over hele Norge</span></h3>
           <div>
-            <p>Vinkvelder med mat og intimkonsert. Siden samler turnéplan, artister, vinkart og billettsalg.</p>
+            <p>Vinkvelder med mat og intimkonsert, på turné over hele landet.</p>
+            <ul class="flist"><li>Turnéplan med alle byer</li><li>Artistpresentasjoner</li><li>Vinkart</li><li>Billettsalg</li></ul>
+            
             <a class="visit" href="https://www.winemakerstour.no" target="_blank" rel="noopener">winemakerstour.no</a>
           </div>
         </div>
@@ -245,7 +244,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>PGB Vin<span class="where">Viner med Postgirobygget</span></h3>
           <div>
-            <p>Tre viner laget sammen med bandet Postgirobygget. Produktsider med lenke til Vinmonopolet og egen bestillingsportal for restauranter.</p>
+            <p>Viner laget sammen med bandet Postgirobygget. Bak siden ligger et eget driftssystem med innlogging.</p>
+            <ul class="flist"><li>Lagerstyring</li><li>Kundekartotek</li><li>Sjekk av skjenkebevilgning</li><li>Innlogging for restauranter</li><li>Plukksedler og følgesedler</li><li>Salgshistorikk og utvikling</li></ul>
+            
             <a class="visit" href="https://www.pgb.vin" target="_blank" rel="noopener">pgb.vin</a>
           </div>
         </div>
@@ -261,7 +262,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>11acoustics<span class="where">Norsk produsent av lydutstyr</span></h3>
           <div>
-            <p>Profesjonelle høyttalere for konserter og scener. Produktkatalog, teknologi og nedlastinger, på engelsk for et internasjonalt marked.</p>
+            <p>Profesjonelle høyttalere for konserter og scener, presentert for et internasjonalt marked.</p>
+            <ul class="flist"><li>3D-visning av produktene</li><li>Lyssatte produktbilder</li><li>Produktkatalog</li><li>Nedlastinger og dokumentasjon</li></ul>
+            
             <a class="visit" href="https://www.11acoustics.com" target="_blank" rel="noopener">11acoustics.com</a>
           </div>
         </div>
@@ -277,7 +280,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>Vin i Vågen<span class="where">Kristiansund</span></h3>
           <div>
-            <p>Sommerfestival med vin, mat og musikk på Kranaskjæret. Program, billetter og påmelding til nyhetsbrev.</p>
+            <p>Sommerfestival med vin, mat og musikk på Kranaskjæret, med eget verktøy for arrangørene.</p>
+            <ul class="flist"><li>Program og billetter</li><li>Innlogging for drift</li><li>Avtaler og sponsoravtaler</li><li>Plakatverktøy</li><li>Nyhetsbrevmaler</li></ul>
+            
             <a class="visit" href="https://www.vinivaagen.no" target="_blank" rel="noopener">vinivaagen.no</a>
           </div>
         </div>
@@ -293,7 +298,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>Miljø og Landskaps&shy;entreprenørene<span class="where">Anleggsgartner i Trøndelag</span></h3>
           <div>
-            <p>Tjenester, prosjektbilder og tilbudsforespørsel, på norsk og engelsk.</p>
+            <p>Anleggsgartner som viser fram prosjektene sine og tar imot forespørsler.</p>
+            <ul class="flist"><li>Tjenester og prosjektbilder</li><li>Tilbudsforespørsel</li><li>Norsk og engelsk</li></ul>
+            
             <a class="visit" href="https://m-le.no" target="_blank" rel="noopener">m-le.no</a>
           </div>
         </div>
@@ -309,7 +316,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
         <div class="phead">
           <h3>Sie Gubba Vin<span class="where">Vinimportør</span></h3>
           <div>
-            <p>Fire viner fra Moldova, med lenke til Vinmonopolet og egen side for hoteller, restauranter og serveringssteder.</p>
+            <p>Fire viner fra Moldova, med egen inngang for serveringssteder.</p>
+            <ul class="flist"><li>Produktsider</li><li>Kjøp via Vinmonopolet</li><li>Side for hoteller og restauranter</li></ul>
+            
             <a class="visit" href="https://siegubbavin.no" target="_blank" rel="noopener">siegubbavin.no</a>
           </div>
         </div>
