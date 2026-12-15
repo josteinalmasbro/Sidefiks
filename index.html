@@ -7,7 +7,7 @@
 <meta name="description" content="Sidefiks lager nettsider for små bedrifter. Se sider vi har laget for Winemakers Tour, PGB Vin, 11acoustics, Vin i Vågen, Miljø og Landskapsentreprenørene og Sie Gubba Vin.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Sidefiks – nettsider for små bedrifter">
-<meta property="og:description" content="Se sider vi har laget for kunder. Nettsider fra 15 000 kr eks. mva.">
+<meta property="og:description" content="Se sider vi har laget for kunder. Nettsider fra 15 000 kr eks. mva., eller fra 990 kr eks. mva. i måneden.">
 <meta property="og:image" content="/arbeid/winemakerstour.webp">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 }
 .stage .phone{
   position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(16px,3vw,40px);
-  width:clamp(96px,17%,210px);border-radius:clamp(14px,2.2vw,28px);
+  width:clamp(60px,17%,210px);border-radius:clamp(14px,2.2vw,28px);
   border:clamp(4px,.6vw,7px) solid #141517;background:#141517;
   box-shadow:0 24px 48px -16px rgba(0,0,0,.5);
 }
@@ -95,7 +95,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 /* Prices */
 .prices{border-top:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
 .prices h2,.contact h2{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.03em;font-weight:650;line-height:1.1}
-.price-big{margin:16px 0 12px;font-size:clamp(2.4rem,6vw,4.25rem);font-weight:650;letter-spacing:-.035em;line-height:1}
+.price-pair{display:flex;flex-wrap:wrap;gap:24px clamp(40px,8vw,120px);margin:20px 0 24px}
+.price-label{margin:0 0 8px;color:var(--muted);font-weight:500}
+.price-big{margin:0;font-size:clamp(2.4rem,6vw,4.25rem);font-weight:650;letter-spacing:-.035em;line-height:1}
 .price-big span{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--muted)}
 .lead{margin:0;color:var(--muted);max-width:56ch}
 
@@ -231,7 +233,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <section class="prices" id="priser" aria-labelledby="prisoverskrift">
     <div class="wrap">
       <h2 id="prisoverskrift">Priser</h2>
-      <p class="price-big">Fra 15&nbsp;000&nbsp;kr <span>eks. mva.</span></p>
+      <div class="price-pair">
+        <div><p class="price-label">Engangspris</p><p class="price-big">Fra 15&nbsp;000&nbsp;kr <span>eks. mva.</span></p></div>
+        <div><p class="price-label">Månedspris</p><p class="price-big">Fra 990&nbsp;kr <span>eks. mva. i måneden</span></p></div>
+      </div>
       <p class="lead">Prisen avhenger av hvor mange sider og funksjoner du trenger. Ta kontakt, så får du et tilbud.</p>
     </div>
   </section>
