@@ -111,10 +111,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .phead h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.04;letter-spacing:-.035em;font-weight:750}
 .phead .where{display:block;margin-top:6px;color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:0}
 .phead p{margin:0 0 14px;max-width:52ch}
-.flist{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-weight:550}
+.flist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-weight:550}
 .flist li{position:relative;padding-left:20px}
 .flist li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:12px;background:var(--cobalt);clip-path:polygon(0 0,62% 0,100% 33%,100% 100%,0 100%)}
-@media (max-width:420px){.flist{grid-template-columns:1fr}}
+@media (max-width:600px){.flist{grid-template-columns:1fr}}
+.visit-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;
+  padding:18px 24px;border-radius:clamp(14px,1.6vw,20px);
+  background:var(--cobalt);color:var(--white);text-decoration:none;
+  font-weight:700;font-size:1.1rem;letter-spacing:-.01em;
+}
+.visit-btn:hover{background:var(--cobalt-deep)}
 .visit{font-weight:650;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .visit:hover{color:var(--cobalt-deep);text-decoration-thickness:2.5px}
 @media (max-width:760px){.phead{grid-template-columns:1fr}}
@@ -228,14 +235,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Vinkvelder med mat og intimkonsert, på turné over hele landet.</p>
             <ul class="flist"><li>Turnéplan med alle byer</li><li>Artistpresentasjoner</li><li>Vinkart</li><li>Billettsalg</li></ul>
-            
-            <a class="visit" href="https://www.winemakerstour.no" target="_blank" rel="noopener">winemakerstour.no</a>
           </div>
         </div>
         <div class="stage" style="--tone:#1d1a17">
           <img class="desk" src="/arbeid/winemakerstour.webp" width="1200" height="750" alt="Forsiden til Winemakers Tour på PC">
           <div class="phone"><img src="/arbeid/winemakerstour-mobil.webp" width="390" height="844" alt="Winemakers Tour på mobil"></div>
         </div>
+        <a class="visit-btn" href="https://www.winemakerstour.no" target="_blank" rel="noopener">Besøk winemakerstour.no</a>
       </div>
     </article>
 
@@ -246,14 +252,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Viner laget sammen med bandet Postgirobygget. Bak siden ligger et eget driftssystem med innlogging.</p>
             <ul class="flist"><li>Lagerstyring</li><li>Kundekartotek</li><li>Sjekk av skjenkebevilgning</li><li>Innlogging for restauranter</li><li>Plukksedler og følgesedler</li><li>Salgshistorikk og utvikling</li></ul>
-            
-            <a class="visit" href="https://www.pgb.vin" target="_blank" rel="noopener">pgb.vin</a>
           </div>
         </div>
         <div class="stage" style="--tone:#e9dcc6">
           <img class="desk" src="/arbeid/pgb.webp" width="1200" height="595" alt="Forsiden til PGB Vin på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/pgb-mobil.webp" width="390" height="844" alt="PGB Vin på mobil" loading="lazy"></div>
         </div>
+        <a class="visit-btn" href="https://www.pgb.vin" target="_blank" rel="noopener">Besøk pgb.vin</a>
       </div>
     </article>
 
@@ -264,14 +269,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Profesjonelle høyttalere for konserter og scener, presentert for et internasjonalt marked.</p>
             <ul class="flist"><li>3D-visning av produktene</li><li>Lyssatte produktbilder</li><li>Produktkatalog</li><li>Nedlastinger og dokumentasjon</li></ul>
-            
-            <a class="visit" href="https://www.11acoustics.com" target="_blank" rel="noopener">11acoustics.com</a>
           </div>
         </div>
         <div class="stage" style="--tone:#2a1313">
           <img class="desk" src="/arbeid/11acoustics.webp" width="1200" height="750" alt="Forsiden til 11acoustics på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/11acoustics-mobil.webp" width="390" height="844" alt="11acoustics på mobil" loading="lazy"></div>
         </div>
+        <a class="visit-btn" href="https://www.11acoustics.com" target="_blank" rel="noopener">Besøk 11acoustics.com</a>
       </div>
     </article>
 
@@ -282,14 +286,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Sommerfestival med vin, mat og musikk på Kranaskjæret, med eget verktøy for arrangørene.</p>
             <ul class="flist"><li>Program og billetter</li><li>Innlogging for drift</li><li>Avtaler og sponsoravtaler</li><li>Plakatverktøy</li><li>Nyhetsbrevmaler</li></ul>
-            
-            <a class="visit" href="https://www.vinivaagen.no" target="_blank" rel="noopener">vinivaagen.no</a>
           </div>
         </div>
         <div class="stage" style="--tone:#1f3340">
           <img class="desk" src="/arbeid/vinivaagen.webp" width="1200" height="750" alt="Forsiden til Vin i Vågen på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/vinivaagen-mobil.webp" width="390" height="844" alt="Vin i Vågen på mobil" loading="lazy"></div>
         </div>
+        <a class="visit-btn" href="https://www.vinivaagen.no" target="_blank" rel="noopener">Besøk vinivaagen.no</a>
       </div>
     </article>
 
@@ -300,14 +303,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Anleggsgartner som viser fram prosjektene sine og tar imot forespørsler.</p>
             <ul class="flist"><li>Tjenester og prosjektbilder</li><li>Tilbudsforespørsel</li><li>Norsk og engelsk</li></ul>
-            
-            <a class="visit" href="https://m-le.no" target="_blank" rel="noopener">m-le.no</a>
           </div>
         </div>
         <div class="stage" style="--tone:#cfdcc4">
           <img class="desk" src="/arbeid/mle.webp" width="1200" height="750" alt="Forsiden til Miljø og Landskapsentreprenørene på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/mle-mobil.webp" width="390" height="844" alt="Miljø og Landskapsentreprenørene på mobil" loading="lazy"></div>
         </div>
+        <a class="visit-btn" href="https://m-le.no" target="_blank" rel="noopener">Besøk m-le.no</a>
       </div>
     </article>
 
@@ -318,14 +320,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
           <div>
             <p>Fire viner fra Moldova, med egen inngang for serveringssteder.</p>
             <ul class="flist"><li>Produktsider</li><li>Kjøp via Vinmonopolet</li><li>Side for hoteller og restauranter</li></ul>
-            
-            <a class="visit" href="https://siegubbavin.no" target="_blank" rel="noopener">siegubbavin.no</a>
           </div>
         </div>
         <div class="stage" style="--tone:#3a2f17">
           <img class="desk" src="/arbeid/siegubba.webp" width="1200" height="595" alt="Forsiden til Sie Gubba Vin på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/siegubba-mobil.webp" width="390" height="844" alt="Sie Gubba Vin på mobil" loading="lazy"></div>
         </div>
+        <a class="visit-btn" href="https://siegubbavin.no" target="_blank" rel="noopener">Besøk siegubbavin.no</a>
       </div>
     </article>
   </section>
