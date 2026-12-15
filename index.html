@@ -110,32 +110,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 @media (max-width:540px){.caps{grid-template-columns:1fr}.caps li{padding:18px 0}}
 
 /* Work */
-.work{background:var(--white);margin-top:calc(-1 * clamp(24px,4vw,48px));position:relative;padding:clamp(56px,8vw,104px) 0 0;border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0}
-.work-head{margin-bottom:clamp(8px,2vw,24px)}
+.work{margin-top:calc(-1 * clamp(24px,4vw,48px));position:relative}
+.work-head{background:var(--white);padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(40px,6vw,72px);border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0;max-width:none;padding-left:max(var(--gutter),calc((100% - var(--wrap))/2 + var(--gutter)));padding-right:max(var(--gutter),calc((100% - var(--wrap))/2 + var(--gutter)))}
 .work-head p{margin:12px 0 0;color:var(--muted);max-width:52ch}
-.project{padding:clamp(40px,6vw,72px) 0 0}
-.project:last-child{padding-bottom:clamp(56px,8vw,104px)}
+.project{padding:clamp(48px,7vw,96px) 0;background:var(--bg);color:var(--fg)}
 .phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 48px;align-items:start;margin-bottom:22px}
 .phead h3{margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.04;letter-spacing:-.035em;font-weight:750}
-.phead .where{display:block;margin-top:6px;color:var(--muted);font-size:1rem;font-weight:500;letter-spacing:0}
+.phead .where{display:block;margin-top:6px;color:var(--mu);font-size:1rem;font-weight:500;letter-spacing:0}
 .phead p{margin:0 0 14px;max-width:52ch}
 .flist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-weight:550}
 .flist li{position:relative;padding-left:20px}
-.flist li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:12px;background:var(--cobalt);clip-path:polygon(0 0,62% 0,100% 33%,100% 100%,0 100%)}
+.flist li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:12px;background:var(--ac);clip-path:polygon(0 0,62% 0,100% 33%,100% 100%,0 100%)}
 @media (max-width:600px){.flist{grid-template-columns:1fr}}
 .visit-btn{
   display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;
   padding:18px 24px;border-radius:clamp(14px,1.6vw,20px);
-  background:linear-gradient(120deg,#1b2172 0%,#33339a 100%);color:var(--white);text-decoration:none;
+  background:var(--ac);color:var(--acfg);text-decoration:none;
   font-weight:700;font-size:1.1rem;letter-spacing:-.01em;
 }
-.visit-btn:hover{background:linear-gradient(120deg,#151a5c 0%,#2a2a85 100%)}
+.visit-btn:hover{filter:brightness(1.08)}
 .visit{font-weight:650;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .visit:hover{color:var(--cobalt-deep);text-decoration-thickness:2.5px}
 @media (max-width:760px){.phead{grid-template-columns:1fr}}
 
 .stage{
-  position:relative;background:var(--tone);border-radius:clamp(16px,2vw,24px);overflow:hidden;
+  position:relative;background:var(--st);border-radius:clamp(16px,2vw,24px);overflow:hidden;
   padding:clamp(20px,4.5vw,64px) clamp(20px,4.5vw,64px) 0;
 }
 .stage .desk{width:86%;border-radius:8px 8px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
@@ -236,7 +235,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       <p>Alle er i bruk hos kundene i dag. Trykk på adressen for å besøke siden.</p>
     </div>
 
-    <article class="project">
+    <article class="project" style="--bg:radial-gradient(70% 60% at 75% 0%,rgba(214,184,120,.22) 0%,rgba(214,184,120,0) 70%),linear-gradient(170deg,#0d0b0a 0%,#1d1711 60%,#2b2116 100%);--fg:#f4ede0;--mu:#c9bba3;--ac:#d6b878;--acfg:#1a1410;--st:rgba(255,255,255,.05)">
       <div class="wrap">
         <div class="phead">
           <h3>Winemakers Tour<span class="where">Turné over hele Norge</span></h3>
@@ -245,7 +244,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>Turnéplan med alle byer</li><li>Artistpresentasjoner</li><li>Vinkart</li><li>Billettsalg</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(60% 80% at 50% 0%,rgba(214,184,120,.35) 0%,rgba(214,184,120,0) 70%),linear-gradient(160deg,#0d0b0a 0%,#241c13 55%,#4a3820 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/winemakerstour.webp" width="1200" height="750" alt="Forsiden til Winemakers Tour på PC">
           <div class="phone"><img src="/arbeid/winemakerstour-mobil.webp" width="390" height="844" alt="Winemakers Tour på mobil"></div>
         </div>
@@ -253,7 +252,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       </div>
     </article>
 
-    <article class="project flip">
+    <article class="project flip" style="--bg:radial-gradient(60% 70% at 85% 10%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 60%),linear-gradient(170deg,#f7f0e4 0%,#eddcbc 65%,#e0c48d 100%);--fg:#1a1410;--mu:#6b5a40;--ac:#c8902e;--acfg:#140f08;--st:rgba(255,255,255,.45)">
       <div class="wrap">
         <div class="phead">
           <h3>PGB Vin<span class="where">Viner med Postgirobygget</span></h3>
@@ -262,7 +261,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>Lagerstyring</li><li>Kundekartotek</li><li>Sjekk av skjenkebevilgning</li><li>Innlogging for restauranter</li><li>Plukksedler og følgesedler</li><li>Salgshistorikk og utvikling</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(70% 90% at 80% 10%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,#f5ede0 0%,#e6d2ad 55%,#cf9b3e 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/pgb.webp" width="1200" height="595" alt="Forsiden til PGB Vin på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/pgb-mobil.webp" width="390" height="844" alt="PGB Vin på mobil" loading="lazy"></div>
         </div>
@@ -270,7 +269,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" style="--bg:radial-gradient(60% 55% at 70% 55%,rgba(200,20,28,.35) 0%,rgba(200,20,28,0) 70%),linear-gradient(170deg,#070505 0%,#160606 55%,#2a0809 100%);--fg:#ffffff;--mu:#d6b5b5;--ac:#e0262c;--acfg:#ffffff;--st:rgba(255,255,255,.04)">
       <div class="wrap">
         <div class="phead">
           <h3>11acoustics<span class="where">Norsk produsent av lydutstyr</span></h3>
@@ -279,7 +278,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>3D-visning av produktene</li><li>Lyssatte produktbilder</li><li>Produktkatalog</li><li>Nedlastinger og dokumentasjon</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(60% 80% at 55% 35%,rgba(220,30,36,.55) 0%,rgba(220,30,36,0) 65%),linear-gradient(160deg,#080505 0%,#1f0808 55%,#3d0c0e 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/11acoustics.webp" width="1200" height="750" alt="Forsiden til 11acoustics på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/11acoustics-mobil.webp" width="390" height="844" alt="11acoustics på mobil" loading="lazy"></div>
         </div>
@@ -287,7 +286,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       </div>
     </article>
 
-    <article class="project flip">
+    <article class="project flip" style="--bg:radial-gradient(60% 60% at 20% 100%,rgba(216,195,160,.18) 0%,rgba(216,195,160,0) 70%),linear-gradient(170deg,#0f1418 0%,#1b2630 60%,#26343f 100%);--fg:#f3efe7;--mu:#bfc3c2;--ac:#d8c3a0;--acfg:#12171c;--st:rgba(255,255,255,.05)">
       <div class="wrap">
         <div class="phead">
           <h3>Vin i Vågen<span class="where">Kristiansund</span></h3>
@@ -296,7 +295,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>Program og billetter</li><li>Innlogging for drift</li><li>Avtaler og sponsoravtaler</li><li>Plakatverktøy</li><li>Nyhetsbrevmaler</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(70% 70% at 30% 100%,rgba(216,195,160,.30) 0%,rgba(216,195,160,0) 65%),linear-gradient(160deg,#12171c 0%,#223040 55%,#3d4a55 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/vinivaagen.webp" width="1200" height="750" alt="Forsiden til Vin i Vågen på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/vinivaagen-mobil.webp" width="390" height="844" alt="Vin i Vågen på mobil" loading="lazy"></div>
         </div>
@@ -304,7 +303,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       </div>
     </article>
 
-    <article class="project">
+    <article class="project" style="--bg:radial-gradient(60% 70% at 85% 0%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 60%),linear-gradient(170deg,#f1f5ec 0%,#d8e6c9 60%,#b7cf9c 100%);--fg:#16301b;--mu:#4b664d;--ac:#3f6b33;--acfg:#ffffff;--st:rgba(255,255,255,.4)">
       <div class="wrap">
         <div class="phead">
           <h3>Miljø og Landskaps&shy;entreprenørene<span class="where">Anleggsgartner i Trøndelag</span></h3>
@@ -313,7 +312,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>Tjenester og prosjektbilder</li><li>Tilbudsforespørsel</li><li>Norsk og engelsk</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(70% 80% at 80% 0%,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,#eef3e8 0%,#b9d1a0 55%,#5e8a45 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/mle.webp" width="1200" height="750" alt="Forsiden til Miljø og Landskapsentreprenørene på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/mle-mobil.webp" width="390" height="844" alt="Miljø og Landskapsentreprenørene på mobil" loading="lazy"></div>
         </div>
@@ -321,7 +320,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       </div>
     </article>
 
-    <article class="project flip">
+    <article class="project flip" style="--bg:radial-gradient(55% 60% at 90% 15%,rgba(201,166,72,.25) 0%,rgba(201,166,72,0) 70%),linear-gradient(170deg,#050505 0%,#121009 60%,#1f1a0b 100%);--fg:#ffffff;--mu:#cfc39a;--ac:#c9a648;--acfg:#0a0a0a;--st:rgba(255,255,255,.04)">
       <div class="wrap">
         <div class="phead">
           <h3>Sie Gubba Vin<span class="where">Vinimportør</span></h3>
@@ -330,7 +329,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
             <ul class="flist"><li>Produktsider</li><li>Kjøp via Vinmonopolet</li><li>Side for hoteller og restauranter</li></ul>
           </div>
         </div>
-        <div class="stage" style="--tone:radial-gradient(55% 75% at 85% 20%,rgba(201,166,72,.40) 0%,rgba(201,166,72,0) 65%),linear-gradient(160deg,#060606 0%,#1a170f 55%,#2f2812 100%)">
+        <div class="stage">
           <img class="desk" src="/arbeid/siegubba.webp" width="1200" height="595" alt="Forsiden til Sie Gubba Vin på PC" loading="lazy">
           <div class="phone"><img src="/arbeid/siegubba-mobil.webp" width="390" height="844" alt="Sie Gubba Vin på mobil" loading="lazy"></div>
         </div>
