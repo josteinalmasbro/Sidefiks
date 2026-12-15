@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sidefiks – nettsider som ligner på bedriften din</title>
 <meta name="description" content="Sidefiks lager nettsider for bedrifter i alle størrelser, med nettbutikk, SMS-varsler, nyhetsbrev, flere språk og mer. Se sider vi har laget for Winemakers Tour, PGB Vin, 11acoustics, Vin i Vågen, Miljø og Landskapsentreprenørene og Sie Gubba Vin.">
-<meta name="theme-color" content="#2f3cff">
+<meta name="theme-color" content="#151a5c">
 <meta property="og:title" content="Sidefiks – nettsider som ligner på bedriften din">
 <meta property="og:description" content="Se sider vi har laget for kunder. Nettsider fra 15 000 kr eks. mva., eller fra 990 kr eks. mva. i måneden.">
 <meta property="og:image" content="/arbeid/winemakerstour.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 2h16l8 8v20H4z' fill='%232f3cff'/%3E%3Cpath d='M20 2v8h8z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 2h16l8 8v20H4z' fill='%232c36c9'/%3E%3Cpath d='M20 2v8h8z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{
@@ -18,8 +18,10 @@
   font-weight:400 900;font-display:swap;
 }
 :root{
-  --cobalt:#2f3cff;
-  --cobalt-deep:#1d27c9;
+  --cobalt:#2c36c9;
+  --cobalt-deep:#1f278f;
+  --night:#11143f;
+  --grad:radial-gradient(110% 80% at 85% 80%,rgba(255,190,90,.14) 0%,rgba(255,190,90,0) 50%),radial-gradient(80% 70% at 0% 0%,rgba(140,110,255,.35) 0%,rgba(140,110,255,0) 60%),linear-gradient(165deg,#0f1238 0%,#1b2172 50%,#33339a 100%);
   --ink:#12142b;
   --muted:#565a73;
   --paper:#f5f6fb;
@@ -49,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .logo b{font-weight:800;font-size:1.45rem;letter-spacing:-.045em;line-height:1}
 
 /* Hero */
-.hero{background:var(--cobalt);color:var(--white);position:relative;overflow:hidden}
+.hero{background:var(--grad);color:var(--white);position:relative;overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;height:76px}
 .top .logo svg .page{fill:var(--white)}
 .nav{display:flex;gap:28px;align-items:center}
@@ -122,10 +124,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .visit-btn{
   display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;
   padding:18px 24px;border-radius:clamp(14px,1.6vw,20px);
-  background:var(--cobalt);color:var(--white);text-decoration:none;
+  background:linear-gradient(120deg,#1b2172 0%,#33339a 100%);color:var(--white);text-decoration:none;
   font-weight:700;font-size:1.1rem;letter-spacing:-.01em;
 }
-.visit-btn:hover{background:var(--cobalt-deep)}
+.visit-btn:hover{background:linear-gradient(120deg,#151a5c 0%,#2a2a85 100%)}
 .visit{font-weight:650;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .visit:hover{color:var(--cobalt-deep);text-decoration-thickness:2.5px}
 @media (max-width:760px){.phead{grid-template-columns:1fr}}
@@ -165,7 +167,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 @media (max-width:640px){.pboxes{grid-template-columns:1fr}}
 
 /* Contact */
-.contact{background:var(--cobalt);color:var(--white);padding:clamp(64px,10vw,128px) 0 0;position:relative;overflow:hidden}
+.contact{background:var(--grad);color:var(--white);padding:clamp(64px,10vw,128px) 0 0;position:relative;overflow:hidden}
 .contact h2{margin:0;font-size:clamp(2.4rem,6vw,5rem);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:14ch}
 .contact p{color:#d9dcff;max-width:46ch;margin:20px 0 32px;font-size:1.15rem}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(64px,9vw,112px);padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.25);color:#c9ccff;font-size:.95rem}
