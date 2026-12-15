@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 @media (max-width:640px){.nav .hide-s{display:none}}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,720px);padding:clamp(24px,4vw,40px) 0 clamp(48px,7vw,88px)}
-.hero h1{margin:0;font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.hero h1{margin:0;text-wrap:balance;font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.045em;font-weight:800}
 .hero .sub{margin:28px 0 0;max-width:40ch;font-size:clamp(1.1rem,1.5vw,1.3rem);color:#d9dcff}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .btn{display:inline-block;text-decoration:none;font-weight:650;padding:14px 24px;border-radius:999px}
@@ -83,9 +83,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 @keyframes fanout{from{transform:translateX(-50%) rotate(0deg) translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.fan .ph{animation:none}}
 @media (max-width:860px){
-  .hero-grid{grid-template-columns:1fr;min-height:0}
-  .fan{height:clamp(300px,80vw,440px);margin-top:12px}
-  .fan .ph{width:clamp(110px,30vw,170px)}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:0;padding-top:12px}
+  .hero-text{display:contents}
+  .hero h1{order:1}
+  .fan{order:2;height:clamp(250px,68vw,400px);margin:8px 0 4px}
+  .hero .sub{order:3;margin-top:20px}
+  .hero .acts{order:4}
+  .fan .ph{width:clamp(100px,27vw,160px)}
 }
 
 /* Features */
@@ -185,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
     </div>
 
     <div class="hero-grid">
-      <div>
+      <div class="hero-text">
         <h1>Nettsider som ligner på bedriften din.</h1>
         <p class="sub">Vi lager nettsider for bedrifter i alle størrelser, fra festivaler og vinprodusenter til anleggsgartnere og lydprodusenter.</p>
         <div class="acts">
