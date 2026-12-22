@@ -1,9 +1,9 @@
 'use strict';
 const { esc } = require('./render');
 
-async function sendEmail({ to, subject, text, html, replyTo }) {
+async function sendEmail({ to, subject, text, html, replyTo, from: fromOverride }) {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  const from = fromOverride || process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !from) {
     if (process.env.LOCAL_STORE_DIR) {
       console.log(`[local mail] to=${to} subject=${subject}\n${text}`);
