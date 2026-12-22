@@ -26,6 +26,8 @@ async function sendLoginCode(email, code) {
   const { content: site } = await content.getLive();
   await sendEmail({
     to: email,
+    // Own sender, so the code is not shown as coming from the person behind the contact address.
+    from: process.env.ADMIN_FROM_EMAIL || 'm-le.no nettsideadmin <noreply@m-le.no>',
     subject: `Innloggingskode: ${code}`,
     text: `Koden din for å logge inn på m-le.no/admin er: ${code}\n\nKoden gjelder i 10 minutter. Har du ikke bedt om den, kan du se bort fra denne e-posten.`,
     html: brandedEmail({
