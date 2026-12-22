@@ -1,27 +1,33 @@
-MILJØ OG LANDSKAPSENTREPRENØRENE AS
+MILJØ OG LANDSKAPSENTREPRENØRENE AS – m-le.no
 
-NETTSIDEINNHOLD
-Norsk og engelsk tekst ligger i content.js. Oppdater begge språkversjonene
-når synlige tekster endres. Prosjektgalleriet i samme fil bruker bildene
-i assets-mappen. Prosjektbildene er levert for bedriftens arbeid.
+REDIGERE INNHOLD
+Tekster (norsk og engelsk), forsidebilde, om oss-bilde, prosjektgalleri og
+kontaktinfo redigeres på https://m-le.no/admin. Endringer publiseres med
+«Publiser» og vises på siden innen ett minutt. Hver publisering lagres i
+«Historikk», og en tidligere versjon kan gjenopprettes.
 
-KONTAKT
-Kontaktinformasjon og skjema står i index.html. Skjemaet sender henvendelsen
-til bedriftens e-post via api/contact.js, og sender en profilert bekreftelse
-til e-postadressen kunden oppgir. Telefonlenken går til bedriftens nummer.
+INNLOGGING
+Alle med e-postadresse på @m-le.no kan logge inn. Første gang (og på nye
+enheter) sendes en 6-sifret kode på e-post. Deretter lager man en 4-sifret
+PIN som gjelder på den enheten. 5 feil PIN-forsøk krever ny e-postkode.
+Andre adresser kan gis tilgang med miljøvariabelen ADMIN_EXTRA_EMAILS
+(kommaseparert) i Vercel-prosjektet m-le-no.
 
-E-POSTTJENESTE
-API-et bruker Resend. Før skjemaet kan sende e-post, må Vercel-prosjektet ha
-miljøvariablene RESEND_API_KEY og CONTACT_FROM_EMAIL. CONTACT_FROM_EMAIL må
-være en avsenderadresse på et domene som er verifisert i Resend. CONTACT_TO_EMAIL
-kan brukes til å endre mottaker; standardmottaker er arnt@m-le.no. Legg aldri
-API-nøkler i nettleserkoden eller i Git.
-
-SØKEMOTORER
-Siden er satt opp med indeksering, canonical-adresse på https://m-le.no/,
-tittel og beskrivelse for søkemotorer og sosiale delinger.
+HENVENDELSER
+Kontaktskjemaet sender e-post til CONTACT_TO_EMAIL (standard arnt@m-le.no)
+og en bekreftelse til kunden via Resend. Henvendelsen lagres også og vises
+under «Henvendelser» i admin. Lagrede henvendelser slettes automatisk etter
+12 måneder (personvern).
 
 TEKNISK
-Siden bruker ren HTML, CSS og JavaScript uten byggesteg eller eksterne
-biblioteker. Relative filstier gjør at den fungerer både på /miljo/ og som
-egen Vercel-side fra prosjektets rotmappe.
+- public/: statiske filer (CSS, app.js, bilder, admin-siden).
+- template.html + lib/render.js: forsiden lages på serveren (api/page.js),
+  så Google ser all tekst uten JavaScript.
+- data/content.json: standardinnhold, brukes til noen har publisert fra admin.
+- Publisert innhold, opplastede bilder, henvendelser og innlogging lagres i en
+  privat Vercel Blob-butikk koblet til prosjektet.
+- Miljøvariabler: SESSION_SECRET (minst 32 tegn), RESEND_API_KEY,
+  CONTACT_FROM_EMAIL, valgfritt CONTACT_TO_EMAIL og ADMIN_EXTRA_EMAILS.
+- Lokal test: LOCAL_STORE_DIR=/tmp/store gjør at alt lagres som filer.
+- Ingen informasjonskapsler for sporing. Innlogging bruker to nødvendige
+  informasjonskapsler (mle_session, mle_device) som bare settes for admin.
