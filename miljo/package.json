@@ -1,0 +1,8 @@
+{
+  "name": "m-le-no",
+  "private": true,
+  "description": "Nettside og admin for Milj\u00f8 og Landskapsentrepren\u00f8rene AS (m-le.no)",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}
