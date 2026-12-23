@@ -2,123 +2,232 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0d26">
 <title>Trafikk – Sidefiks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 4h28l16 16v40H10z' fill='%23ff5fa2'/%3E%3Cpath d='M38 4v16h16z' fill='%23c2306d'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--cobalt:#2c36c9;--night:#11143f;--ink:#12142b;--muted:#565a73;--paper:#f5f6fb;--lilac:#e2e3ff;--sun:#ffc83d;--line:#d9dbea;--pink:#ff5fa2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
-header{background:var(--night);color:#fff}
-.bar{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.bar img{height:30px;width:auto}
-.bar h1{font-size:18px;margin:0 auto 0 4px;font-weight:700;letter-spacing:.02em}
-main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
-button,select{font:inherit}
-.btn{border:0;border-radius:999px;background:var(--cobalt);color:#fff;font-weight:700;padding:10px 18px;cursor:pointer;min-height:42px}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff55}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
-.tab[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
-.range{margin-left:auto;display:flex;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px}
-.range button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--muted)}
-.range button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h2{font-size:14px;margin:0 0 12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.kpi{font-size:44px;font-weight:900;line-height:1;color:var(--night)}
-.kpi small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:6px}
-.wide{grid-column:1/-1}
-.half{grid-column:span 2}
-.chart{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:8px}
-.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%}
-.chart .b{width:100%;background:var(--cobalt);border-radius:5px 5px 0 0;min-height:2px}
-.chart .col:hover .b{background:var(--pink)}
-.chart .l{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap}
-.list{list-style:none;margin:0;padding:0}
-.list li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:4px;border-radius:8px;overflow:hidden;font-size:15px}
-.list li span{position:relative;z-index:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list li b{position:relative;z-index:1}
-.list li i{position:absolute;inset:0 auto 0 0;background:var(--lilac);border-radius:8px}
-.empty{color:var(--muted);font-size:14px}
-.msg{padding:12px 16px;border-radius:12px;background:#fff3d1;border:1px solid #f0d58a;margin-bottom:16px}
-.login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
-.login h2{margin:0 0 6px;font-size:26px}
-.login input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;margin:14px 0}
-.login .btn{width:100%}
-.err{color:#b4235a;min-height:1.4em;margin:8px 0 0;font-size:14px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}.half,.wide{grid-column:auto}.range{margin-left:0}.kpi{font-size:36px}}
+:root{color-scheme:dark;--bg:#0b0d26;--s1:#141838;--s2:#1b2048;--line:#272d5c;--ink:#f3f4ff;--mute:#9aa0c8;--dim:#676d99;--accent:#8f98ff;--sun:#ffc83d;--up:#3fd68b;--down:#ff7a8a;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;background:radial-gradient(900px 500px at 85% -10%,#2c36c955,transparent 60%),radial-gradient(700px 420px at -10% 10%,#ff5fa222,transparent 60%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#0b0d26cc;border-bottom:1px solid #ffffff0f;padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.top img{height:26px;width:auto;display:block}
+.pill{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 #3fd68b88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3fd68b00}100%{box-shadow:0 0 0 0 #3fd68b00}}
+.icon-btn{margin-left:auto;border:1px solid var(--line);background:var(--s1);border-radius:999px;height:38px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--mute)}
+.icon-btn:hover{color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:18px 18px calc(60px + env(safe-area-inset-bottom))}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:2px 18px;scroll-padding-inline:18px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--mute);transition:.15s}
+.chip .d{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:18px;max-width:420px}
+.seg button{border:0;background:none;border-radius:10px;padding:8px 0;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.card{background:linear-gradient(180deg,#181c44,#13163a);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.hero .big{font-size:clamp(52px,12vw,84px);font-weight:900;line-height:.95;letter-spacing:-.03em}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--mute);font-size:14px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:13px;padding:3px 9px;border-radius:999px;background:#ffffff10}
+.delta.up{color:var(--up);background:#3fd68b1a}.delta.down{color:var(--down);background:#ff7a8a1a}
+.chart{position:relative;margin-top:16px;height:190px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .ax{fill:var(--dim);font-size:11px}
+.tip{position:absolute;top:0;pointer-events:none;background:#0b0d26f0;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .1s}
+.tip b{display:block;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
+.tile{cursor:pointer;transition:transform .15s,border-color .15s;padding:18px 18px 0}
+.tile:hover{transform:translateY(-2px);border-color:#3a428a}
+.tile .h{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px}
+.tile .h .d{width:10px;height:10px;border-radius:50%;flex:none}
+.tile .dom{color:var(--dim);font-size:13px;margin:2px 0 12px 19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tile .n strong{font-size:38px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.tile .n small{color:var(--mute);font-size:13px}
+.spark{height:64px;margin:10px -18px 0}
+.spark svg{display:block;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi .v{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bars li .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}
+.bars li .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars li .t b{font-variant-numeric:tabular-nums}
+.bars li .b{height:6px;border-radius:999px;background:#ffffff0d;overflow:hidden}
+.bars li .b i{display:block;height:100%;border-radius:999px;background:var(--c,var(--accent))}
+.stack{display:flex;gap:2px;height:14px;border-radius:999px;overflow:hidden;margin:6px 0 14px}
+.stack i{display:block;height:100%}
+.legend{display:grid;gap:8px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:8px}.legend div b{margin-left:auto}
+.legend .d{width:10px;height:10px;border-radius:3px}
+.empty{color:var(--dim);font-size:14px;margin:0}
+.note{display:flex;gap:12px;align-items:flex-start;background:#ffc83d12;border:1px solid #ffc83d33;color:#ffe3a1;border-radius:16px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.note i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-top:6px;animation:pulse 2s infinite}
+.back{border:0;background:none;color:var(--mute);font-weight:700;cursor:pointer;padding:0;margin:0 0 10px}
+.dhead{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.dhead h1{margin:0;font-size:clamp(26px,6vw,36px);letter-spacing:-.02em}
+.dhead .d{width:14px;height:14px;border-radius:50%}
+.dsub{color:var(--mute);margin:0 0 16px;font-size:14px}.dsub a{color:var(--mute)}
+.login{max-width:380px;margin:12vh auto 0;text-align:center}
+.login img{height:40px;margin-bottom:22px}
+.login .card{text-align:left;padding:26px}
+.login h1{margin:0 0 4px;font-size:26px}
+.login p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.login input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px;outline:none}
+.login input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8f98ff33}
+.go{width:100%;height:50px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(90deg,#2c36c9,#6b4ff0);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.err{color:var(--down);min-height:1.3em;margin:10px 0 0;font-size:14px}
+.skel{height:120px;border-radius:var(--r);background:linear-gradient(90deg,var(--s1),var(--s2),var(--s1));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:first-child{grid-column:1/-1}.seg{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="bar"><img src="/assets/logo/sidefiks-logo.svg" alt="Sidefiks"><h1>Trafikk</h1><button class="btn ghost" id="logout" hidden>Logg ut</button></div></header>
-<main id="app"><p class="empty">Laster …</p></main>
+<header class="top"><div class="in"><img src="/assets/logo/sidefiks-logo.svg" alt="Sidefiks"><span class="pill"><i></i>Trafikk</span><button class="icon-btn" id="logout" hidden>Logg ut</button></div></header>
+<main id="app"><div class="skel"></div></main>
 <script>
 (function(){
 const app=document.getElementById('app'),out=document.getElementById('logout');
+const COLORS=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>new Intl.NumberFormat('nb-NO').format(n||0);
-let sites=[],site=localStorage.getItem('sf-site')||'all',days=Number(localStorage.getItem('sf-days'))||7;
-async function api(a,opt={}){const r=await fetch('/api/trafikk?a='+a+(opt.q||''),{method:opt.method||'GET',headers:{'Content-Type':'application/json'},body:opt.body?JSON.stringify(opt.body):undefined,credentials:'same-origin'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Feil'),{status:r.status});return d;}
-// Tall fra Vercel: finn antall og eventuelle besøkende uansett feltnavn
-const num=r=>{if(typeof r==='number')return r;if(!r||typeof r!=='object')return 0;for(const k of ['count','total','pageviews','pageViews','visits','value'])if(typeof r[k]==='number')return r[k];for(const k in r)if(typeof r[k]==='number'&&k!=='timestamp')return r[k];return 0;};
+const fmt=n=>new Intl.NumberFormat('nb-NO').format(Math.round(n||0));
+let sites=[],site=localStorage.getItem('sf-site')||'all',days=Number(localStorage.getItem('sf-days'))||7,seq=0;
+const color=id=>COLORS[Math.max(0,sites.findIndex(s=>s.id===id))%COLORS.length];
+async function api(a,opt={}){const r=await fetch('/api/trafikk?a='+a+(opt.q||''),{method:opt.method||'GET',headers:{'Content-Type':'application/json'},body:opt.body?JSON.stringify(opt.body):undefined,credentials:'same-origin'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Noe gikk galt'),{status:r.status});return d;}
+const num=r=>{if(typeof r==='number')return r;if(!r||typeof r!=='object')return 0;for(const k of ['total','count','pageviews','pageViews','visits','value'])if(typeof r[k]==='number')return r[k];for(const k in r)if(typeof r[k]==='number'&&!/time|devices|visitors|unique/i.test(k))return r[k];return 0;};
 const visitors=r=>{if(!r||typeof r!=='object')return null;for(const k of ['devices','visitors','uniqueVisitors','unique'])if(typeof r[k]==='number')return r[k];return null;};
+const periodTxt=()=>days===1?'siste 24 timer':'siste '+days+' dager';
+function delta(cur,prev){
+  if(prev==null)return '';const p=num(prev);
+  if(!p&&!cur)return '<span class="delta">± 0</span>';
+  if(!p)return '<span class="delta up">Ny trafikk</span>';
+  const pc=Math.round((cur-p)/p*100);if(pc===0)return '<span class="delta" title="Mot forrige periode">± 0 %</span>';
+  return '<span class="delta '+(pc>=0?'up':'down')+'" title="Mot forrige periode">'+(pc>=0?'▲':'▼')+' '+Math.abs(pc)+' %</span>';
+}
+// Fyll inn tomme timer/dager så grafen blir sammenhengende
+function series(rows,since,until,grain){
+  const step=grain==='hour'?36e5:864e5,start=new Date(since),end=new Date(until);
+  if(grain==='hour')start.setMinutes(0,0,0);else start.setHours(0,0,0,0);
+  const key=t=>{const d=new Date(t);if(grain==='hour')d.setMinutes(0,0,0);else d.setHours(0,0,0,0);return d.getTime();};
+  const m=new Map();
+  (rows||[]).forEach(r=>{const t=r.timestamp||r.day||r.hour||r.date||r.time;if(!t)return;const k=key(t);if(!isNaN(k))m.set(k,(m.get(k)||0)+num(r));});
+  const outp=[];for(let t=start.getTime();t<=end.getTime();t+=step){const k=key(t);outp.push({t:k,v:m.get(k)||0});}
+  return outp;
+}
+const tlabel=(t,grain)=>{const d=new Date(t);return grain==='hour'?String(d.getHours()).padStart(2,'0')+':00':d.toLocaleDateString('nb-NO',{day:'numeric',month:'short'});};
+function path(pts,w,h,pad){
+  const max=Math.max(1,...pts.map(p=>p.v)),n=pts.length;
+  const xy=pts.map((p,i)=>[n<2?w/2:i/(n-1)*w,pad+(h-pad*2)*(1-p.v/max)]);
+  let d='M'+xy[0][0]+','+xy[0][1];
+  for(let i=1;i<xy.length;i++){const [x0,y0]=xy[i-1],[x1,y1]=xy[i],cx=(x0+x1)/2;d+=' C'+cx+','+y0+' '+cx+','+y1+' '+x1+','+y1;}
+  return {d,xy,max};
+}
+let gid=0;
+function sparkSVG(pts,c,h){
+  const w=300,{d}=path(pts,w,h,6),id='g'+(++gid);
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".45"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+w+','+h+' L0,'+h+' Z" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+}
+function bigChart(el,pts,c,grain){
+  const draw=()=>{
+    const w=el.clientWidth,h=el.clientHeight,ch=h-22;if(!w)return;
+    const {d,xy,max}=path(pts,w,ch,8),id='g'+(++gid);
+    const ticks=[0,.5,1].map(f=>({y:8+(ch-16)*(1-f),v:max*f}));
+    const every=Math.max(1,Math.ceil(pts.length/(w<500?4:7)));
+    el.innerHTML='<svg role="img" aria-label="Sidevisninger over tid"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".4"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs>'+
+      ticks.map(t=>'<line x1="0" x2="'+w+'" y1="'+t.y+'" y2="'+t.y+'" stroke="#ffffff10"/><text class="ax" x="'+w+'" y="'+(t.y-4)+'" text-anchor="end">'+(t.v?fmt(t.v):'')+'</text>').join('')+
+      '<path d="'+d+' L'+w+','+ch+' L0,'+ch+' Z" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>'+
+      pts.map((p,i)=>i%every===0?'<text class="ax" x="'+Math.min(w-20,Math.max(20,xy[i][0]))+'" y="'+(h-4)+'" text-anchor="middle">'+esc(tlabel(p.t,grain))+'</text>':'').join('')+
+      '<line class="cx" x1="0" x2="0" y1="0" y2="'+ch+'" stroke="#ffffff40" stroke-dasharray="3 3" opacity="0"/><circle class="cd" r="5" fill="'+c+'" stroke="#0b0d26" stroke-width="2" opacity="0"/></svg><div class="tip"></div>';
+    const svg=el.querySelector('svg'),cx=el.querySelector('.cx'),cd=el.querySelector('.cd'),tip=el.querySelector('.tip');
+    const move=e=>{const r=svg.getBoundingClientRect(),x=(e.touches?e.touches[0]:e).clientX-r.left;const i=Math.max(0,Math.min(pts.length-1,Math.round(x/w*(pts.length-1))));const [px,py]=xy[i];
+      cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('opacity',1);cd.setAttribute('cx',px);cd.setAttribute('cy',py);cd.setAttribute('opacity',1);
+      tip.innerHTML='<b>'+fmt(pts[i].v)+'</b>'+esc(tlabel(pts[i].t,grain));tip.style.left=Math.min(w-50,Math.max(50,px))+'px';tip.style.top=Math.max(0,py-58)+'px';tip.style.opacity=1;};
+    const leave=()=>{cx.setAttribute('opacity',0);cd.setAttribute('opacity',0);tip.style.opacity=0;};
+    svg.addEventListener('pointermove',move);svg.addEventListener('touchmove',move,{passive:true});svg.addEventListener('pointerleave',leave);svg.addEventListener('touchend',leave);
+  };
+  draw();new ResizeObserver(()=>draw()).observe(el);
+}
+function bars(rows,key,label,c){
+  const m=new Map();(rows||[]).forEach(r=>{const n=label?label(r[key]):(r[key]||'(ukjent)');if(num(r)>0)m.set(n,(m.get(n)||0)+num(r));});
+  rows=[...m].map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v);key='n';label=null;const num0=num;const num1=r=>r.v;
+  if(!rows.length)return '<p class="empty">Ingen data ennå.</p>';
+  const max=Math.max(...rows.map(num1));
+  return '<ul class="bars" style="--c:'+(c||'var(--accent)')+'">'+rows.map(r=>'<li><div class="t"><span>'+esc(r.n)+'</span><b>'+fmt(r.v)+'</b></div><div class="b"><i style="width:'+Math.max(2,r.v/max*100)+'%"></i></div></li>').join('')+'</ul>';
+}
+const pageName=p=>{if(!p||p==='/'||p==='/forside')return 'Forside';const k=p.split('?')[0].replace(/\/$/,'');const n={'/program':'Program','/artistene':'Artistene','/billetter':'Billetter','/arena':'Arena','/utstillere':'Utstillere','/nyheter':'Nyheter','/sponsor':'Bli sponsor'};return n[k]||k;};
+const refName=h=>!h?'Direkte / ukjent':h.replace(/^www\./,'').replace(/^(l|m|lm)\.facebook\.com$/,'facebook.com').replace(/^l\.instagram\.com$/,'instagram.com');
+const devName=d=>({desktop:'PC',mobile:'Mobil',tablet:'Nettbrett'})[String(d||'').toLowerCase()]||d||'Annet';
+let cn;try{cn=new Intl.DisplayNames(['nb'],{type:'region'});}catch(e){}
+const flag=c=>/^[A-Z]{2}$/.test(c||'')?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))+' ':'';
+const countryName=c=>{let n=c;try{n=c&&cn?cn.of(c):c;}catch(e){}return flag(c)+(n||'Ukjent');};
+function devices(rows){
+  rows=(rows||[]).filter(r=>num(r)>0);if(!rows.length)return '<p class="empty">Ingen data ennå.</p>';
+  const tot=rows.reduce((a,r)=>a+num(r),0),cols=['#8f98ff','#e24d8b','#00a888','#d28e05'];
+  return '<div class="stack">'+rows.map((r,i)=>'<i style="width:'+(num(r)/tot*100)+'%;background:'+cols[i%4]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<div><span class="d" style="background:'+cols[i%4]+'"></span>'+esc(devName(r.deviceType))+'<b>'+Math.round(num(r)/tot*100)+' %</b></div>').join('')+'</div>';
+}
 function login(msg){
   out.hidden=true;
-  app.innerHTML='<form class="login"><h2>Logg inn</h2><p class="empty">Trafikk på sidene som Sidefiks drifter.</p><input type="password" name="pw" placeholder="Passord" autocomplete="current-password" required aria-label="Passord"><button class="btn">Logg inn</button><p class="err" role="alert">'+esc(msg||'')+'</p></form>';
+  app.innerHTML='<form class="login"><div class="card"><h1>Logg inn</h1><p>Trafikken på alle sidene til Sidefiks, samlet på ett sted.</p><input type="password" name="pw" placeholder="Passord" autocomplete="current-password" required aria-label="Passord"><button class="go">Logg inn</button><p class="err" role="alert">'+esc(msg||'')+'</p></div></form>';
   const f=app.querySelector('form');f.pw.focus();
-  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{await api('login',{method:'POST',body:{password:f.pw.value}});start();}catch(err){f.querySelector('.err').textContent=err.message;b.disabled=false;f.pw.select();}};
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Logger inn …';try{await api('login',{method:'POST',body:{password:f.pw.value}});start();}catch(err){f.querySelector('.err').textContent=err.message;b.disabled=false;b.textContent='Logg inn';f.pw.select();}};
 }
-function list(rows,key,label){
-  rows=(rows||[]).filter(r=>num(r)>0);
-  if(!rows.length)return '<p class="empty">Ingen data ennå.</p>';
-  const max=Math.max(...rows.map(num));
-  return '<ul class="list">'+rows.map(r=>{const name=label?label(r[key]):r[key];return '<li><i style="width:'+Math.max(3,num(r)/max*100)+'%"></i><span>'+esc(name||'(ukjent)')+'</span><b>'+fmt(num(r))+'</b></li>';}).join('')+'</ul>';
-}
-const pageName=p=>{if(!p||p==='/')return 'Forside';const n={'/program':'Program','/artistene':'Artistene','/billetter':'Billetter','/arena':'Arena','/utstillere':'Utstillere','/nyheter':'Nyheter','/sponsor':'Bli sponsor','/forside':'Forside'};const k=p.split('?')[0];return n[k]||k;};
-const refName=h=>!h?'Direkte / ukjent':h.replace(/^www\./,'').replace(/^(l|m|lm)\.facebook\.com$/,'facebook.com');
-const devName=d=>({desktop:'PC',mobile:'Mobil',tablet:'Nettbrett'})[String(d||'').toLowerCase()]||d;
-let cn;try{cn=new Intl.DisplayNames(['nb'],{type:'region'});}catch(e){}
-const countryName=c=>{try{return c&&cn?cn.of(c):c;}catch(e){return c;}};
-async function load(){
-  localStorage.setItem('sf-site',site);localStorage.setItem('sf-days',days);
-  const all=site==='all',s=all?{domain:'alle sider'}:(sites.find(x=>x.id===site)||sites[0]);if(!all)site=s.id;
-  app.innerHTML='<div class="controls"><div class="tabs"><button class="tab" data-s="all" aria-pressed="'+all+'">Alle sider</button>'+sites.map(x=>'<button class="tab" data-s="'+x.id+'" aria-pressed="'+(x.id===site)+'">'+esc(x.name)+'</button>').join('')+'</div><div class="range" role="group" aria-label="Periode">'+[[1,'24 t'],[7,'7 dager'],[30,'30 dager'],[90,'90 dager']].map(([d,l])=>'<button data-d="'+d+'" aria-pressed="'+(d===days)+'">'+l+'</button>').join('')+'</div></div><div id="body"><p class="empty">Henter tall for '+esc(s.domain)+' …</p></div>';
+function shell(){
+  const all=site==='all';
+  app.innerHTML='<nav class="chips" aria-label="Velg side"><button class="chip" data-s="all" aria-pressed="'+all+'">Alle sider</button>'+sites.map(x=>'<button class="chip" data-s="'+x.id+'" aria-pressed="'+(x.id===site)+'"><span class="d" style="background:'+color(x.id)+'"></span>'+esc(x.name)+'</button>').join('')+'</nav>'+
+   '<div class="seg" role="group" aria-label="Periode">'+[[1,'24 t'],[7,'7 dager'],[30,'30 dager'],[90,'90 dager']].map(([d,l])=>'<button data-d="'+d+'" aria-pressed="'+(d===days)+'">'+l+'</button>').join('')+'</div><div id="body"><div class="skel"></div></div>';
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{site=b.dataset.s;load();});
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{days=Number(b.dataset.d);load();});
-  const body=document.getElementById('body');
-  if(all){
-    let o;try{o=await api('overview',{q:'&days='+days});}catch(e){if(e.status===401)return login();body.innerHTML='<div class="msg">'+esc(e.message)+'</div>';return;}
-    const rows=o.sites.map(r=>({...r,n:r.error?null:num(r.count),v:r.error?null:visitors(r.count)})).sort((a,b)=>(b.n||0)-(a.n||0));
-    const sum=rows.reduce((a,r)=>a+(r.n||0),0),max=Math.max(1,...rows.map(r=>r.n||0));
-    body.innerHTML='<div class="grid"><div class="card"><h2>Sidevisninger totalt</h2><div class="kpi">'+fmt(sum)+'<small>'+(days===1?'siste 24 timer':'siste '+days+' dager')+', alle sider</small></div></div>'+
-      '<div class="card half"><h2>Per side</h2><ul class="list">'+rows.map(r=>'<li style="cursor:pointer" data-go="'+r.id+'"><i style="width:'+Math.max(3,(r.n||0)/max*100)+'%"></i><span>'+esc(r.name)+' · '+esc(r.domain)+'</span><b>'+(r.error?'<small style="color:#b4235a">'+esc(r.error)+'</small>':fmt(r.n)+(r.v!=null?' <small style="color:var(--muted);font-weight:500">('+fmt(r.v)+' besøkende)</small>':''))+'</b></li>').join('')+'</ul><p class="empty" style="margin:8px 0 0">Trykk på en side for detaljer.</p></div></div>';
-    body.querySelectorAll('[data-go]').forEach(li=>li.onclick=()=>{site=li.dataset.go;load();});
-    return;
-  }
-  let d;try{d=await api('data',{q:'&site='+encodeURIComponent(site)+'&days='+days});}catch(e){if(e.status===401)return login();body.innerHTML='<div class="msg">'+esc(e.message)+'</div>';return;}
-  const tl=(d.timeline||[]).slice().sort((a,b)=>String(a.timestamp||a.hour||a.day).localeCompare(String(b.timestamp||b.hour||b.day)));
-  const total=d.count!=null?num(d.count):tl.reduce((a,r)=>a+num(r),0);
-  const vis=visitors(d.count);
-  const max=Math.max(1,...tl.map(num));
-  const lab=r=>{const t=new Date(r.timestamp||r.day||r.hour);if(isNaN(t))return '';return d.grain==='hour'?String(t.getHours()).padStart(2,'0'):t.toLocaleDateString('nb-NO',{day:'numeric',month:'short'});};
-  const step=Math.ceil(tl.length/12)||1;
-  body.innerHTML=
-   (total===0?'<div class="msg">Ingen besøk registrert i perioden ennå. Målingen startet 23. desember 2026, så tallene kommer etter hvert som folk besøker '+esc(d.site.domain)+'.</div>':'')+
-   '<div class="grid"><div class="card"><h2>Sidevisninger</h2><div class="kpi">'+fmt(total)+'<small>'+(days===1?'siste 24 timer':'siste '+days+' dager')+'</small></div></div>'+
-   '<div class="card"><h2>Besøkende</h2><div class="kpi">'+(vis!=null?fmt(vis):'–')+'<small>'+(vis!=null?'unike besøkende':'vises når Vercel oppgir det')+'</small></div></div>'+
-   '<div class="card"><h2>Enhet</h2>'+list(d.devices,'deviceType',devName)+'</div>'+
-   '<div class="card wide"><h2>Sidevisninger over tid</h2>'+(tl.length?'<div class="chart">'+tl.map((r,i)=>'<div class="col" title="'+esc(lab(r))+': '+fmt(num(r))+'"><div class="b" style="height:'+(num(r)/max*100)+'%"></div><div class="l">'+(i%step===0?esc(lab(r)):'&nbsp;')+'</div></div>').join('')+'</div>':'<p class="empty">Ingen data ennå.</p>')+'</div>'+
-   '<div class="card half"><h2>Mest besøkte sider</h2>'+list(d.pages,'requestPath',pageName)+'</div>'+
-   '<div class="card"><h2>Land</h2>'+list(d.countries,'country',countryName)+'</div>'+
-   '<div class="card half"><h2>Hvor kommer de fra</h2>'+list(d.referrers,'referrerHostname',refName)+'</div>'+
-   '<div class="card"><h2>Kampanjer (utm_source)</h2>'+list(d.utm,'utmSource')+'</div></div>';
+  const on=app.querySelector('.chip[aria-pressed=true]');if(on&&!all)on.scrollIntoView({inline:'center',block:'nearest'});
+  return document.getElementById('body');
+}
+const fresh='<div class="note"><i></i><div>Målingen startet natt til 23. desember 2026. Tallene fylles opp etter hvert som folk besøker sidene.</div></div>';
+async function load(){
+  localStorage.setItem('sf-site',site);localStorage.setItem('sf-days',days);
+  const body=shell(),my=++seq;
+  try{
+    if(site==='all'){const o=await api('overview',{q:'&days='+days});if(my===seq)renderAll(body,o);}
+    else{const d=await api('data',{q:'&site='+encodeURIComponent(site)+'&days='+days});if(my===seq)renderSite(body,d);}
+  }catch(e){if(e.status===401)return login();body.innerHTML='<div class="note"><i></i><div>'+esc(e.message)+'</div></div>';}
+}
+function renderAll(body,o){
+  const rows=o.sites.map(r=>({...r,n:r.error?0:num(r.count),v:r.error?null:visitors(r.count),pts:series(r.timeline,o.since,o.until,o.grain)}));
+  const sum=rows.reduce((a,r)=>a+r.n,0),prev=rows.reduce((a,r)=>a+(r.prev!=null?num(r.prev):0),0),vis=rows.reduce((a,r)=>a+(r.v||0),0);
+  const tot=rows[0]?rows[0].pts.map((p,i)=>({t:p.t,v:rows.reduce((a,r)=>a+(r.pts[i]?r.pts[i].v:0),0)})):[];
+  const sorted=rows.slice().sort((a,b)=>b.n-a.n);
+  body.innerHTML=(sum===0?fresh:'')+
+   '<section class="card hero"><p class="lbl">Sidevisninger · alle sider</p><div class="big">'+fmt(sum)+'</div><div class="row">'+delta(sum,prev)+'<span>'+periodTxt()+'</span>'+(vis?'<span>· '+fmt(vis)+' besøkende</span>':'')+'</div><div class="chart" id="ch"></div></section>'+
+   '<div class="grid">'+sorted.map(r=>'<article class="card tile" data-go="'+r.id+'" tabindex="0" role="button" aria-label="'+esc(r.name)+'"><div class="h"><span class="d" style="background:'+color(r.id)+'"></span>'+esc(r.name)+'</div><div class="dom">'+esc(r.domain)+'</div>'+
+     (r.error?'<p class="empty" style="padding-bottom:18px">'+esc(r.error)+'</p>':'<div class="n"><strong>'+fmt(r.n)+'</strong>'+delta(r.n,r.prev)+(r.v!=null?'<small>'+fmt(r.v)+' besøkende</small>':'')+'</div><div class="spark">'+sparkSVG(r.pts,color(r.id),64)+'</div>')+'</article>').join('')+'</div>';
+  bigChart(document.getElementById('ch'),tot,'#8f98ff',o.grain);
+  body.querySelectorAll('[data-go]').forEach(t=>{const go=()=>{site=t.dataset.go;load();scrollTo({top:0,behavior:'smooth'});};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+}
+function renderSite(body,d){
+  const c=color(d.site.id),pts=series(d.timeline,d.since,d.until,d.grain);
+  const total=d.count!=null?num(d.count):pts.reduce((a,p)=>a+p.v,0),vis=visitors(d.count);
+  body.innerHTML='<button class="back" id="back">← Alle sider</button><div class="dhead"><span class="d" style="background:'+c+'"></span><h1>'+esc(d.site.name)+'</h1></div><p class="dsub"><a href="https://'+esc(d.site.domain)+'" target="_blank" rel="noopener">'+esc(d.site.domain)+' ↗</a></p>'+
+   (total===0?fresh:'')+
+   '<div class="kpis"><div class="card kpi"><p class="lbl">Sidevisninger</p><div class="v">'+fmt(total)+'</div><div class="row">'+delta(total,d.prev)+'<span>'+periodTxt()+'</span></div></div>'+
+   '<div class="card kpi"><p class="lbl">Besøkende</p><div class="v">'+(vis!=null?fmt(vis):'–')+'</div></div>'+
+   '<div class="card kpi"><p class="lbl">Sider per besøk</p><div class="v">'+(vis?(total/vis).toLocaleString('nb-NO',{maximumFractionDigits:1}):'–')+'</div></div></div>'+
+   '<section class="card" style="margin-top:14px"><p class="lbl">Over tid</p><div class="chart" id="ch"></div></section>'+
+   '<div class="two"><section class="card"><p class="lbl">Mest besøkte sider</p>'+bars(d.pages,'requestPath',pageName,c)+'</section>'+
+   '<section class="card"><p class="lbl">Hvor de kommer fra</p>'+bars(d.referrers,'referrerHostname',refName,c)+'</section>'+
+   '<section class="card"><p class="lbl">Land</p>'+bars(d.countries,'country',countryName,c)+'</section>'+
+   '<section class="card"><p class="lbl">Enhet</p>'+devices(d.devices)+'</section>'+
+   ((d.utm||[]).some(r=>num(r)>0)?'<section class="card"><p class="lbl">Kampanjer (utm_source)</p>'+bars(d.utm,'utmSource',null,c)+'</section>':'')+'</div>';
+  document.getElementById('back').onclick=()=>{site='all';load();};
+  bigChart(document.getElementById('ch'),pts,c,d.grain);
 }
 async function start(){
-  try{const r=await api('sites');sites=r.sites;out.hidden=false;load();}catch(e){if(e.status===401)return login();app.innerHTML='<div class="msg">'+esc(e.message)+'</div>';}
+  try{const r=await api('sites');sites=r.sites;out.hidden=false;load();}catch(e){if(e.status===401)return login();app.innerHTML='<div class="note"><i></i><div>'+esc(e.message)+'</div></div>';}
 }
 out.onclick=async()=>{await api('logout',{method:'POST'}).catch(()=>{});login();};
 start();

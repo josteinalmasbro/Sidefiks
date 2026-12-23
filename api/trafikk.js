@@ -60,11 +60,19 @@ module.exports = async (req, res) => {
       const q = new URL(req.url, 'http://x').searchParams;
       const days = [1, 7, 30, 90].includes(Number(q.get('days'))) ? Number(q.get('days')) : 7;
       const until = new Date(), since = new Date(until.getTime() - days * 864e5);
+      const prev = new Date(since.getTime() - days * 864e5), grain = days === 1 ? 'hour' : 'day';
       const rows = await Promise.all(SITES.map(async s => {
-        try { const d = await va('count', { projectId: s.id, since: since.toISOString(), until: until.toISOString() }); return { ...s, count: d.data }; }
-        catch (e) { return { ...s, error: e.status === 403 ? 'Ingen tilgang' : e.message }; }
+        const base = { projectId: s.id, since: since.toISOString(), until: until.toISOString() };
+        const [c, p, t] = await Promise.allSettled([
+          va('count', base),
+          va('count', { projectId: s.id, since: prev.toISOString(), until: since.toISOString() }),
+          va('aggregate', { ...base, by: grain, limit: '100' }),
+        ]);
+        if (c.status === 'rejected') return { ...s, error: c.reason.status === 403 ? 'Ingen tilgang' : c.reason.message };
+        return { ...s, count: c.value.data, prev: p.status === 'fulfilled' ? p.value.data : null, timeline: t.status === 'fulfilled' ? t.value.data : [] };
       }));
-      return send(res, 200, { days, sites: rows });
+      if (rows.every(r => r.error)) return send(res, 502, { error: rows[0].error === 'Ingen tilgang' ? 'Nøkkelen (VERCEL_ACCESS_TOKEN) har ikke tilgang til teamet.' : rows[0].error });
+      return send(res, 200, { days, grain, since: since.toISOString(), until: until.toISOString(), sites: rows });
     }
     if (a === 'data' && req.method === 'GET') {
       if (!process.env.VERCEL_ACCESS_TOKEN) return send(res, 503, { error: 'VERCEL_ACCESS_TOKEN mangler i Vercel.' });
@@ -76,6 +84,7 @@ module.exports = async (req, res) => {
       const grain = days === 1 ? 'hour' : 'day';
       const parts = await Promise.allSettled([
         va('count', base),
+        va('count', { projectId: site.id, since: new Date(since.getTime() - days * 864e5).toISOString(), until: base.since }),
         va('aggregate', { ...base, by: grain, limit: '100' }),
         va('aggregate', { ...base, by: 'requestPath', limit: '12' }),
         va('aggregate', { ...base, by: 'referrerHostname', limit: '10' }),
@@ -83,10 +92,10 @@ module.exports = async (req, res) => {
         va('aggregate', { ...base, by: 'deviceType', limit: '4' }),
         va('aggregate', { ...base, by: 'utmSource', limit: '8' }),
       ]);
-      const val = i => parts[i].status === 'fulfilled' ? parts[i].value.data : null;
+      const val = i => parts[i] && parts[i].status === 'fulfilled' ? parts[i].value.data : null;
       const err = parts.find(p => p.status === 'rejected');
       if (parts.every(p => p.status === 'rejected')) return send(res, err.reason.status === 403 ? 403 : 502, { error: err.reason.status === 403 ? 'Nøkkelen (VERCEL_ACCESS_TOKEN) har ikke tilgang til teamet.' : err.reason.message });
-      return send(res, 200, { site, days, grain, since: base.since, until: base.until, count: val(0), timeline: val(1) || [], pages: val(2) || [], referrers: val(3) || [], countries: val(4) || [], devices: val(5) || [], utm: val(6) || [] });
+      return send(res, 200, { site, days, grain, since: base.since, until: base.until, count: val(0), prev: val(1), timeline: val(2) || [], pages: val(3) || [], referrers: val(4) || [], countries: val(5) || [], devices: val(6) || [], utm: val(7) || [] });
     }
     return send(res, 404, { error: 'Ukjent handling.' });
   } catch (e) { return send(res, 502, { error: 'Klarte ikke å hente tall: ' + (e.message || 'ukjent feil') }); }
