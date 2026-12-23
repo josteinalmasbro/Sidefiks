@@ -1,7 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const { put, list, get, head, BlobNotFoundError } = require('@vercel/blob');
-const ALLOWED = ['Ny nettside','Oppgradere eksisterende nettside','Nettbutikk','Booking og billetter','Nyhetsbrev','SMS-varsler','Flere språk','Admin og drift','Festivalbudsjett og billettsalg','Skjerminnhold og QR-koder','Trafikk og statistikk','Annet'];
+const ALLOWED = ['Gratis førsteutkast','Ny nettside','Oppgradere eksisterende nettside','Nettbutikk','Booking og billetter','Nyhetsbrev','SMS-varsler','Flere språk','Admin og drift','Festivalbudsjett og billettsalg','Skjerminnhold og QR-koder','Trafikk og statistikk','Annet'];
 const origins = new Set(['https://sidefiks.no','https://www.sidefiks.no']);
 const secret = () => process.env.TRAFIKK_SECRET || '';
 const pw = () => process.env.TRAFIKK_PASSORD || process.env.Trafikk_passord || '';
@@ -54,11 +54,14 @@ module.exports = async (req,res)=>{
     try{b=await read(req);}catch{return send(res,400,{error:'Ugyldig eller for lang melding.'});}
     if(!b||typeof b!=='object'||Array.isArray(b))return send(res,400,{error:'Ugyldig melding.'});
     if(b.fax)return send(res,400,{error:'Ugyldig skjema.'});
-    const name=field(b.name,100),email=field(b.email,254).toLowerCase(),company=field(b.company,150),phone=field(b.phone,50),message=field(b.message,3000);
+    const name=field(b.name,100),email=field(b.email,254).toLowerCase(),company=field(b.company,150),phone=field(b.phone,50),message=field(b.message,3000),websiteRaw=field(b.website,250);
     const interests=Array.isArray(b.interests)?[...new Set(b.interests.filter(v=>ALLOWED.includes(v)))]:[];
     if(!name||!emailOK(email)||!message)return send(res,400,{error:'Fyll inn navn, gyldig e-post og melding.'});
+    let website='';
+    if(websiteRaw){try{const u=new URL(/^https?:\/\//i.test(websiteRaw)?websiteRaw:'https://'+websiteRaw);if(!['http:','https:'].includes(u.protocol)||!u.hostname.includes('.')||u.username||u.password||/\s/.test(websiteRaw))throw Error();website=u.href;}catch{return send(res,400,{error:'Legg inn en gyldig nettadresse.'});}}
+    if(interests.includes('Oppgradere eksisterende nettside')&&!website)return send(res,400,{error:'Legg inn adressen til nettsiden du vil oppgradere.'});
     const date=new Date().toISOString().slice(0,10);
-    const id=hmac('contact:'+date+':'+JSON.stringify({name,email,company,phone,message,interests:interests.slice().sort()})).slice(0,32);
+    const id=hmac('contact:'+date+':'+JSON.stringify({name,email,company,phone,message,website,interests:interests.slice().sort()})).slice(0,32);
     const pathname='inquiries/'+date+'/'+id+'.json';
     if(await exists(pathname))return send(res,200,{ok:true});
     // Private short-lived rate slots; hash source address and never store it directly.
@@ -72,7 +75,7 @@ module.exports = async (req,res)=>{
       catch(e){if(await exists(marker))continue;throw e;}
     }
     if(!allowed)return send(res,429,{error:'For mange forespørsler. Vent litt eller send e-post.'});
-    const record={id,receivedAt:new Date().toISOString(),name,email,company,phone,message,interests};
+    const record={id,receivedAt:new Date().toISOString(),name,email,company,phone,message,website,interests};
     try{await put(pathname,JSON.stringify(record),{access:'private',addRandomSuffix:false,allowOverwrite:false,contentType:'application/json; charset=utf-8'});}catch(e){if(!await exists(pathname))throw e;}
     return send(res,200,{ok:true});
   } catch { return send(res,503,{error:'Kunne ikke fullføre. Prøv igjen eller kontakt hei@sidefiks.no.'}); }

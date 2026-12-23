@@ -243,6 +243,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .system-bottom .btn:hover{background:var(--cobalt-deep)}
 @media(max-width:790px){.system-heading{grid-template-columns:1fr}.system-demo-grid{grid-template-columns:1fr}.system-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.system-card-grid{grid-template-columns:1fr}.system-card{display:grid;grid-template-columns:42px 1fr;column-gap:12px}.system-card .sys-icon{grid-row:span 2;margin:0}.system-card h3{align-self:center}.demo-row{grid-template-columns:4rem 1fr 2rem}}
+.free-offer{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 0;color:#fff;font-weight:700;font-size:1rem}
+.free-offer span{color:#17143b;background:var(--sun);font-size:1.05rem;font-weight:900;letter-spacing:.03em;border-radius:7px;padding:5px 9px;box-shadow:0 6px 15px #0002}
+.existing-site{grid-column:1/-1}
+.contact h2{max-width:19ch;font-size:clamp(2rem,4.7vw,3.9rem)}
+@media(max-width:860px){.free-offer{order:2;margin:14px 0 0;justify-self:start}.fan{order:3}.hero .sub{order:4}.hero .acts{order:5}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(Array.prototype.slice.call(arguments))};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -258,7 +263,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       <nav class="nav" aria-label="Hovedmeny">
         <a class="hide-s" href="#arbeid">Arbeid</a>
         <a class="hide-s" href="#priser">Priser</a>
-        <a class="cta" href="#kontakt">Kontakt oss</a>
+        <a class="cta" href="#kontakt">Gratis førsteutkast</a>
       </nav>
     </div>
 
@@ -266,10 +271,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       <div class="hero-text">
         <div class="norsk-badge"><svg aria-hidden="true" viewBox="0 0 22 16" xmlns="http://www.w3.org/2000/svg"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>100 % norsk leverandør<small>Utvikling og support i Trøndelag, Norge</small></span></div>
         <h1>Nettsider som ligner på bedriften din.</h1>
-        <p class="sub">Vi lager nettsider for bedrifter i alle størrelser, fra festivaler og vinimportører til anleggsgartnere og høyttalerprodusenter.</p>
+        <div class="free-offer"><span>GRATIS</span><strong>Førsteutkast, raskt og uforpliktende</strong></div>
+        <p class="sub">Vi lager nettsider for bedrifter i alle størrelser. Få et gratis, kjapt førsteutkast så du kan se hvordan din neste nettside kan bli.</p>
         <div class="acts">
           <a class="btn sun" href="#arbeid">Se sidene vi har laget</a>
-          <a class="btn ghost" href="#kontakt">Ta kontakt</a>
+          <a class="btn ghost" href="#kontakt">Få gratis førsteutkast →</a>
         </div>
       </div>
       <div class="fan" aria-hidden="true">
@@ -457,17 +463,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 <footer class="contact" id="kontakt">
   <div class="wrap">
     <div class="contact-layout">
-<div><h2>Skal vi lage den neste?</h2><p>Fortell kort om bedriften din og hva siden skal gjøre, så tar vi kontakt.</p><a class="contact-direct" href="mailto:hei@sidefiks.no">Eller send e-post til hei@sidefiks.no</a></div>
+<div><h2>Skal vi lage din neste? Eller fikse den du allerede har?</h2><p><strong>Et raskt, gratis førsteutkast.</strong> Fortell oss litt om bedriften, så kan du få en følelse av hvordan nettsiden kan bli, helt uforpliktende.</p><a class="contact-direct" href="mailto:hei@sidefiks.no">Eller send e-post til hei@sidefiks.no</a></div>
 <form class="contact-form" id="contact-form" method="post" action="/api/kontakt">
 <h3>Hva kan vi hjelpe deg med?</h3>
-<p class="form-intro">Fortell oss litt om prosjektet ditt. Velg gjerne flere tjenester.</p>
+<p class="form-intro">Be om et gratis førsteutkast, eller fortell oss litt om prosjektet ditt. Velg gjerne flere tjenester.</p>
 <div class="form-fields">
 <label class="form-label">Navn *<input name="name" autocomplete="name" required maxlength="100" placeholder="Ditt navn"></label>
 <label class="form-label">Bedrift<input name="company" autocomplete="organization" maxlength="150" placeholder="Firmanavn (valgfritt)"></label>
 <label class="form-label">E-post *<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="deg@bedrift.no"></label>
-<label class="form-label">Telefon<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Telefonnummer (valgfritt)"></label>
+<label class="form-label">Telefon<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Telefonnummer (valgfritt)"></label><label class="form-label existing-site">Eksisterende nettside <small>Hvis du allerede har en nettside</small><input name="website" maxlength="250" type="text" inputmode="url" autocomplete="url" placeholder="www.dinbedrift.no"></label>
 </div>
-<fieldset><legend>Jeg er interessert i</legend><div class="check-grid"><label class="check-tile"><input type="checkbox" name="interests" value="Ny nettside"><span>Ny nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Oppgradere eksisterende nettside"><span>Oppgradere eksisterende nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nettbutikk"><span>Nettbutikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Booking og billetter"><span>Booking og billetter</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nyhetsbrev"><span>Nyhetsbrev</span></label><label class="check-tile"><input type="checkbox" name="interests" value="SMS-varsler"><span>SMS-varsler</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Flere språk"><span>Flere språk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Admin og drift"><span>Admin og drift</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Festivalbudsjett og billettsalg"><span>Festivalbudsjett og billettsalg</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Skjerminnhold og QR-koder"><span>Skjerminnhold og QR-koder</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Trafikk og statistikk"><span>Trafikk og statistikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Annet"><span>Annet</span></label></div></fieldset>
+<fieldset><legend>Jeg er interessert i</legend><div class="check-grid"><label class="check-tile"><input type="checkbox" name="interests" value="Gratis førsteutkast"><span>Gratis førsteutkast</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Ny nettside"><span>Ny nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Oppgradere eksisterende nettside"><span>Oppgradere eksisterende nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nettbutikk"><span>Nettbutikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Booking og billetter"><span>Booking og billetter</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nyhetsbrev"><span>Nyhetsbrev</span></label><label class="check-tile"><input type="checkbox" name="interests" value="SMS-varsler"><span>SMS-varsler</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Flere språk"><span>Flere språk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Admin og drift"><span>Admin og drift</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Festivalbudsjett og billettsalg"><span>Festivalbudsjett og billettsalg</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Skjerminnhold og QR-koder"><span>Skjerminnhold og QR-koder</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Trafikk og statistikk"><span>Trafikk og statistikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Annet"><span>Annet</span></label></div></fieldset>
 <label class="form-label">Fortell oss litt om hva du trenger *<textarea name="message" required maxlength="3000" placeholder="Hva ønsker du at nettsiden skal kunne gjøre?"></textarea></label>
 <div aria-hidden="true" class="bot-field"><label>Ikke fyll ut<input name="fax" tabindex="-1" autocomplete="off"></label></div>
 <div class="form-privacy">Opplysningene brukes til å følge opp forespørselen din. Ikke oppgi sensitive personopplysninger.</div>
@@ -484,8 +490,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 </footer>
 <script>
 (()=>{const f=document.getElementById('contact-form'),b=f.querySelector('button'),s=document.getElementById('contact-status');
-f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;b.textContent='Sender …';s.textContent='';s.className='';const values=new FormData(f);const body={name:values.get('name'),company:values.get('company'),email:values.get('email'),phone:values.get('phone'),message:values.get('message'),fax:values.get('fax'),interests:values.getAll('interests')};
-try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Kunne ikke sende. Prøv igjen.');f.reset();s.textContent='Takk! Vi har mottatt forespørselen din og tar kontakt.';}catch(err){s.className='error';s.textContent=err.message||'Kunne ikke sende. Prøv igjen.';}finally{b.textContent='Send forespørsel →';b.disabled=false;}});
+const upgrade=f.querySelector('input[value="Oppgradere eksisterende nettside"]'),website=f.elements.website; const requireSite=()=>{website.required=upgrade.checked;};upgrade.addEventListener('change',requireSite);requireSite();
+f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;b.textContent='Sender …';s.textContent='';s.className='';const values=new FormData(f);const body={name:values.get('name'),company:values.get('company'),email:values.get('email'),phone:values.get('phone'),message:values.get('message'),website:values.get('website'),fax:values.get('fax'),interests:values.getAll('interests')};
+try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Kunne ikke sende. Prøv igjen.');f.reset();requireSite();s.textContent='Takk! Vi har mottatt forespørselen din og tar kontakt.';}catch(err){s.className='error';s.textContent=err.message||'Kunne ikke sende. Prøv igjen.';}finally{b.textContent='Send forespørsel →';b.disabled=false;}});
 })();
 </script>
 </body>
