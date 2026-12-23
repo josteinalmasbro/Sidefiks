@@ -31,6 +31,29 @@
     {
       "source": "/deli/",
       "destination": "/deli/index.html"
+    },
+    {
+      "source": "/trafikk",
+      "destination": "/trafikk/index.html"
+    },
+    {
+      "source": "/trafikk/",
+      "destination": "/trafikk/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/trafikk(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }
