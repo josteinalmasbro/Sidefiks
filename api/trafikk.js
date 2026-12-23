@@ -3,6 +3,7 @@
 // Miljøvariabler: TRAFIKK_PASSORD (innlogging), TRAFIKK_SECRET (signerer innloggingen),
 // VERCEL_ACCESS_TOKEN (lesetilgang til Vercel-teamet).
 const crypto = require('node:crypto');
+const PASSORD = () => process.env.TRAFIKK_PASSORD || process.env.Trafikk_passord || '';
 const TEAM = 'team_OfRyV3QgDDnQ27FGD8K9H9js';
 const SITES = [
   { id: 'prj_O6LIWH6Vp3YmSMcfOgirvlUEA421', name: 'Vin i Vågen', domain: 'vinivaagen.no' },
@@ -21,7 +22,7 @@ function loggedIn(req) {
   if (!secret()) return false;
   const [exp, mac] = cookie(req).split('.');
   if (!exp || !mac || Number(exp) < Date.now()) return false;
-  const want = sign('v1:' + exp + ':' + crypto.createHash('sha256').update(process.env.TRAFIKK_PASSORD || '').digest('hex').slice(0, 16));
+  const want = sign('v1:' + exp + ':' + crypto.createHash('sha256').update(PASSORD() || '').digest('hex').slice(0, 16));
   return want.length === mac.length && crypto.timingSafeEqual(Buffer.from(want), Buffer.from(mac));
 }
 async function readBody(req) {
@@ -42,12 +43,12 @@ module.exports = async (req, res) => {
   const a = String(req.query?.a || new URL(req.url, 'http://x').searchParams.get('a') || '');
   try {
     if (a === 'login' && req.method === 'POST') {
-      if (!process.env.TRAFIKK_PASSORD || !secret()) return send(res, 503, { error: 'Innloggingen er ikke satt opp ennå (TRAFIKK_PASSORD mangler i Vercel).' });
+      if (!PASSORD() || !secret()) return send(res, 503, { error: 'Innloggingen er ikke satt opp ennå (TRAFIKK_PASSORD mangler i Vercel).' });
       const b = await readBody(req);
-      const got = crypto.createHash('sha256').update(String(b.password || '')).digest(), want = crypto.createHash('sha256').update(process.env.TRAFIKK_PASSORD).digest();
+      const got = crypto.createHash('sha256').update(String(b.password || '')).digest(), want = crypto.createHash('sha256').update(PASSORD()).digest();
       if (!crypto.timingSafeEqual(got, want)) { await new Promise(r => setTimeout(r, 800)); return send(res, 401, { error: 'Feil passord.' }); }
       const exp = String(Date.now() + 30 * 864e5);
-      const mac = sign('v1:' + exp + ':' + crypto.createHash('sha256').update(process.env.TRAFIKK_PASSORD).digest('hex').slice(0, 16));
+      const mac = sign('v1:' + exp + ':' + crypto.createHash('sha256').update(PASSORD()).digest('hex').slice(0, 16));
       res.setHeader('Set-Cookie', `${COOKIE}=${exp}.${mac}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${30 * 86400}`);
       return send(res, 200, { ok: true });
     }
