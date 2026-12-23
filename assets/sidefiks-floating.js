@@ -13,11 +13,11 @@ menu.append(mb,panel);document.body.append(menu);
 const chat=element('div',null,'sf-chat-shell');const cb=element('button',null,'sf-chat-toggle');cb.type='button';cb.setAttribute('aria-label','Åpne Sidefiks-assistent');cb.setAttribute('aria-expanded','false');cb.setAttribute('aria-controls','sf-chat-pop');
 cb.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 11.5a7 7 0 0 1-7 7 9 9 0 0 1-2.3-.3L5 20l1.6-4.4a7 7 0 1 1 12.4-4.1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Spør Sidefiks</span>';
 const chatPanel=element('section',null,'sf-chat-pop');chatPanel.id='sf-chat-pop';chatPanel.hidden=true;chatPanel.setAttribute('aria-label','Sidefiks-assistent');
-const cHead=element('div',null,'sf-chat-head'),ct=element('div');ct.append(element('strong','Sidefiks-assistent'),element('small','Veiviser · svar med en gang'));const close=element('button','×','sf-chat-close');close.type='button';close.setAttribute('aria-label','Lukk chat');cHead.append(ct,close);
+const cHead=element('div',null,'sf-chat-head'),ct=element('div');ct.append(element('strong','Sidefiks-assistent'),element('small','AI-assistent · spør om Sidefiks'));const close=element('button','×','sf-chat-close');close.type='button';close.setAttribute('aria-label','Lukk chat');cHead.append(ct,close);
 const log=element('div',null,'sf-chat-log');log.setAttribute('role','log');log.setAttribute('aria-live','polite');
 const chips=element('div',null,'sf-chat-suggestions');
 const form=element('form',null,'sf-chat-form');const input=element('input');input.placeholder='Hva lurer du på?';input.maxLength=500;input.autocomplete='off';input.setAttribute('aria-label','Skriv spørsmål');const send=element('button','➤');send.type='submit';send.setAttribute('aria-label','Send spørsmål');form.append(input,send);
-chatPanel.append(cHead,log,chips,form,element('div','Spørsmål behandles lokalt. Ikke oppgi personopplysninger.','sf-chat-note'));chat.append(chatPanel,cb);document.body.append(chat);
+chatPanel.append(cHead,log,chips,form,element('div','AI-svar behandles av en ekstern AI-tjeneste. Ikke oppgi personopplysninger.','sf-chat-note'));chat.append(chatPanel,cb);document.body.append(chat);
 function closeMenu(focus=false){panel.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Åpne meny');if(focus)mb.focus({preventScroll:true})}
 function openMenu(){closeChat(false);panel.hidden=false;mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Lukk meny')}
 function closeChat(focus=false){chatPanel.hidden=true;cb.setAttribute('aria-expanded','false');cb.setAttribute('aria-label','Åpne Sidefiks-assistent');if(focus)cb.focus({preventScroll:true})}
@@ -32,7 +32,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){e
 document.addEventListener('sf:contact-open',()=>{closeMenu();closeChat()});
 const topics=[
 {keys:['gratis','førsteutkast','forsteutkast','uforplikt','prøveutkast','skisse'],answer:'Ja! Du kan få et raskt, gratis og uforpliktende førsteutkast, slik at du får se hvordan nettsiden din kan bli. Fortell oss litt om virksomheten og ønskene dine.',links:[['Få gratis førsteutkast →',contact]]},
-{keys:['pris','kost','dyr','budsjett for nettside','abonnement','måned','betale'],answer:'Vi tilbyr nettsider fra 15 000 kr eks. mva. som engangspris, eller fra 990 kr eks. mva. per måned. Endelig pris avhenger av funksjoner og omfang. Førsteutkastet er gratis.',links:[['Se priser →',root?'#priser':'/#priser'],['Få gratis førsteutkast →',contact]]},
+{keys:['pris','kost','dyr','budsjett for nettside','abonnement','måned','betale'],answer:'Vi tilbyr enkle nettsider fra kun 5 000 kr eks. mva. som engangspris, eller fra 990 kr eks. mva. per måned. Endelig pris avhenger av funksjoner og omfang. Førsteutkastet er gratis.',links:[['Se priser →',root?'#priser':'/#priser'],['Få gratis førsteutkast →',contact]]},
 {keys:['eksisterende','gammel side','oppgrad','fikse','overfør','flytt','bytte nettside','har en nettside','domen'],answer:'Vi kan også forbedre en nettside du allerede har. Oppgi den eksisterende nettadressen i kontaktskjemaet, så vurderer vi hvordan vi kan beholde det som fungerer og forbedre det du trenger. Eventuell flytting planlegges uten å slå av den gamle siden først.',links:[['Fortell oss om nettsiden →',contact]]},
 {keys:['admin','innlogg','portal','drift','rolle','rediger','oppdatere selv','glemt passord'],answer:'Vi kan bygge egen admininnlogging med tilpassede verktøy og brukerroller, slik at du selv kan oppdatere innhold, bilder, produkter, avtaler og annet virksomheten trenger.',links:[['Prøv admin-demo →','/demo/#admin'],['Se funksjonene →','/demo/']]},
 {keys:['festival','arrangement','billett','konsert'],answer:'For festivaler og arrangementer kan vi bygge program, billettlenker, oversikt over salg og omsetning, festivalbudsjett, utstilleravtaler og markedsføringsverktøy. Live-data forutsetter at billettleverandøren støtter integrasjon.',links:[['Prøv festivalbudsjett →','/demo/#budget'],['Prøv billettsalg →','/demo/#tickets']]},
@@ -51,14 +51,26 @@ const topics=[
 {keys:['kontakt','telefon','snakke','hvor','møte','tilbud','forespørsel'],answer:'Send en uforpliktende forespørsel i kontaktskjemaet. Du kan også kontakte oss direkte på hei@sidefiks.no.',links:[['Åpne kontaktskjemaet →',contact]]}];
 let lastTopic=null;
 const norm=x=>x.toLocaleLowerCase('nb-NO').normalize('NFC');
-function append(who,text,ls){const v=element('div',text,'sf-chat-msg '+who);if(ls)for(const x of ls){const a=element('a',x[0]);a.href=x[1];v.append(a)}log.append(v);log.scrollTop=log.scrollHeight}
+function append(who,text,ls){const v=element('div',text,'sf-chat-msg '+who);if(ls)for(const x of ls){const a=element('a',x[0]);a.href=x[1];v.append(a)}log.append(v);log.scrollTop=log.scrollHeight;return v}
 function answer(q){const t=norm(q);if(/^(hei|hallo|heisann|hallois|yo)[!\s.]*$/.test(t)){append('bot','Hei! Hva vil du vite om Sidefiks?');return;}
 if(/^(takk|tusen takk|supert|flott|bra)[!\s.]*$/.test(t)){append('bot','Bare hyggelig! Du kan også prøve funksjonene eller be om et gratis førsteutkast.',[['Gratis førsteutkast →',contact]]);return;}
 const ranked=topics.map((x,i)=>({x,i,n:x.keys.reduce((a,k)=>a+(t.includes(k)?(k.includes(' ')?3:Math.min(3,k.length/5+1)):0),0)})).sort((a,b)=>b.n-a.n);
 if(ranked[0].n>0){lastTopic=ranked[0].x;append('bot',lastTopic.answer,lastTopic.links);return;}
 if(lastTopic&&/\b(den|det|dette|mer|hvordan|eksempel|vise)\b/.test(t)){append('bot','Du kan utforske denne funksjonen i demoen. For en løsning tilpasset virksomheten din, fortell oss hva du vil oppnå.',[...lastTopic.links,['Få gratis førsteutkast →',contact]]);return;}
 append('bot','Jeg vil ikke gjette på detaljer jeg ikke kjenner. Jeg kan hjelpe med priser, gratis førsteutkast, nettsider, admin, salg, booking, QR-koder og statistikk. For noe mer konkret, send oss en forespørsel.',[['Se demoer →','/demo/'],['Spør oss direkte →',contact]]);}
-function ask(q){q=q.trim().slice(0,500);if(!q)return;append('human',q);answer(q);input.value=''}
+const conversation=[];let pendingAnswer=false;
+async function ask(q){
+q=q.trim().slice(0,500);if(!q||pendingAnswer)return;
+append('human',q);conversation.push({role:'user',content:q});input.value='';pendingAnswer=true;send.disabled=true;chips.querySelectorAll('button').forEach(b=>b.disabled=true);
+const pending=append('bot','Tenker litt …');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation.slice(-5)})});const j=await r.json();if(!r.ok||j.mode!=='ai'||typeof j.answer!=='string')throw Error(j.error||'AI utilgjengelig');pending.remove();append('bot',j.answer,j.links||[]);conversation.push({role:'assistant',content:j.answer});}
+catch(e){pending.remove();const t=norm(q);let fallback,ls;
+if(/^hva koster (det|en nettside)[?\s]*$/.test(t)){fallback='Prisene starter på kun 5 000 kr eks. mva. for en enkel nettside som engangspris eller 990 kr eks. mva. per måned. AI-tjenesten er dessverre midlertidig utilgjengelig for oppfølgingsspørsmål.';ls=[['Se priser →',root?'#priser':'/#priser']];}
+else if(/^(gratis førsteutkast|er førsteutkastet gratis)[?\s]*$/.test(t)){fallback='Ja, førsteutkastet er gratis og uforpliktende. AI-tjenesten er midlertidig utilgjengelig, men du kan sende en forespørsel.';ls=[['Gratis førsteutkast →',contact]];}
+else{fallback='Jeg får ikke tak i AI akkurat nå. Jeg vil heller si fra enn å gjette på et svar. Send oss gjerne spørsmålet direkte.';ls=[['Spør oss direkte →',contact]];}
+append('bot',fallback,ls);}
+finally{pendingAnswer=false;send.disabled=false;chips.querySelectorAll('button').forEach(b=>b.disabled=false);}
+}
 ['Hva koster det?','Gratis førsteutkast','Jeg har en nettside','Prøv admin'].forEach(x=>{const b=element('button',x);b.type='button';b.onclick=()=>ask(x);chips.append(b)});
 form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
 })();
