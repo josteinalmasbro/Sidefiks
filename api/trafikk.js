@@ -14,6 +14,7 @@ const SITES = [
   { id: 'prj_OQHmUw6jBXwFK23ZUea8Lq3ris29', name: '11 Acoustics', domain: '11acoustics.com' },
 ];
 const COOKIE = 'sf_trafikk';
+const dayEnd = d => { const x = new Date(d); x.setUTCHours(24, 0, 0, 0); return x.toISOString(); };
 const send = (res, code, data) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex'); res.end(JSON.stringify(data)); };
 const secret = () => process.env.TRAFIKK_SECRET || '';
 const sign = v => crypto.createHmac('sha256', secret()).update(v).digest('base64url');
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
       const rows = await Promise.all(SITES.map(async s => {
         const base = { projectId: s.id, since: since.toISOString(), until: until.toISOString() };
         const [c, p, t] = await Promise.allSettled([
-          va('count', base),
+          va('count', { ...base, until: dayEnd(until) }),
           va('count', { projectId: s.id, since: prev.toISOString(), until: since.toISOString() }),
           va('aggregate', { ...base, by: grain, limit: '100' }),
         ]);
@@ -83,7 +84,7 @@ module.exports = async (req, res) => {
       const base = { projectId: site.id, since: since.toISOString(), until: until.toISOString() };
       const grain = days === 1 ? 'hour' : 'day';
       const parts = await Promise.allSettled([
-        va('count', base),
+        va('count', { ...base, until: dayEnd(until) }),
         va('count', { projectId: site.id, since: new Date(since.getTime() - days * 864e5).toISOString(), until: base.since }),
         va('aggregate', { ...base, by: grain, limit: '100' }),
         va('aggregate', { ...base, by: 'requestPath', limit: '12' }),

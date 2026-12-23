@@ -23,6 +23,12 @@ button{font:inherit;color:inherit}
 .icon-btn{margin-left:auto;border:1px solid var(--line);background:var(--s1);border-radius:999px;height:38px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--mute)}
 .icon-btn:hover{color:var(--ink)}
 main{max-width:1180px;margin:0 auto;padding:18px 18px calc(60px + env(safe-area-inset-bottom))}
+.pick{position:relative;display:flex;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;max-width:420px}
+.pick .d{position:absolute;left:16px;width:12px;height:12px;border-radius:50%;pointer-events:none}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;background:none;border:0;color:var(--ink);font:inherit;font-size:18px;font-weight:800;padding:14px 44px 14px 40px;cursor:pointer;outline:none}
+.pick select:focus-visible{box-shadow:0 0 0 3px #8f98ff55;border-radius:16px}
+.pick select option{background:#141838;color:#f3f4ff}
+.pick svg{position:absolute;right:18px;width:12px;height:8px;color:var(--mute);pointer-events:none}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:2px 18px;scroll-padding-inline:18px;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--mute);transition:.15s}
@@ -99,10 +105,10 @@ const app=document.getElementById('app'),out=document.getElementById('logout');
 const COLORS=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>new Intl.NumberFormat('nb-NO').format(Math.round(n||0));
-let sites=[],site=localStorage.getItem('sf-site')||'all',days=Number(localStorage.getItem('sf-days'))||7,seq=0;
+let sites=[],site='all',days=Number(localStorage.getItem('sf-days'))||7,seq=0;
 const color=id=>COLORS[Math.max(0,sites.findIndex(s=>s.id===id))%COLORS.length];
 async function api(a,opt={}){const r=await fetch('/api/trafikk?a='+a+(opt.q||''),{method:opt.method||'GET',headers:{'Content-Type':'application/json'},body:opt.body?JSON.stringify(opt.body):undefined,credentials:'same-origin'});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Noe gikk galt'),{status:r.status});return d;}
-const num=r=>{if(typeof r==='number')return r;if(!r||typeof r!=='object')return 0;for(const k of ['total','count','pageviews','pageViews','visits','value'])if(typeof r[k]==='number')return r[k];for(const k in r)if(typeof r[k]==='number'&&!/time|devices|visitors|unique/i.test(k))return r[k];return 0;};
+const num=r=>{if(typeof r==='number')return r;if(!r||typeof r!=='object')return 0;for(const k of ['pageviews','pageViews','total','count','visits','value'])if(typeof r[k]==='number')return r[k];for(const k in r)if(typeof r[k]==='number'&&!/time|devices|visitors|unique/i.test(k))return r[k];return 0;};
 const visitors=r=>{if(!r||typeof r!=='object')return null;for(const k of ['devices','visitors','uniqueVisitors','unique'])if(typeof r[k]==='number')return r[k];return null;};
 const periodTxt=()=>days===1?'siste 24 timer':'siste '+days+' dager';
 function delta(cur,prev){
@@ -139,7 +145,7 @@ function bigChart(el,pts,c,grain){
   const draw=()=>{
     const w=el.clientWidth,h=el.clientHeight,ch=h-22;if(!w)return;
     const {d,xy,max}=path(pts,w,ch,8),id='g'+(++gid);
-    const ticks=[0,.5,1].map(f=>({y:8+(ch-16)*(1-f),v:max*f}));
+    const ticks=(max>=4?[0,.5,1]:[0,1]).map(f=>({y:8+(ch-16)*(1-f),v:Math.round(max*f)}));
     const every=Math.max(1,Math.ceil(pts.length/(w<500?4:7)));
     el.innerHTML='<svg role="img" aria-label="Sidevisninger over tid"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".4"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs>'+
       ticks.map(t=>'<line x1="0" x2="'+w+'" y1="'+t.y+'" y2="'+t.y+'" stroke="#ffffff10"/><text class="ax" x="'+w+'" y="'+(t.y-4)+'" text-anchor="end">'+(t.v?fmt(t.v):'')+'</text>').join('')+
@@ -181,16 +187,15 @@ function login(msg){
 }
 function shell(){
   const all=site==='all';
-  app.innerHTML='<nav class="chips" aria-label="Velg side"><button class="chip" data-s="all" aria-pressed="'+all+'">Alle sider</button>'+sites.map(x=>'<button class="chip" data-s="'+x.id+'" aria-pressed="'+(x.id===site)+'"><span class="d" style="background:'+color(x.id)+'"></span>'+esc(x.name)+'</button>').join('')+'</nav>'+
+  app.innerHTML='<div class="pick"><span class="d" style="background:'+(all?'conic-gradient('+COLORS.slice(0,6).join(',')+')':color(site))+'"></span><select id="sel" aria-label="Velg nettside"><option value="all"'+(all?' selected':'')+'>Alle sider</option>'+sites.map(x=>'<option value="'+x.id+'"'+(x.id===site?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>'+
    '<div class="seg" role="group" aria-label="Periode">'+[[1,'24 t'],[7,'7 dager'],[30,'30 dager'],[90,'90 dager']].map(([d,l])=>'<button data-d="'+d+'" aria-pressed="'+(d===days)+'">'+l+'</button>').join('')+'</div><div id="body"><div class="skel"></div></div>';
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{site=b.dataset.s;load();});
+  document.getElementById('sel').onchange=e=>{site=e.target.value;load();};
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{days=Number(b.dataset.d);load();});
-  const on=app.querySelector('.chip[aria-pressed=true]');if(on&&!all)on.scrollIntoView({inline:'center',block:'nearest'});
   return document.getElementById('body');
 }
 const fresh='<div class="note"><i></i><div>Målingen startet natt til 23. desember 2026. Tallene fylles opp etter hvert som folk besøker sidene.</div></div>';
 async function load(){
-  localStorage.setItem('sf-site',site);localStorage.setItem('sf-days',days);
+  localStorage.setItem('sf-days',days);
   const body=shell(),my=++seq;
   try{
     if(site==='all'){const o=await api('overview',{q:'&days='+days});if(my===seq)renderAll(body,o);}
@@ -199,6 +204,7 @@ async function load(){
 }
 function renderAll(body,o){
   const rows=o.sites.map(r=>({...r,n:r.error?0:num(r.count),v:r.error?null:visitors(r.count),pts:series(r.timeline,o.since,o.until,o.grain)}));
+  rows.forEach(r=>{if(!r.error)r.n=r.pts.reduce((a,p)=>a+p.v,0);});
   const sum=rows.reduce((a,r)=>a+r.n,0),prev=rows.reduce((a,r)=>a+(r.prev!=null?num(r.prev):0),0),vis=rows.reduce((a,r)=>a+(r.v||0),0);
   const tot=rows[0]?rows[0].pts.map((p,i)=>({t:p.t,v:rows.reduce((a,r)=>a+(r.pts[i]?r.pts[i].v:0),0)})):[];
   const sorted=rows.slice().sort((a,b)=>b.n-a.n);
@@ -211,7 +217,7 @@ function renderAll(body,o){
 }
 function renderSite(body,d){
   const c=color(d.site.id),pts=series(d.timeline,d.since,d.until,d.grain);
-  const total=d.count!=null?num(d.count):pts.reduce((a,p)=>a+p.v,0),vis=visitors(d.count);
+  const total=pts.reduce((a,p)=>a+p.v,0),vis=visitors(d.count);
   body.innerHTML='<button class="back" id="back">← Alle sider</button><div class="dhead"><span class="d" style="background:'+c+'"></span><h1>'+esc(d.site.name)+'</h1></div><p class="dsub"><a href="https://'+esc(d.site.domain)+'" target="_blank" rel="noopener">'+esc(d.site.domain)+' ↗</a></p>'+
    (total===0?fresh:'')+
    '<div class="kpis"><div class="card kpi"><p class="lbl">Sidevisninger</p><div class="v">'+fmt(total)+'</div><div class="row">'+delta(total,d.prev)+'<span>'+periodTxt()+'</span></div></div>'+
