@@ -40,6 +40,25 @@ async function va(kind, params) {
   if (!r.ok) { const e = new Error(d?.error?.message || ('Vercel svarte med kode ' + r.status)); e.status = r.status; throw e; }
   return d;
 }
+// Daily aggregation supports at most 62 days per request. Split long
+// ranges at a UTC day boundary; Vercel may return the boundary in both.
+async function timeline(base, grain, days) {
+  const params = { ...base, by: grain, limit: '100' };
+  if (days <= 60 || grain !== 'day') return va('aggregate', params);
+  const mid = new Date(new Date(base.since).getTime() + Math.floor(days / 2) * 864e5);
+  mid.setUTCHours(0, 0, 0, 0);
+  const split = mid.toISOString();
+  const chunks = await Promise.all([
+    va('aggregate', { ...params, until: split }),
+    va('aggregate', { ...params, since: split }),
+  ]);
+  const data = new Map();
+  for (const chunk of chunks) {
+    if (!Array.isArray(chunk.data)) throw new Error('Mangler grafdata fra Vercel');
+    for (const row of chunk.data) data.set(row.timestamp, row);
+  }
+  return { data: [...data.values()].sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp)) };
+}
 module.exports = async (req, res) => {
   const a = String(req.query?.a || new URL(req.url, 'http://x').searchParams.get('a') || '');
   try {
@@ -67,10 +86,11 @@ module.exports = async (req, res) => {
         const [c, p, t] = await Promise.allSettled([
           va('count', { ...base, until: dayEnd(until) }),
           va('count', { projectId: s.id, since: prev.toISOString(), until: since.toISOString() }),
-          va('aggregate', { ...base, by: grain, limit: '100' }),
+          timeline(base, grain, days),
         ]);
         if (c.status === 'rejected') return { ...s, error: c.reason.status === 403 ? 'Ingen tilgang' : c.reason.message };
-        return { ...s, count: c.value.data, prev: p.status === 'fulfilled' ? p.value.data : null, timeline: t.status === 'fulfilled' ? t.value.data : [] };
+        if (t.status === 'rejected') return { ...s, error: 'Kunne ikke hente grafdata: ' + t.reason.message };
+        return { ...s, count: c.value.data, prev: p.status === 'fulfilled' ? p.value.data : null, timeline: t.value.data };
       }));
       if (rows.every(r => r.error)) return send(res, 502, { error: rows[0].error === 'Ingen tilgang' ? 'Nøkkelen (VERCEL_ACCESS_TOKEN) har ikke tilgang til teamet.' : rows[0].error });
       return send(res, 200, { days, grain, since: since.toISOString(), until: until.toISOString(), sites: rows });
@@ -86,13 +106,14 @@ module.exports = async (req, res) => {
       const parts = await Promise.allSettled([
         va('count', { ...base, until: dayEnd(until) }),
         va('count', { projectId: site.id, since: new Date(since.getTime() - days * 864e5).toISOString(), until: base.since }),
-        va('aggregate', { ...base, by: grain, limit: '100' }),
+        timeline(base, grain, days),
         va('aggregate', { ...base, by: 'requestPath', limit: '12' }),
         va('aggregate', { ...base, by: 'referrerHostname', limit: '10' }),
         va('aggregate', { ...base, by: 'country', limit: '8' }),
         va('aggregate', { ...base, by: 'deviceType', limit: '4' }),
         va('aggregate', { ...base, by: 'utmSource', limit: '8' }),
       ]);
+      if (parts[2].status === 'rejected') return send(res, 502, { error: 'Kunne ikke hente grafdata: ' + parts[2].reason.message });
       const val = i => parts[i] && parts[i].status === 'fulfilled' ? parts[i].value.data : null;
       const err = parts.find(p => p.status === 'rejected');
       if (parts.every(p => p.status === 'rejected')) return send(res, err.reason.status === 403 ? 403 : 502, { error: err.reason.status === 403 ? 'Nøkkelen (VERCEL_ACCESS_TOKEN) har ikke tilgang til teamet.' : err.reason.message });
