@@ -176,6 +176,37 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .owner-credit{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .owner-credit img{display:block;width:112px;height:auto;padding:6px 8px;background:#fff;border-radius:8px;flex:none}
 @media(max-width:560px){.owner-credit{gap:10px}.owner-credit img{width:98px}}
+
+.norsk-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 22px;padding:9px 14px;border:1px solid #ffffff40;background:#ffffff12;border-radius:14px;font-size:.82rem;line-height:1.3;font-weight:700;color:#fff;max-width:100%}
+.norsk-badge svg{width:39px;height:auto;display:block;flex:none;border-radius:3px;box-shadow:0 1px 8px #0003}
+.norsk-badge small{display:block;color:#d9dcff;font-size:.78rem;font-weight:500}
+@media(max-width:860px){.norsk-badge{order:0;justify-self:start;margin:4px 0 20px}}
+.contact-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:start}
+.contact-form{background:#fff;color:var(--ink);padding:clamp(20px,4vw,34px);border-radius:24px;box-shadow:0 18px 50px #0d0e4066}
+.contact-form h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px;font-weight:800}
+.contact-form .form-intro{color:var(--muted);font-size:.93rem;margin:0 0 24px;max-width:none}
+.form-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-label{font-size:.85rem;font-weight:700;display:flex;flex-direction:column;gap:6px;min-width:0}
+.form-label input,.form-label textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;font:400 1rem "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#f8f9fd}
+.form-label input:focus,.form-label textarea:focus{outline:3px solid #a8afff;outline-offset:1px;border-color:var(--cobalt)}
+.form-label small{font-weight:400;color:var(--muted)}
+.contact-form fieldset{padding:0;margin:22px 0;border:0;min-width:0}
+.contact-form legend{font-weight:800;font-size:1rem;margin-bottom:9px}
+.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.check-tile{cursor:pointer;min-height:44px;display:flex;gap:9px;align-items:center;border:1px solid var(--line);background:#f8f9fd;border-radius:10px;padding:8px 10px;font-size:.85rem;font-weight:650;line-height:1.22;transition:background .15s,border-color .15s}
+.check-tile:has(input:checked){background:#eeedff;border-color:#6569d8;color:#20258d}
+.check-tile input{accent-color:var(--cobalt);width:19px;height:19px;flex:none;margin:0}
+.check-tile:focus-within{outline:2px solid #9299ff;outline-offset:2px}
+.form-label textarea{resize:vertical;min-height:105px}
+.form-privacy{font-size:.78rem;color:var(--muted);margin:10px 0 16px;line-height:1.4}
+.form-send{width:100%;font:700 1rem "Schibsted Grotesk",system-ui,sans-serif;border:0;cursor:pointer;min-height:50px}
+.form-send:disabled{opacity:.65;cursor:wait}
+#contact-status{font-size:.9rem;font-weight:700;line-height:1.4;margin-top:12px;color:#343a84;min-height:1.25em}
+#contact-status.error{color:#a1263c}
+.contact-direct{color:#e2e3ff;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.bot-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+@media(max-width:800px){.contact-layout{grid-template-columns:1fr}.contact h2{max-width:19ch}.contact p{margin-bottom:16px}}
+@media(max-width:480px){.form-fields{grid-template-columns:1fr}.check-grid{gap:6px}.check-tile{font-size:.82rem;padding:8px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(Array.prototype.slice.call(arguments))};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -191,17 +222,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
       <nav class="nav" aria-label="Hovedmeny">
         <a class="hide-s" href="#arbeid">Arbeid</a>
         <a class="hide-s" href="#priser">Priser</a>
-        <a class="cta" href="mailto:hei@sidefiks.no">Kontakt oss</a>
+        <a class="cta" href="#kontakt">Kontakt oss</a>
       </nav>
     </div>
 
     <div class="hero-grid">
       <div class="hero-text">
+        <div class="norsk-badge"><svg aria-hidden="true" viewBox="0 0 22 16" xmlns="http://www.w3.org/2000/svg"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>100 % norsk leverandør<small>Utvikling og support i Trøndelag, Norge</small></span></div>
         <h1>Nettsider som ligner på bedriften din.</h1>
         <p class="sub">Vi lager nettsider for bedrifter i alle størrelser, fra festivaler og vinimportører til anleggsgartnere og høyttalerprodusenter.</p>
         <div class="acts">
           <a class="btn sun" href="#arbeid">Se sidene vi har laget</a>
-          <a class="btn ghost" href="mailto:hei@sidefiks.no">Send oss en e-post</a>
+          <a class="btn ghost" href="#kontakt">Ta kontakt</a>
         </div>
       </div>
       <div class="fan" aria-hidden="true">
@@ -366,9 +398,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 
 <footer class="contact" id="kontakt">
   <div class="wrap">
-    <h2>Skal vi lage den neste?</h2>
-    <p>Fortell kort om bedriften din og hva siden skal gjøre, så tar vi kontakt.</p>
-    <a class="btn sun" href="mailto:hei@sidefiks.no">hei@sidefiks.no</a>
+    <div class="contact-layout">
+<div><h2>Skal vi lage den neste?</h2><p>Fortell kort om bedriften din og hva siden skal gjøre, så tar vi kontakt.</p><a class="contact-direct" href="mailto:hei@sidefiks.no">Eller send e-post til hei@sidefiks.no</a></div>
+<form class="contact-form" id="contact-form" method="post" action="/api/kontakt">
+<h3>Hva kan vi hjelpe deg med?</h3>
+<p class="form-intro">Fortell oss litt om prosjektet ditt. Velg gjerne flere tjenester.</p>
+<div class="form-fields">
+<label class="form-label">Navn *<input name="name" autocomplete="name" required maxlength="100" placeholder="Ditt navn"></label>
+<label class="form-label">Bedrift<input name="company" autocomplete="organization" maxlength="150" placeholder="Firmanavn (valgfritt)"></label>
+<label class="form-label">E-post *<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="deg@bedrift.no"></label>
+<label class="form-label">Telefon<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Telefonnummer (valgfritt)"></label>
+</div>
+<fieldset><legend>Jeg er interessert i</legend><div class="check-grid"><label class="check-tile"><input type="checkbox" name="interests" value="Ny nettside"><span>Ny nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Oppgradere eksisterende nettside"><span>Oppgradere eksisterende nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nettbutikk"><span>Nettbutikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Booking og billetter"><span>Booking og billetter</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nyhetsbrev"><span>Nyhetsbrev</span></label><label class="check-tile"><input type="checkbox" name="interests" value="SMS-varsler"><span>SMS-varsler</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Flere språk"><span>Flere språk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Admin og drift"><span>Admin og drift</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Annet"><span>Annet</span></label></div></fieldset>
+<label class="form-label">Fortell oss litt om hva du trenger *<textarea name="message" required maxlength="3000" placeholder="Hva ønsker du at nettsiden skal kunne gjøre?"></textarea></label>
+<div aria-hidden="true" class="bot-field"><label>Ikke fyll ut<input name="fax" tabindex="-1" autocomplete="off"></label></div>
+<div class="form-privacy">Opplysningene brukes til å følge opp forespørselen din. Ikke oppgi sensitive personopplysninger.</div>
+<button type="submit" class="btn sun form-send">Send forespørsel →</button>
+<div id="contact-status" role="status" aria-live="polite"></div><noscript>For å sende, aktiver JavaScript eller bruk e-postlenken.</noscript></form>
+</div>
     <div class="foot">
       <a class="logo" href="/" aria-label="Sidefiks, til forsiden">
         <svg class="wm" viewBox="-80 120 8492 2400" role="img" aria-label="Sidefiks"><path transform="translate(0 2000) rotate(-6 571 -540) scale(1 -1)" d="M583 -28Q458 -28 342 6Q227 40 147 113Q67 186 47 306L375 371Q384 301 427 264Q471 227 567 227Q657 227 694 256Q731 285 731 322Q731 354 699 384Q668 415 576 426L497 437Q436 445 366 460Q295 474 231 505Q168 536 128 594Q87 652 87 746Q87 854 146 935Q204 1017 312 1062Q420 1108 567 1108Q691 1108 799 1072Q908 1037 983 968Q1058 898 1079 793L756 726Q749 756 733 786Q717 817 682 838Q647 859 584 859Q516 859 484 834Q451 809 451 774Q451 740 479 720Q506 699 550 688Q593 677 642 670L742 657Q829 645 910 610Q991 575 1044 508Q1096 441 1096 333Q1096 213 1028 133Q960 53 844 13Q728 -28 583 -28Z" fill="#ff5fa2"/><path transform="translate(1164 2000) rotate(0 317 -540) scale(1 -1)" d="M129 0V1080H504V0Z" fill="#ffc83d"/><g transform="rotate(-10 1481 482)"><path d="M1237 185H1520L1725 390V780H1237Z" fill="#ff5fa2"/><path d="M1520 185V390H1725Z" fill="#c2306d"/></g><path transform="translate(1808 1980) rotate(4 628 -736) scale(1 -1)" d="M495 -28Q357 -28 257 40Q158 107 105 234Q52 362 52 543Q52 724 105 850Q159 976 259 1042Q359 1108 502 1108Q630 1108 717 1051Q804 994 866 869L829 871V1500H1204V0H848V212L850 197Q790 81 702 27Q614 -28 495 -28ZM642 249Q703 249 749 282Q796 315 822 380Q849 445 849 539Q849 682 791 757Q732 832 645 832Q552 832 499 752Q446 672 446 535Q446 401 497 325Q548 249 642 249Z" fill="#7b8bff"/><path transform="translate(3150 2010) rotate(-3 625 -540) scale(1 -1)" d="M652 -28Q491 -28 356 42Q221 111 140 239Q58 367 58 543Q58 716 137 842Q217 969 351 1038Q486 1108 653 1108Q744 1108 839 1081Q933 1053 1013 984Q1093 915 1142 790Q1191 665 1191 469H299V658H855L833 611Q823 699 797 753Q771 808 731 833Q692 858 642 858Q572 858 529 815Q486 773 466 701Q446 629 446 541Q446 406 493 323Q540 240 648 240Q714 240 763 274Q812 308 840 384L1172 307Q1134 185 1051 112Q967 38 861 5Q756 -28 652 -28Z" fill="#3fd6a8"/><path transform="translate(4410 1985) rotate(5 385 -750) scale(1 -1)" d="M165 0V1220Q165 1362 240 1431Q315 1500 477 1500H738V1235H591Q560 1235 550 1224Q540 1213 540 1179V0ZM33 815V1080H720V815Z" fill="#ff7a45"/><path transform="translate(5213 2000) rotate(0 317 -540) scale(1 -1)" d="M129 0V1080H504V0Z" fill="#ffc83d"/><g transform="rotate(9 5530 482)"><path d="M5286 185H5569L5774 390V780H5286Z" fill="#3fd6a8"/><path d="M5569 185V390H5774Z" fill="#1f9874"/></g><path transform="translate(5857 2010) rotate(-5 711 -750) scale(1 -1)" d="M129 0V1500H504V704L868 1080H1274L891 679L1293 0H882L645 418L504 271V0Z" fill="#c08cff"/><path transform="translate(7178 1990) rotate(6 571 -540) scale(1 -1)" d="M583 -28Q458 -28 342 6Q227 40 147 113Q67 186 47 306L375 371Q384 301 427 264Q471 227 567 227Q657 227 694 256Q731 285 731 322Q731 354 699 384Q668 415 576 426L497 437Q436 445 366 460Q295 474 231 505Q168 536 128 594Q87 652 87 746Q87 854 146 935Q204 1017 312 1062Q420 1108 567 1108Q691 1108 799 1072Q908 1037 983 968Q1058 898 1079 793L756 726Q749 756 733 786Q717 817 682 838Q647 859 584 859Q516 859 484 834Q451 809 451 774Q451 740 479 720Q506 699 550 688Q593 677 642 670L742 657Q829 645 910 610Q991 575 1044 508Q1096 441 1096 333Q1096 213 1028 133Q960 53 844 13Q728 -28 583 -28Z" fill="#4fc3ff"/></svg>
@@ -377,5 +424,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
     </div>
   </div>
 </footer>
+<script>
+(()=>{const f=document.getElementById('contact-form'),b=f.querySelector('button'),s=document.getElementById('contact-status');
+f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;b.textContent='Sender …';s.textContent='';s.className='';const values=new FormData(f);const body={name:values.get('name'),company:values.get('company'),email:values.get('email'),phone:values.get('phone'),message:values.get('message'),fax:values.get('fax'),interests:values.getAll('interests')};
+try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Kunne ikke sende. Prøv igjen.');f.reset();s.textContent='Takk! Vi har mottatt forespørselen din og tar kontakt.';}catch(err){s.className='error';s.textContent=err.message||'Kunne ikke sende. Prøv igjen.';}finally{b.textContent='Send forespørsel →';b.disabled=false;}});
+})();
+</script>
 </body>
 </html>

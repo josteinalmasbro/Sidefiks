@@ -39,11 +39,32 @@
     {
       "source": "/trafikk/",
       "destination": "/trafikk/index.html"
+    },
+    {
+      "source": "/henvendelser",
+      "destination": "/henvendelser/index.html"
+    },
+    {
+      "source": "/henvendelser/",
+      "destination": "/henvendelser/index.html"
     }
   ],
   "headers": [
     {
       "source": "/trafikk(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/henvendelser(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
