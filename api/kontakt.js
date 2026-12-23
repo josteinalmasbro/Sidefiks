@@ -1,7 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const { put, list, get, head, BlobNotFoundError } = require('@vercel/blob');
-const ALLOWED = ['Ny nettside','Oppgradere eksisterende nettside','Nettbutikk','Booking og billetter','Nyhetsbrev','SMS-varsler','Flere språk','Admin og drift','Annet'];
+const ALLOWED = ['Ny nettside','Oppgradere eksisterende nettside','Nettbutikk','Booking og billetter','Nyhetsbrev','SMS-varsler','Flere språk','Admin og drift','Festivalbudsjett og billettsalg','Skjerminnhold og QR-koder','Trafikk og statistikk','Annet'];
 const origins = new Set(['https://sidefiks.no','https://www.sidefiks.no']);
 const secret = () => process.env.TRAFIKK_SECRET || '';
 const pw = () => process.env.TRAFIKK_PASSORD || process.env.Trafikk_passord || '';
