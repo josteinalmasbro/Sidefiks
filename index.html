@@ -268,10 +268,12 @@ html.contact-open,html.contact-open body{overflow:hidden}
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(Array.prototype.slice.call(arguments))};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}window.addEventListener('pageshow',function(){if(!location.hash&&!document.documentElement.classList.contains('contact-open')){var s=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);requestAnimationFrame(function(){document.documentElement.style.scrollBehavior=s;});}});</script>
+<link rel="stylesheet" href="/assets/sidefiks-floating.css">
+<script defer src="/assets/sidefiks-floating.js"></script>
 </head>
-<body>
+<body class="site-home">
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="top">
       <a class="logo" href="/" aria-label="Sidefiks, til forsiden">
@@ -513,9 +515,9 @@ html.contact-open,html.contact-open body{overflow:hidden}
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><filter id="mancave-logo-on-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 -1 1 0 0 1 -1 0 1 0 1 0 0 0 1 0"/></filter></defs></svg>
 <script>
 (()=>{const dlg=document.getElementById('contact-dialog'),close=document.getElementById('contact-close');let priorFocus=null;
-function openContact(free){if(dlg.open)return;priorFocus=document.activeElement;document.documentElement.classList.add('contact-open');if(free){const box=dlg.querySelector('input[value="Gratis førsteutkast"]');if(box)box.checked=true;}if(typeof dlg.showModal==='function'){dlg.showModal();}else{dlg.setAttribute('open','');}close.focus({preventScroll:true});}
+function openContact(free){if(dlg.open)return;priorFocus=document.activeElement;document.dispatchEvent(new Event('sf:contact-open'));document.documentElement.classList.add('contact-open');if(free){const box=dlg.querySelector('input[value="Gratis førsteutkast"]');if(box)box.checked=true;}if(typeof dlg.showModal==='function'){dlg.showModal();}else{dlg.setAttribute('open','');}close.focus({preventScroll:true});}
 function closeContact(){if(typeof dlg.close==='function')dlg.close();else{dlg.removeAttribute('open');afterClose();}}
-function afterClose(){document.documentElement.classList.remove('contact-open');if(priorFocus&&priorFocus!==document.body)priorFocus.focus({preventScroll:true});}
+function afterClose(){document.documentElement.classList.remove('contact-open');if(priorFocus&&priorFocus!==document.body&&priorFocus.getClientRects().length)priorFocus.focus({preventScroll:true});else document.querySelector('.sf-menu-toggle')?.focus({preventScroll:true});}
 close.addEventListener('click',closeContact);dlg.addEventListener('close',afterClose);dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeContact();}});
 document.querySelectorAll('a[href="#kontakt"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openContact(a.textContent.toLowerCase().includes('gratis'));}));
 function contactHash(){if(location.hash==='#kontakt'){history.replaceState(history.state,'',location.pathname+location.search);openContact(true);}}

@@ -1,0 +1,35 @@
+/* Standalone navigation and local Sidefiks guide */
+.sf-float-menu{position:fixed;z-index:40;top:calc(14px + env(safe-area-inset-top));right:clamp(12px,2.7vw,32px);font-family:"Schibsted Grotesk",Schibsted,system-ui,sans-serif}
+.sf-menu-toggle{width:49px;height:49px;display:grid;place-items:center;background:#171937;color:#fff;border:1px solid #ffffff40;border-radius:16px;box-shadow:0 8px 28px #0004;cursor:pointer;transition:transform .15s}
+.sf-menu-toggle:hover{transform:translateY(-1px)}
+.sf-menu-toggle svg{width:25px;height:25px;display:block}
+.sf-menu-toggle .sf-x{display:none}.sf-menu-toggle[aria-expanded=true] .sf-hamb{display:none}.sf-menu-toggle[aria-expanded=true] .sf-x{display:block}
+.sf-menu-pop{position:absolute;right:0;top:calc(100% + 9px);min-width:245px;max-width:calc(100vw - 24px);background:#151737;color:#fff;border:1px solid #888bc455;border-radius:18px;padding:7px;box-shadow:0 20px 60px #0006;overflow:auto;max-height:calc(100dvh - 80px)}
+.sf-menu-pop[hidden],.sf-chat-pop[hidden]{display:none!important}
+.sf-menu-pop a{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#e9e9ff;font-size:15px;font-weight:650;padding:11px 12px;min-height:43px;border-radius:11px;white-space:nowrap}
+.sf-menu-pop a:hover,.sf-menu-pop a:focus-visible{background:#31346a}
+.sf-menu-pop a.sf-menu-cta{background:#ffc83d;color:#171937;font-weight:800;margin-top:3px}
+.sf-chat-shell{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:clamp(12px,2.7vw,32px);z-index:41;font-family:"Schibsted Grotesk",Schibsted,system-ui,sans-serif}
+.sf-chat-toggle{display:flex;align-items:center;gap:8px;padding:12px 17px;min-height:49px;background:#ffc83d;color:#171937;border:0;font:800 15px/1.2 "Schibsted Grotesk",Schibsted,system-ui,sans-serif;border-radius:99px;box-shadow:0 10px 34px #11152f55;cursor:pointer}
+.sf-chat-toggle svg{width:22px;height:22px;flex:none}
+.sf-chat-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:min(370px,calc(100vw - 24px));height:min(490px,calc(100dvh - 145px));min-height:285px;border:1px solid #55587d;border-radius:22px;background:#131633;color:#f5f5ff;box-shadow:0 20px 70px #0007;display:flex;flex-direction:column;overflow:hidden}
+.sf-chat-head{padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff1c;background:linear-gradient(145deg,#222653,#181b3b);flex:none}
+.sf-chat-head strong{display:block;font-weight:850;font-size:17px}
+.sf-chat-head small{display:block;color:#bec1e3;font-size:11px;font-weight:500}
+.sf-chat-close{width:39px;height:39px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff0f;color:#fff;font:400 25px/1 system-ui;display:grid;place-items:center;cursor:pointer;flex:none}
+.sf-chat-log{flex:1;overflow-y:auto;min-height:0;padding:13px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.sf-chat-msg{max-width:91%;border-radius:15px;padding:11px 12px;font-size:14px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.sf-chat-msg.bot{align-self:flex-start;background:#252952;border:1px solid #ffffff12;color:#edf0ff}
+.sf-chat-msg.human{align-self:flex-end;background:#9ba6ff;color:#151732;border-bottom-right-radius:5px}
+.sf-chat-msg a{display:block;color:#ffc83d;text-decoration:underline;text-underline-offset:3px;font-weight:750;margin-top:6px}
+.sf-chat-suggestions{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 10px;flex:none}
+.sf-chat-suggestions button{color:#dce0ff;background:#23264b;border:1px solid #4a4f7a;padding:5px 9px;border-radius:99px;font:650 12px/1.3 "Schibsted Grotesk",Schibsted,system-ui,sans-serif;cursor:pointer}
+.sf-chat-form{flex:none;border-top:1px solid #ffffff1c;padding:9px 11px 11px;background:#151937;display:flex;align-items:center;gap:7px}
+.sf-chat-form input{flex:1!important;min-width:0;background:#10132c;border:1px solid #666c9b;border-radius:12px;padding:10px;color:#fff;font:400 16px/1.3 "Schibsted Grotesk",Schibsted,system-ui,sans-serif}
+.sf-chat-form button{color:#161837;background:#ffc83d;border:0;border-radius:12px;min-width:43px;min-height:43px;font-size:18px;font-weight:900;cursor:pointer}
+.sf-chat-note{font-size:10px;color:#c0c4e5;padding:0 12px 7px;background:#151937;line-height:1.25}
+.sf-chat-shell button:focus-visible,.sf-float-menu button:focus-visible,.sf-menu-pop a:focus-visible,.sf-chat-form input:focus-visible{outline:2px solid #ffc83d;outline-offset:2px}
+html.contact-open .sf-float-menu,html.contact-open .sf-chat-shell{visibility:hidden}
+@media(max-width:1450px){body.site-home .top,body.site-demo .mast{padding-right:62px}}
+@media(max-width:480px){.sf-menu-toggle{width:44px;height:44px;border-radius:14px}.sf-float-menu{right:12px;top:calc(12px + env(safe-area-inset-top))}body.site-home .top,body.site-demo .mast{padding-right:52px}body.site-home .nav .demo-nav{display:none}body.site-demo .mast-right>a:first-child{display:none}.sf-chat-toggle{min-height:44px;padding:10px 13px;font-size:13px}.sf-chat-pop{height:min(465px,calc(100dvh - 126px))}.sf-chat-msg{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sf-menu-toggle:hover{transform:none}}
