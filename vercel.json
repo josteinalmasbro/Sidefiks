@@ -47,6 +47,14 @@
     {
       "source": "/henvendelser/",
       "destination": "/henvendelser/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/index.html"
+    },
+    {
+      "source": "/demo/",
+      "destination": "/demo/index.html"
     }
   ],
   "headers": [
