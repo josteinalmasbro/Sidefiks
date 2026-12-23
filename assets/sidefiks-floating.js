@@ -2,7 +2,7 @@
 const root=location.pathname==='/'||location.pathname==='/index.html';
 const contact=root?'#kontakt':'/#kontakt';
 const home=root?'#top':'/';
-const links=[['Forsiden',home],['Funksjoner',root?'#admin':'/#admin'],['Prøv demoene','/demo/'],['Referanser',root?'#arbeid':'/#arbeid'],['Priser',root?'#priser':'/#priser'],['Gratis førsteutkast',contact]];
+const links=[['Forsiden',home],['Funksjoner',root?'#admin':'/#admin'],['Se ekte eksempler','/demo/'],['Referanser',root?'#arbeid':'/#arbeid'],['Priser',root?'#priser':'/#priser'],['Gratis førsteutkast',contact]];
 function element(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 const menu=element('div',null,'sf-float-menu');
 const mb=element('button',null,'sf-menu-toggle');mb.type='button';mb.setAttribute('aria-label','Åpne meny');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-controls','sf-menu-pop');
@@ -22,7 +22,7 @@ function closeMenu(focus=false){panel.hidden=true;mb.setAttribute('aria-expanded
 function openMenu(){closeChat(false);panel.hidden=false;mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Lukk meny')}
 function closeChat(focus=false){chatPanel.hidden=true;cb.setAttribute('aria-expanded','false');cb.setAttribute('aria-label','Åpne Sidefiks-assistent');if(focus)cb.focus({preventScroll:true})}
 let greeted=false;
-function openChat(){closeMenu();chatPanel.hidden=false;cb.setAttribute('aria-expanded','true');cb.setAttribute('aria-label','Lukk Sidefiks-assistent');if(!greeted){greeted=true;append('bot','Hei! 👋 Jeg kan hjelpe deg med gratis førsteutkast, priser og hva vi kan bygge. Hva lurer du på?',[['Se alle demoer','/demo/']]);}log.scrollTop=log.scrollHeight;}
+function openChat(){closeMenu();chatPanel.hidden=false;cb.setAttribute('aria-expanded','true');cb.setAttribute('aria-label','Lukk Sidefiks-assistent');if(!greeted){greeted=true;append('bot','Hei! 👋 Jeg kan hjelpe deg med gratis førsteutkast, priser og hva vi kan bygge. Hva lurer du på?',[['Se ekte eksempler','/demo/']]);}log.scrollTop=log.scrollHeight;}
 mb.onclick=()=>panel.hidden?openMenu():closeMenu(true);
 cb.onclick=()=>chatPanel.hidden?openChat():closeChat(true);close.onclick=()=>closeChat(true);
 panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
@@ -31,7 +31,7 @@ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!menu.contains(e.t
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){e.preventDefault();closeMenu(true)}else if(!chatPanel.hidden){e.preventDefault();closeChat(true)}}});
 document.addEventListener('sf:contact-open',()=>{closeMenu();closeChat()});
 const topics=[
-{keys:['gratis','førsteutkast','forsteutkast','uforplikt','prøveutkast','skisse'],answer:'Ja! Du kan få et raskt, gratis og uforpliktende førsteutkast, slik at du får se hvordan nettsiden din kan bli. Fortell oss litt om virksomheten og ønskene dine.',links:[['Få gratis førsteutkast →',contact]]},
+{keys:['gratis','førsteutkast','forsteutkast','uforplikt','prøveutkast','skisse'],answer:'Ja! Du kan få et gratis og uforpliktende førsteutkast innen 3 dager etter at vi har fått nødvendig informasjon, slik at du får se hvordan nettsiden din kan bli. Fortell oss litt om virksomheten og ønskene dine.',links:[['Få gratis førsteutkast →',contact]]},
 {keys:['pris','kost','dyr','budsjett for nettside','abonnement','måned','betale'],answer:'Vi tilbyr enkle nettsider fra kun 5 000 kr eks. mva. som engangspris, eller fra 990 kr eks. mva. per måned. Endelig pris avhenger av funksjoner og omfang. Førsteutkastet er gratis.',links:[['Se priser →',root?'#priser':'/#priser'],['Få gratis førsteutkast →',contact]]},
 {keys:['eksisterende','gammel side','oppgrad','fikse','overfør','flytt','bytte nettside','har en nettside','domen'],answer:'Vi kan også forbedre en nettside du allerede har. Oppgi den eksisterende nettadressen i kontaktskjemaet, så vurderer vi hvordan vi kan beholde det som fungerer og forbedre det du trenger. Eventuell flytting planlegges uten å slå av den gamle siden først.',links:[['Fortell oss om nettsiden →',contact]]},
 {keys:['admin','innlogg','portal','drift','rolle','rediger','oppdatere selv','glemt passord'],answer:'Vi kan bygge egen admininnlogging med tilpassede verktøy og brukerroller, slik at du selv kan oppdatere innhold, bilder, produkter, avtaler og annet virksomheten trenger.',links:[['Prøv admin-demo →','/demo/#admin'],['Se funksjonene →','/demo/']]},
@@ -66,7 +66,7 @@ const pending=append('bot','Tenker litt …');
 try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation.slice(-5)})});const j=await r.json();if(!r.ok||j.mode!=='ai'||typeof j.answer!=='string')throw Error(j.error||'AI utilgjengelig');pending.remove();append('bot',j.answer,j.links||[]);conversation.push({role:'assistant',content:j.answer});}
 catch(e){pending.remove();const t=norm(q);let fallback,ls;
 if(/^hva koster (det|en nettside)[?\s]*$/.test(t)){fallback='Prisene starter på kun 5 000 kr eks. mva. for en enkel nettside som engangspris eller 990 kr eks. mva. per måned. AI-tjenesten er dessverre midlertidig utilgjengelig for oppfølgingsspørsmål.';ls=[['Se priser →',root?'#priser':'/#priser']];}
-else if(/^(gratis førsteutkast|er førsteutkastet gratis)[?\s]*$/.test(t)){fallback='Ja, førsteutkastet er gratis og uforpliktende. AI-tjenesten er midlertidig utilgjengelig, men du kan sende en forespørsel.';ls=[['Gratis førsteutkast →',contact]];}
+else if(/^(gratis førsteutkast|er førsteutkastet gratis)[?\s]*$/.test(t)||(/førsteutkast|utkastet/.test(t)&&/når|tid|dager|lenge|rask/.test(t))){fallback='Ja, førsteutkastet er gratis og uforpliktende og klart innen 3 dager etter at vi har fått nødvendig informasjon. AI-tjenesten er midlertidig utilgjengelig, men du kan sende en forespørsel.';ls=[['Gratis førsteutkast →',contact]];}
 else{fallback='Jeg får ikke tak i AI akkurat nå. Jeg vil heller si fra enn å gjette på et svar. Send oss gjerne spørsmålet direkte.';ls=[['Spør oss direkte →',contact]];}
 append('bot',fallback,ls);}
 finally{pendingAnswer=false;send.disabled=false;chips.querySelectorAll('button').forEach(b=>b.disabled=false);}

@@ -267,6 +267,12 @@ html.contact-open,html.contact-open body{overflow:hidden}
 .from-price{display:inline-flex;align-items:baseline;gap:8px 10px;flex-wrap:wrap;background:#ffffff0f;border:1px solid #ffffff33;padding:10px 15px;border-radius:14px;margin:16px 0 0;color:#fff;line-height:1.15}.from-price>span{font-size:.95rem;font-weight:750}.from-price strong{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;color:var(--sun);letter-spacing:-.06em}.from-price small{color:#d9dcff;font-size:.75rem}.contact .foot{padding-bottom:88px}
 @media(max-width:860px){.from-price{order:2;justify-self:start;margin:10px 0 0}.hero .free-offer{order:2}}
 .real-preview{display:block;width:100%;height:auto;border-radius:13px;margin:12px 0 0;border:1px solid #ffffff18}.system-demo .demo-label{font-size:.63rem}
+.free-offer{align-items:center;gap:12px;flex-wrap:nowrap}.free-offer>span{background:#ff5fa2;color:#10142b;box-shadow:0 7px 18px #ff5fa224}.free-offer>div{display:flex;flex-direction:column;gap:1px}.free-offer>div>strong{font-size:1.04rem;line-height:1.15}.free-offer small{color:#d9dcff;font-size:.78rem;font-weight:500}
+.from-price{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-content:space-between;gap:13px;padding:13px 16px;max-width:100%;width:fit-content;min-width:min(100%,340px);border:1px solid #3fd6a877;background:linear-gradient(110deg,#3fd6a819,#7b8bff15);border-radius:16px}
+.from-price-label{display:flex;flex-direction:column;gap:4px}.from-price-label strong{color:#fff;font-size:.95rem;line-height:1.15;font-weight:780;letter-spacing:-.02em}.from-price-label small{font-size:.72rem;line-height:1.2;color:#e1e4ff}.from-price-number{color:#3fd6a8!important;white-space:nowrap;font-size:clamp(2rem,5.4vw,3rem)!important;font-weight:900;letter-spacing:-.06em;line-height:1}.from-price-number span{font-size:.65em;letter-spacing:-.035em;margin-left:.12em}
+.eyebrow-sys{background:#dff8ed;color:#176a54}.system-card:nth-child(3n+1) .sys-icon{background:#e3f7f0;color:#18765d}.system-card:nth-child(3n+2) .sys-icon{background:#ffe8f2;color:#b52c69}.system-card:nth-child(3n) .sys-icon{background:#fff3d2;color:#846000}
+@media(max-width:860px){.from-price{width:100%;max-width:430px;justify-self:stretch}.free-offer{justify-self:start}.from-price-number{font-size:clamp(1.85rem,7vw,2.65rem)!important}}
+@media(max-width:365px){.from-price{padding:12px;column-gap:8px}.from-price-label strong{font-size:.89rem}.from-price-label small{font-size:.68rem}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(Array.prototype.slice.call(arguments))};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -294,11 +300,11 @@ html.contact-open,html.contact-open body{overflow:hidden}
       <div class="hero-text">
         <div class="norsk-badge"><svg aria-hidden="true" viewBox="0 0 22 16" xmlns="http://www.w3.org/2000/svg"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>100 % norsk leverandør<small>Utvikling og support i Trøndelag, Norge</small></span></div>
         <h1>Nettsider som ligner på bedriften din.</h1>
-        <div class="free-offer"><span>GRATIS</span><strong>Førsteutkast, raskt og uforpliktende</strong></div><div class="from-price"><span>Nettsider fra kun</span><strong>5 000 kr</strong><small>eks. mva. · enkel nettside</small></div>
-        <p class="sub">Vi lager nettsider for bedrifter i alle størrelser. Få et gratis, kjapt førsteutkast så du kan se hvordan din neste nettside kan bli.</p>
+        <div class="free-offer"><span>GRATIS</span><div><strong>Førsteutkast innen 3 dager</strong><small>Helt uforpliktende</small></div></div><div class="from-price"><div class="from-price-label"><strong>Nettsider fra kun</strong><small>Enkel nettside · eks. mva.</small></div><strong class="from-price-number">5&nbsp;000 <span>kr</span></strong></div>
+        <p class="sub">Vi lager nettsider for bedrifter i alle størrelser. Få et gratis førsteutkast innen 3 dager etter at vi har fått informasjonen vi trenger.</p>
         <div class="acts">
           <a class="btn sun" href="#kontakt">Få GRATIS førsteutkast →</a>
-          <a class="btn ghost" href="/demo/">Prøv funksjonene →</a>
+          <a class="btn ghost" href="/demo/">Se ekte eksempler →</a>
         </div>
       </div>
       <div class="fan" aria-hidden="true">
@@ -345,7 +351,7 @@ html.contact-open,html.contact-open body{overflow:hidden}
     <article class="system-card"><span class="sys-icon" aria-hidden="true">✍</span><h3>Avtaler og portaler</h3><p>Bygg utstiller-, sponsor- og kundeportaler med firmaoppslag, digitale skjemaer og signering.</p></article>
     <article class="system-card"><span class="sys-icon" aria-hidden="true">↗</span><h3>Integrasjoner og automatisering</h3><p>Koble sammen tilgjengelige systemer for bestillinger, innlogging, nyhetsbrev, booking og rapportering.</p></article>
   </div>
-  <div class="system-bottom"><p>Se eksempler fra <strong>Vin i Vågen</strong>, <strong>Bakklandet Vinfestival</strong> og andre selskaper vi har bygget for. Vi tilpasser funksjonene til din virksomhet.</p><a class="btn" href="/demo/">Åpne demobiblioteket →</a></div>
+  <div class="system-bottom"><p>Se eksempler fra <strong>Vin i Vågen</strong>, <strong>Bakklandet Vinfestival</strong> og andre selskaper vi har bygget for. Vi tilpasser funksjonene til din virksomhet.</p><a class="btn" href="/demo/">Se ekte funksjonseksempler →</a></div>
 </div></section>
 
   <section class="work" id="arbeid" aria-labelledby="arbeidoverskrift">
@@ -482,7 +488,7 @@ html.contact-open,html.contact-open body{overflow:hidden}
 <footer class="contact" id="kontaktseksjon">
   <div class="wrap">
     <div class="contact-layout contact-cta-only">
-<div><h2>Skal vi lage din neste? Eller fikse den du allerede har?</h2><p><strong>Et raskt, gratis førsteutkast.</strong> Fortell oss litt om bedriften, så kan du få en følelse av hvordan nettsiden kan bli, helt uforpliktende.</p><div class="contact-actions"><a class="btn sun" href="#kontakt">Få GRATIS førsteutkast →</a><a class="contact-direct" href="mailto:hei@sidefiks.no">Eller send e-post til hei@sidefiks.no</a></div></div>
+<div><h2>Skal vi lage din neste? Eller fikse den du allerede har?</h2><p><strong>Gratis førsteutkast innen 3 dager.</strong> Fortell oss litt om bedriften. Når vi har fått nødvendig informasjon, lager vi et førsteutkast helt uforpliktende.</p><div class="contact-actions"><a class="btn sun" href="#kontakt">Få GRATIS førsteutkast →</a><a class="contact-direct" href="mailto:hei@sidefiks.no">Eller send e-post til hei@sidefiks.no</a></div></div>
 
 </div>
     <div class="foot">
@@ -494,10 +500,10 @@ html.contact-open,html.contact-open body{overflow:hidden}
   </div>
 </footer>
 <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-dialog-title">
-<div class="dialog-head"><div><span class="dialog-kicker">Gratis og uforpliktende</span><h3 id="contact-dialog-title">Hva kan vi hjelpe deg med?</h3></div><button class="dialog-close" id="contact-close" type="button" aria-label="Lukk kontaktskjema" autofocus>×</button></div>
+<div class="dialog-head"><div><span class="dialog-kicker">Gratis førsteutkast · innen 3 dager</span><h3 id="contact-dialog-title">Hva kan vi hjelpe deg med?</h3></div><button class="dialog-close" id="contact-close" type="button" aria-label="Lukk kontaktskjema" autofocus>×</button></div>
 <form class="contact-form" id="contact-form" method="post" action="/api/kontakt">
 
-<p class="form-intro">Be om et gratis førsteutkast, eller fortell oss litt om prosjektet ditt. Velg gjerne flere tjenester.</p>
+<p class="form-intro">Be om gratis førsteutkast innen 3 dager etter at vi har fått informasjonen vi trenger, eller fortell oss litt om prosjektet ditt. Velg gjerne flere tjenester.</p>
 <div class="form-fields">
 <label class="form-label">Navn *<input name="name" autocomplete="name" required maxlength="100" placeholder="Ditt navn"></label>
 <label class="form-label">Bedrift<input name="company" autocomplete="organization" maxlength="150" placeholder="Firmanavn (valgfritt)"></label>
@@ -505,7 +511,7 @@ html.contact-open,html.contact-open body{overflow:hidden}
 <label class="form-label">Telefon<input type="tel" name="phone" autocomplete="tel" maxlength="50" placeholder="Telefonnummer (valgfritt)"></label><label class="form-label existing-site">Eksisterende nettside <small>Hvis du allerede har en nettside</small><input name="website" maxlength="250" type="text" inputmode="url" autocomplete="url" placeholder="www.dinbedrift.no"></label>
 </div>
 <fieldset><legend>Jeg er interessert i</legend><div class="check-grid"><label class="check-tile"><input type="checkbox" name="interests" value="Gratis førsteutkast"><span>Gratis førsteutkast</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Ny nettside"><span>Ny nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Oppgradere eksisterende nettside"><span>Oppgradere eksisterende nettside</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nettbutikk"><span>Nettbutikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Booking og billetter"><span>Booking og billetter</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Nyhetsbrev"><span>Nyhetsbrev</span></label><label class="check-tile"><input type="checkbox" name="interests" value="SMS-varsler"><span>SMS-varsler</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Flere språk"><span>Flere språk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Admin og drift"><span>Admin og drift</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Festivalbudsjett og billettsalg"><span>Festivalbudsjett og billettsalg</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Skjerminnhold og QR-koder"><span>Skjerminnhold og QR-koder</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Trafikk og statistikk"><span>Trafikk og statistikk</span></label><label class="check-tile"><input type="checkbox" name="interests" value="Annet"><span>Annet</span></label></div></fieldset>
-<label class="form-label">Fortell oss litt om hva du trenger *<textarea name="message" required maxlength="3000" placeholder="Hva ønsker du at nettsiden skal kunne gjøre?"></textarea></label>
+<label class="form-label">Fortell oss litt om hva du trenger *<textarea name="message" required maxlength="3000" placeholder="Fortell hva bedriften gjør, hva nettsiden skal vise og hvilke funksjoner du trenger."></textarea></label>
 <div aria-hidden="true" class="bot-field"><label>Ikke fyll ut<input name="fax" tabindex="-1" autocomplete="off"></label></div>
 <div class="form-privacy">Opplysningene brukes til å følge opp forespørselen din. Ikke oppgi sensitive personopplysninger.</div>
 <button type="submit" class="btn sun form-send">Send forespørsel →</button>
@@ -525,7 +531,7 @@ window.addEventListener('hashchange',contactHash);contactHash();
 const f=document.getElementById('contact-form'),b=f.querySelector('button'),s=document.getElementById('contact-status');
 const upgrade=f.querySelector('input[value="Oppgradere eksisterende nettside"]'),website=f.elements.website; const requireSite=()=>{website.required=upgrade.checked;};upgrade.addEventListener('change',requireSite);requireSite();
 f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;b.textContent='Sender …';s.textContent='';s.className='';const values=new FormData(f);const body={name:values.get('name'),company:values.get('company'),email:values.get('email'),phone:values.get('phone'),message:values.get('message'),website:values.get('website'),fax:values.get('fax'),interests:values.getAll('interests')};
-try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Kunne ikke sende. Prøv igjen.');f.reset();requireSite();s.textContent='Takk! Vi har mottatt forespørselen din og tar kontakt.';}catch(err){s.className='error';s.textContent=err.message||'Kunne ikke sende. Prøv igjen.';}finally{b.textContent='Send forespørsel →';b.disabled=false;}});
+try{const r=await fetch('/api/kontakt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.ok)throw Error(j.error||'Kunne ikke sende. Prøv igjen.');f.reset();requireSite();s.textContent='Takk! Vi har mottatt forespørselen din og tar kontakt om neste steg.';}catch(err){s.className='error';s.textContent=err.message||'Kunne ikke sende. Prøv igjen.';}finally{b.textContent='Send forespørsel →';b.disabled=false;}});
 })();
 </script>
 </body>
