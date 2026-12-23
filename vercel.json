@@ -55,6 +55,14 @@
     {
       "source": "/demo/",
       "destination": "/demo/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/trafikk/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/trafikk/index.html"
     }
   ],
   "headers": [
@@ -73,6 +81,19 @@
     },
     {
       "source": "/henvendelser(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

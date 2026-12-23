@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0d26">
-<title>Trafikk – Sidefiks</title>
+<title>Admin · Trafikk – Sidefiks</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 4h28l16 16v40H10z' fill='%23ff5fa2'/%3E%3Cpath d='M38 4v16h16z' fill='%23c2306d'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -184,7 +184,7 @@ function devices(rows){
 }
 function login(msg){
   out.hidden=true;document.getElementById('inbox-link').hidden=true;
-  app.innerHTML='<form class="login"><div class="card"><h1>Logg inn</h1><p>Trafikken på alle sidene til Sidefiks, samlet på ett sted.</p><input type="password" name="pw" placeholder="Passord" autocomplete="current-password" required aria-label="Passord"><button class="go">Logg inn</button><p class="err" role="alert">'+esc(msg||'')+'</p></div></form>';
+  app.innerHTML='<form class="login"><div class="card"><h1>Sidefiks Admin</h1><p>Logg inn for å se trafikk på nettsidene og henvendelser.</p><input type="password" name="pw" placeholder="Passord" autocomplete="current-password" required aria-label="Passord"><button class="go">Logg inn</button><p class="err" role="alert">'+esc(msg||'')+'</p></div></form>';
   const f=app.querySelector('form');f.pw.focus();
   f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Logger inn …';try{await api('login',{method:'POST',body:{password:f.pw.value}});start();}catch(err){f.querySelector('.err').textContent=err.message;b.disabled=false;b.textContent='Logg inn';f.pw.select();}};
 }

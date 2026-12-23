@@ -2,7 +2,7 @@
 const root=location.pathname==='/'||location.pathname==='/index.html';
 const contact=root?'#kontakt':'/#kontakt';
 const home=root?'#top':'/';
-const links=[['Forsiden',home],['Funksjoner',root?'#admin':'/#admin'],['Se ekte eksempler','/demo/'],['Referanser',root?'#arbeid':'/#arbeid'],['Priser',root?'#priser':'/#priser'],['Gratis førsteutkast',contact]];
+const links=[['Forsiden',home],['Funksjoner',root?'#admin':'/#admin'],['Se ekte eksempler','/demo/'],['Referanser',root?'#arbeid':'/#arbeid'],['Priser',root?'#priser':'/#priser'],['Admin','/admin/'],['Gratis førsteutkast',contact]];
 function element(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 const menu=element('div',null,'sf-float-menu');
 const mb=element('button',null,'sf-menu-toggle');mb.type='button';mb.setAttribute('aria-label','Åpne meny');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-controls','sf-menu-pop');
