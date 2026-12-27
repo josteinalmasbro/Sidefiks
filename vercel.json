@@ -63,6 +63,14 @@
     {
       "source": "/admin/",
       "destination": "/trafikk/index.html"
+    },
+    {
+      "source": "/ribbe",
+      "destination": "/ribbe/index.html"
+    },
+    {
+      "source": "/ribbe/",
+      "destination": "/ribbe/index.html"
     }
   ],
   "headers": [
@@ -102,6 +110,15 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/ribbe(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
