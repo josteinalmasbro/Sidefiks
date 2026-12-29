@@ -45,23 +45,54 @@ $('filter').addEventListener('input',()=>{const q=norm($('filter').value);let co
 let history=[],busy=false;
 const append=(role,content,mode)=>{let b=document.createElement('div');b.className='bubble '+role;b.textContent=content;if(mode){let s=document.createElement('small');s.textContent=mode;b.append(s)}$('chatlog').append(b);$('chatlog').scrollTop=$('chatlog').scrollHeight};
 function safety(q){
- const s=String(q||'').toLowerCase().normalize('NFKC');
- const ambient=/(på\s+(?:kjøkken)?benken|kjøkkenbenken|på\s+(?:kjøkken)?bordet|uten\s+kjøling|romtemperatur|stå(?:tt|r|d)?\s+fremme|stå(?:tt|r|d)?\s+framme|lå\s+fremme|ligget\s+fremme|lunken|utenfor\s+kjøleskap|ikke\s+(?:i|på)\s+kjøleskap)/i.test(s);
- const outside=/(stå(?:tt|r|d)?\s+ute|lå\s+ute|ligget\s+ute|glem(?:te|t).{0,35}\bute\b)/i.test(s);
+ const s=String(q||'').toLowerCase().normalize('NFKC').replace(/\bhalvannen\b/g,'1,5').replace(/\b(en|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni|ti)\s+og\s+en\s+halv\b/g,(_,n)=>({en:1,ett:1,to:2,tre:3,fire:4,fem:5,seks:6,sju:7,syv:7,åtte:8,ni:9,ti:10}[n]+0.5).toString());
+ const ambient=/(på\s+(?:kjøkken)?benken|kjøkkenbenken|på\s+(?:kjøkken)?bordet|uten\s+kjøling|romtemperatur|(?:stå(?:tt|r|d)?|stod|sto|var)\s+fremme|(?:stå(?:tt|r|d)?|stod|sto|var)\s+framme|lå\s+fremme|ligget\s+fremme|lunken|utenfor\s+kjøleskap|ikke\s+(?:i|på)\s+kjøleskap)/i.test(s);
+ const outside=/((?:stå(?:tt|r|d)?|stod|sto|var)\s+ute|lå\s+ute|ligget\s+ute|glem(?:te|t).{0,35}\bute\b)/i.test(s);
  const cold=/(?:\bi\s+(?:(?:et|mitt|vårt)\s+)?(?:kjøleskap(?:et)?|kjøl(?:en)?)\b|\bpå\s+kjøl\b)/i.test(s)&&!/(?:ikke\s+(?:i|på)\s+(?:kjøleskap|kjøl)|glem(?:te|t).{0,40}(?:å\s+)?(?:sette|legge|putte).{0,20}(?:i|på)\s+kjøl)/i.test(s);
- const raw=/(?:tin(?:e|er|ing|es|t)|frossen|rå ribbe)/i.test(s)&&!/(ferdigstekt|rester|stekt ribbe)/i.test(s);
+ const raw=/(?:før\s+(?:jeg\s+)?(?:stekte|steikte|stekes|steking)|tin(?:e|er|ing|es|t)|frossen|rå ribbe)/i.test(s)&&!/(ferdigstekt|rester|stekt ribbe)/i.test(s);
  const elapsed=/(?:over|hele|all)\s+natt(?:a|en)?\b|hele\s+dagen|(?:siden|sia|sidan|frå|fra)\s+i\s+går|i\s+går\s+kveld|i\s+natt|flere\s+timer|(?:tre|fire|fem|seks|sju|syv|åtte|ni|ti|elleve|tolv)\s+timer/i.test(s);
  const durations=[...s.matchAll(/(\d+(?:[,.]\d+)?)\s*(?:timer?|t|hours?|h)\b/g)].map(m=>Number(m[1].replace(',','.')));
  const days=/(?:\b\d+(?:[,.]\d+)?\s*(?:dager?|døgn)\b|(?:et|ett|to|tre|fire|fem)\s+døgn)/i.test(s);const prolonged=elapsed||durations.some(n=>n>2)||(days&&(ambient||outside));
  const cookingOnly=/(?:i\s+(?:damp|steke)?ovnen|i\s+dampovn|på\s+grillen|damp(?:e|ing)|stek(?:e|ing)|steik(?:e|ing))/i.test(s)&&!/(?:kjøkken|glem(?:te|t)|romtemperatur|etter\s+stek|ferdigstekt|rester)/i.test(s); const storage=/(?:stå(?:tt|r|d)?|stod|sto|ligge(?:t|r)?|lå|vært|glem(?:te|t)|oppbevar|lagr|setter?|sette|hvile|kjøkken|romtemperatur|trygg|spise)/i.test(s);
  const briefMention=/(?:\b[1-5]?[0-9]\s*(?:minutter?|min)\b|kort\s+hvile)/i.test(s); const shortRest=briefMention&&!prolonged;
  const generic='Rett før servering kan ferdigstekt ribbe hvile kort, utildekket. Skal den spises senere, hold den ved minst 60 °C eller kjøl den raskt i mindre porsjoner fra 60 til 10 °C innen to timer, deretter i kjøleskap ved høyst 4 °C.';
+ // Parse hours consistently, grouping compound expressions and preserving decimal/range notation.
+ const durationHours=clause=>{
+  const nums={en:1,ett:1,et:1,to:2,tre:3,fire:4,fem:5,seks:6,sju:7,syv:7,åtte:8,ni:9,ti:10,elleve:11,tolv:12};
+  const val=x=>nums[x]??Number(x.replace(',','.'));
+  const scalar='(?:\\d+(?:[,.]\\d+)?|'+Object.keys(nums).join('|')+')';
+  const re=new RegExp('\\b('+scalar+')(?:\\s*[-–—]\\s*('+scalar+'))?\\s*(uker?|veker?|dager?|døgn|timer?|t|hours?|h|minutter?|min)\\b','gi');
+  const parts=[...clause.matchAll(re)].map(m=>({v:Math.max(val(m[1]),m[2]?val(m[2]):0)+(/\b(?:over|mer enn|mer enn ca)\s*$/.test(clause.slice(0,m.index))?1e-6:0),u:m[3],start:m.index,end:m.index+m[0].length}));
+  const hours=p=>p.v*(/^(?:uke|veke)/.test(p.u)?168:/^(?:dag|døgn)/.test(p.u)?24:/^min/.test(p.u)?1/60:1);
+  const rank=u=>/^(?:uke|veke)/.test(u)?3:/^(?:dag|døgn)/.test(u)?2:/^min/.test(u)?0:1;
+  const groups=[];for(const p of parts){const prev=groups.at(-1);if(prev&&/^(?:\s*|\s+og\s+)$/.test(clause.slice(prev.end,p.start))&&rank(prev.unit)>rank(p.u)){prev.h+=hours(p);prev.end=p.end;prev.unit=p.u;}else groups.push({h:hours(p),end:p.end,unit:p.u});}
+  return groups.map(x=>x.h);
+ };
+ const coldLoc=/(?:\bi\s+(?:(?:et|mitt|vårt)\s+)?(?:kjøleskap(?:et)?|kjøl(?:en)?)\b|\bpå\s+kjøl\b)/i;
+ const ambientLoc=/(på\s+(?:kjøkken)?benken|kjøkkenbenken|på\s+(?:kjøkken)?bordet|uten\s+kjøling|romtemperatur|(?:stå(?:tt|r|d)?|stod|sto|var)\s+fremme|(?:stå(?:tt|r|d)?|stod|sto|var)\s+framme|lå\s+fremme|ligget\s+fremme|lunken|utenfor\s+kjøleskap|ikke\s+(?:i|på)\s+kjøleskap)/i;
+ const cookLoc=/(?:i\s+(?:damp|steke)?ovnen|i\s+dampovn|på\s+grillen|(?:skal|bør|kan)\s+(?:jeg\s+)?(?:steke|steike|dampe|varme)|varmes\s+opp)/i;
+ const clauses=s.split(/[!?;]|\.(?!\d)|\b(?:og\s+)?deretter\b|\b(?:og\s+)?så(?=\s|$)|\s+og\s+(?=(?:(?:har|ble|sto|stod|lå|var|satte|ligget|står|etterpå|i|på)\b|\d+(?:[,.]\d+)?\s*(?:timer?|t|minutter?|min|dager?|døgn)\s+(?:i|på)(?=\s|$)))/i);
+ const timed=clauses.map(c=>({c,ambient:ambientLoc.test(c),cold:coldLoc.test(c)&&!/(?:ikke\s+(?:i|på)\s+(?:kjøleskap|kjøl)|utenfor\s+kjøleskap)/i.test(c),cook:cookLoc.test(c),h:durationHours(c)})).filter(x=>x.h.length&&(x.ambient||x.cold)&&!x.cook);
+ const ambientTimes=timed.filter(x=>x.ambient&&!x.cold).flatMap(x=>x.h);
+ const coldTimes=timed.filter(x=>x.cold&&!x.ambient).flatMap(x=>x.h);
+ const tooLongCold=coldTimes.some(n=>n>96);
+ const unsure=/(?:ikke\s+(?:stått|stå|stod|sto|ligget|lå|vært|var|oppbevart|på|i)|vet\s+ikke\s+om|usikker\s+på\s+om|kanskje|enten).{0,55}(?:benken|bordet|kjøl|romtemperatur|fremme|framme|ute)/i.test(s);
+ const clarify='Hvor lenge sto ribba faktisk uten kjøling, og hvor lenge sto den kaldt? Hvis den har stått lunken i flere timer eller kjølt lenger enn den generelle anbefalingen på 2–4 dager, bør den kastes. Oppvarming gjør ikke slik mat sikkert spiselig.';
+ if(unsure&&(ambient||cold||outside)&&storage)return clarify;
+ if(ambientTimes.some(n=>n>2))return 'Ikke spis ribba dersom den har stått i romtemperatur i mer enn omtrent to timer uten forsvarlig nedkjøling eller varmholding. Kast den hvis den har stått lunken så lenge. Oppvarming gjør ikke slik mat sikkert spiselig igjen.';
+ if(tooLongCold&&!raw)return 'Hvis dette gjelder ferdigstekt ribbe, er det lenger enn Mattilsynets generelle råd på 2–4 dager for kjølte rester. Jeg anbefaler å kaste ribba, ikke å forsøke å redde den ved oppvarming.';
+ if(cold&&!ambient&&!outside&&!raw&&coldTimes.length&&storage&&!cookingOnly)return 'Kjølte rester bør brukes innen 2–4 dager hvis de er kjølt raskt ned og oppbevart ved høyst 4 °C. Dette er ingen garanti for holdbarhet. Varm spiselige rester til over 70 °C i flere minutter.';
+ if(ambient&&cold&&storage&&timed.some(x=>x.ambient&&x.cold))return 'Hvor lenge sto ribba i romtemperatur før den ble satt i kjøleskapet, og hvor lenge har den stått kaldt? Ikke spis den hvis den sto lunken i flere timer eller kjølt lenger enn den generelle anbefalingen på 2–4 dager.';
+ if(ambient&&!cold&&!outside&&ambientTimes.length&&ambientTimes.every(n=>n<=2)&&!timed.some(x=>x.ambient&&x.cold)&&clauses.some(c=>cookLoc.test(c)&&durationHours(c).length)&&!clauses.some(c=>ambientLoc.test(c)&&/(?:natt|hele dagen|siden|sia|flere timer)/i.test(c)))return generic;
  if(ambient&&cold&&prolonged&&briefMention&&!durations.some(n=>n>2)&&!/(?:benken|bordet|romtemperatur|fremme|framme).{0,20}(?:over\s+natt|hele\s+natt|siden\s+i\s+går|sia\s+i\s+går)/i.test(s))return 'Hvis ribba bare hvilte kort før rask nedkjøling, og deretter sto kaldt ved høyst 4 °C over natta, er det normalt i orden. Hvis den derimot sto i romtemperatur i flere timer, bør du kaste den. Hvor lenge var den faktisk ute av kjøleskapet?';
  if(ambient&&prolonged)return 'Ikke spis ribba hvis den har stått i romtemperatur i flere timer eller over natta. Kast den; oppvarming kan ikke gjøre den sikkert spiselig igjen. Skal dette skje fremover, kjøl raskt ned og sett den kaldt i stedet.';
- if(outside&&(prolonged||/glem(?:te|t)/i.test(s)))return 'Hvis ribba ble glemt ute av kjøleskapet og sto i romtemperatur i flere timer eller over natta, bør du kaste den. Ikke prøv å redde den ved å varme den opp. Mener du utendørs i kulde, eller inne i romtemperatur? Temperaturen og tiden er avgjørende.';
+ if(outside&&(prolonged||durationHours(s).some(n=>n>2)||/glem(?:te|t)/i.test(s)))return 'Hvis ribba ble glemt ute av kjøleskapet og sto i romtemperatur i flere timer eller over natta, bør du kaste den. Ikke prøv å redde den ved å varme den opp. Mener du utendørs i kulde, eller inne i romtemperatur? Temperaturen og tiden er avgjørende.';
  if(raw&&(ambient||outside))return 'Tin rå ribbe i kjøleskap ved høyst 4 °C, på et brett eller i tett beholder. Ikke tin den på kjøkkenbenken. Hvis den alt har vært varm i lengre tid, ikke sats på at steking gjør den trygg.';
- if(cold&&!ambient&&!outside&&prolonged&&!raw)return 'Hvis ferdigstekt ribbe ble kjølt raskt ned og har vært i kjøleskap ved høyst 4 °C hele tiden, er én natt normalt innenfor oppbevaringsrådene. Bruk kjølte rester innen 2–4 dager, og varm dem til over 70 °C i flere minutter.';
- if(prolonged&&storage&&!ambient&&!outside&&!cold&&!cookingOnly)return 'Sto ribba i kjøleskapet ved høyst 4 °C, eller i romtemperatur? Hvis den har stått lunken på kjøkkenet i flere timer eller over natta, bør du kaste den. Oppvarming gjør ikke slik mat sikkert spiselig.';
+ if(cold&&!ambient&&!outside&&prolonged&&!raw){
+ if(/(?:over|hele|all)\s+natt(?:a|en)?\b|i\s+natt\b/.test(s)&&!durationHours(s).some(n=>n>24))return 'Hvis ferdigstekt ribbe ble kjølt raskt ned og har vært i kjøleskap ved høyst 4 °C hele tiden, er en natt normalt innenfor oppbevaringsrådene. Bruk kjølte rester innen 2–4 dager, og varm dem til over 70 °C i flere minutter.';
+ return 'Kjølte rester bør brukes innen 2–4 dager hvis de ble kjølt raskt ned og oppbevart ved høyst 4 °C. Hvor lenge har ribba faktisk stått kaldt?';
+ }
+ if((prolonged||durationHours(s).some(n=>n>2))&&storage&&!ambient&&!outside&&!cold&&!cookingOnly&&!/(?:i\s+frys(?:er(?:en)?|en)?\b|nedfryst|frosset)/i.test(s))return 'Sto ribba i kjøleskapet ved høyst 4 °C, eller i romtemperatur? Hvis den har stått lunken på kjøkkenet i flere timer eller over natta, bør du kaste den. Oppvarming gjør ikke slik mat sikkert spiselig.';
  if(ambient||outside||shortRest&&storage||/(matforgift|bakter|lunken)/i.test(s))return generic;
  return null;
 }
