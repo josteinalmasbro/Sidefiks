@@ -1,6 +1,7 @@
 'use strict';
 const root='/arbeid/eksempler/';
 const cases=[
+{key:'bakklandet',site:'Bakklandet Vinfestival',title:'Festivalnettside',group:'Nettsider',img:'../bakklandet.webp',desc:'Den ekte, offentlige festivalnettsiden med program, artistpresentasjoner, arena og billettlenker.',live:'https://bakklandetvinfestival.no/'},
 {key:'budget',site:'Vin i Vågen',title:'Festivalbudsjett',group:'Admin og drift',img:'vagen-budsjett.svg',desc:'Det faktiske budsjettverktøyet, med prognoser, hva-om-simulering, inntekts- og kostnadsfordeling. Verdier er skjult og grafene illustrative.',private:true,live:'https://www.vinivaagen.no/',liveText:'Besøk festivalens offentlige side'},
 {key:'tickets',site:'Vin i Vågen',title:'Live billettsalg',group:'Salg og booking',img:'vagen-billettsalg.svg',desc:'Oversikt per festivalkveld og kategori, med kobling til billettleverandørens rapporter. Inntekter, salgstall og private data er skjult.',private:true,live:'https://www.vinivaagen.no/'},
 {key:'traffic',site:'Sidefiks',title:'Trafikk og statistikk',group:'Statistikk',img:'sidefiks-trafikk.svg',desc:'Det virkelige trafikkdashbordet, som samler besøk, sidevisninger og utvikling for flere nettsteder. Tall er maskert, grafene har bare eksempeldata.',private:true},

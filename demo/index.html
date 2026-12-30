@@ -19,7 +19,25 @@ footer{border-top:1px solid var(--line);padding:32px 0 92px;color:var(--mute);fo
 </style>
 <script>try{history.scrollRestoration='manual'}catch(e){}window.addEventListener('pageshow',()=>{if(!location.hash)window.scrollTo({top:0,behavior:'instant'})});window.va=window.va||function(){(window.vaq=window.vaq||[]).push(Array.prototype.slice.call(arguments))};</script><script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="/assets/sidefiks-type.css">
-</head><body class="site-demo"><div class="wrap"><header class="mast"><a href="/" aria-label="Sidefiks, forsiden"><img src="/assets/logo/sidefiks-logo.svg" alt="Sidefiks"></a><div class="mast-right"><a href="/">Forsiden</a><a class="cta" href="/#kontakt">Gratis førsteutkast</a></div></header>
+<style>
+/* Match the public homepage navigation while leaving the demo content and mobile layout alone. */
+.desktop-only{display:none}
+@media (min-width:861px){
+  html{scroll-padding-top:82px}
+  body.site-demo>.wrap{padding-top:68px}
+  body.site-demo .mast{position:fixed;z-index:60;inset:0 0 auto;height:68px;padding:0 max(36px,calc((100% - 1260px)/2 + 42px));background:#151943f5;border-bottom:1px solid #ffffff20;box-shadow:0 6px 18px #11143f22;backdrop-filter:blur(14px)}
+  .mast-right{gap:clamp(14px,2vw,26px)}
+  .mast-right .desktop-only{display:inline-block}
+  .mast-right .current{color:var(--yellow)}
+  body.site-demo .sf-float-menu{display:none}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .mast img{width:112px}
+  .mast-right{gap:12px}
+  .mast-right a{font-size:13px}
+}
+</style>
+</head><body class="site-demo"><div class="wrap"><header class="mast"><a href="/" aria-label="Sidefiks, forsiden"><img src="/assets/logo/sidefiks-logo.svg" alt="Sidefiks"></a><nav class="mast-right" aria-label="Hovedmeny"><a href="/">Forsiden</a><a class="desktop-only" href="/#admin">Funksjoner</a><a class="desktop-only" href="/#arbeid">Referanser</a><a class="desktop-only" href="/#priser">Priser</a><a class="desktop-only current" href="#funksjoner" aria-current="page">Demo</a><a class="desktop-only" href="/admin/">Admin</a><a class="cta" href="/#kontakt">Gratis førsteutkast</a></nav></header>
 <section class="hero"><div><span class="pill"><span class="dot"></span> Ekte kundeprosjekter · faktiske funksjoner</span><h1>Se hva vi <em>faktisk har bygget.</em></h1><p>Nettsider, administrasjonsverktøy, trafikk, design og salg. Utforsk de virkelige løsningene Sidefiks har laget, ikke generiske modeller.</p><div class="hero-actions"><a class="btn primary" href="#funksjoner">Se ekte eksempler ↓</a><a class="btn" href="/#kontakt">Gratis førsteutkast innen 3 dager →</a></div><p class="honest">Skjermbilder fra innloggede løsninger er gjengitt fra originalt grensesnitt med eksempelinnhold og kundedata/tall skjult. Offentlige nettsider kan besøkes som vanlig.</p></div>
 <div class="hero-preview"><div class="hero-frame"><div class="frame-top"><b>Vin i Vågen · Admin</b><span class="frame-dots"><i></i><i></i><i></i></span></div><img src="/arbeid/eksempler/vagen-skjerminnhold.svg" alt="Faktisk skjermeditor fra Vin i Vågen med eksempeltekst"></div><div class="hero-frame second"><div class="frame-top"><b>11 Acoustics · Produkter</b><span class="frame-dots"><i></i><i></i><i></i></span></div><img src="/arbeid/eksempler/11acoustics-product.svg" alt="Faktisk offentlig produktpresentasjon på 11 Acoustics"></div></div></section>
 <main class="catalog" id="funksjoner"><div class="cat-head"><div><h2>Funksjoner i praksis.</h2><p id="count">Velg et eksempel for å se nærmere.</p></div><label class="search">⌕ <input type="search" id="search" aria-label="Søk i funksjonseksempler" placeholder="Søk etter funksjon"></label></div><div class="filters" id="filters" aria-label="Filtrer eksempler"></div><div class="grid" id="cards"></div>
