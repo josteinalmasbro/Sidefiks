@@ -282,6 +282,28 @@ a.from-price{text-decoration:none;transition:border-color .18s,background .18s}a
 <link rel="stylesheet" href="/assets/sidefiks-floating.css">
 <script defer src="/assets/sidefiks-floating.js"></script>
 <link rel="stylesheet" href="/assets/sidefiks-type.css">
+<style>
+/* Keep the desktop headline and portfolio artwork in their own columns. */
+@media (min-width:861px){
+  .hero>.wrap{max-width:1440px}
+  .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);min-height:0;padding:clamp(32px,4vh,52px) 0 clamp(44px,6vh,72px)}
+  .hero-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .hero h1{font-size:clamp(2.9rem,4.8vw,4.5rem);line-height:1.02;text-wrap:balance;max-width:100%}
+  .hero .norsk-badge{margin-bottom:18px}
+  .hero .free-offer{margin-top:20px}
+  .hero .from-price{margin-top:12px}
+  .hero .sub{margin-top:18px;font-size:clamp(1.05rem,1.35vw,1.2rem);max-width:44ch}
+  .hero .acts{margin-top:24px;gap:10px}
+  .hero .acts .btn{padding:12px 20px}
+  .hero .fan{width:100%;height:clamp(300px,34vw,505px);align-self:center;container-type:inline-size}
+  .hero .fan .ph{width:clamp(106px,34cqw,198px)}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .hero-grid{gap:24px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(2.8rem,4.9vw,3.5rem)}
+  .hero .acts .btn{padding:11px 16px}
+}
+</style>
 </head>
 <body class="site-home">
 
