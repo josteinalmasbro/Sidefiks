@@ -25,43 +25,8 @@ if (!ro) {
   addEventListener('scroll', () => { t = t || requestAnimationFrame(vipp); }, { passive: true }); addEventListener('resize', vipp); vipp();
 }
 
-/* Fadere som følger hverandre */
+/* Navn og farger til opptakssporene */
 const K = [['Kick', '#d92a2a'], ['Snare', '#d92a2a'], ['Bass', '#8b9a25'], ['Gitar', '#e0761a'], ['Vokal', '#d9459a'], ['Keys', '#1aa3a3'], ['Kor', '#d9459a'], ['Sax', '#3d6fd0']];
-const M = { foh: { c: '#e3121b', v: [.74, .7, .72, .62, .78, .58, .6, .55] }, mon: { c: '#c93686', v: [.42, .36, .5, .4, .88, .56, .68, .3] }, fx: { c: '#16906f', v: [.08, .46, .05, .3, .7, .38, .64, .52] } };
-let na = 'foh', anim = 0; const mut = K.map(() => false), vis = [...M.foh.v];
-const P = [[0, -90], [.07, -60], [.25, -30], [.5, -10], [.75, 0], [1, 10]];
-const dB = p => { if (p < .01) return '-∞'; const i = Math.max(1, P.findIndex(x => x[0] >= p)), a = P[i - 1], b = P[i], d = a[1] + (p - a[0]) / (b[0] - a[0]) * (b[1] - a[1]); return (d > .05 ? '+' : '') + d.toFixed(1); };
-const sl = i => `<div class="sl" role="slider" tabindex="0" data-i="${i}" aria-label="${K[i][0]}" aria-valuemin="0" aria-valuemax="100"><div class="hd"></div></div>`;
-$('#app').innerHTML = K.map(([n, c], i) => `<div class="st" style="--c:${c}">${sl(i)}<span class="nm">${n}</span><span class="db"></span></div>`).join('');
-$('#xt').innerHTML = K.map(([n, c], i) => `<div class="st" style="--c:${c}"><div class="kno"></div><span class="lcd"></span><button class="tst" aria-pressed="false" data-mute="${i}" aria-label="Mute ${n}">MUTE</button>${sl(i)}</div>`).join('');
-const A = [...$('#app').children], X = [...$('#xt').children];
-function tegn(i) {
-  const t = dB(vis[i]);
-  for (const s of [A[i], X[i]]) { s.style.setProperty('--p', vis[i].toFixed(4)); s.classList.toggle('mut', mut[i]); const r = s.querySelector('.sl'); r.setAttribute('aria-valuenow', Math.round(vis[i] * 100)); r.setAttribute('aria-valuetext', t + ' dB'); }
-  A[i].querySelector('.db').textContent = mut[i] ? 'MUTE' : t;
-  X[i].querySelector('.lcd').textContent = K[i][0] + '\n' + (mut[i] ? 'MUTE' : t);
-}
-const sett = (i, v) => { cancelAnimationFrame(anim); vis[i] = M[na].v[i] = Math.max(0, Math.min(1, v)); K.forEach((_, k) => { vis[k] = M[na].v[k]; tegn(k); }); };
-function bytt(m) {
-  na = m; $$('.velg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); $('.bord').style.setProperty('--mc', M[m].c); $('#app').style.setProperty('--mc', M[m].c);
-  cancelAnimationFrame(anim); const fra = [...vis], t0 = performance.now();
-  const steg = t => { let f = false; K.forEach((_, i) => { const u = ro ? 1 : Math.max(0, Math.min(1, (t - t0 - i * 35) / 420)), e = 1 - (1 - u) ** 3; if (u < 1) f = true; vis[i] = fra[i] + (M[m].v[i] - fra[i]) * e; tegn(i); }); if (f) anim = requestAnimationFrame(steg); };
-  anim = requestAnimationFrame(steg);
-}
-let rort = false;
-$$('.velg button').forEach(b => b.onclick = () => { rort = true; bytt(b.dataset.m); });
-$$('.tst').forEach(b => b.onclick = () => { const i = +b.dataset.mute; mut[i] = !mut[i]; b.setAttribute('aria-pressed', mut[i]); tegn(i); });
-$$('.sl').forEach(s => {
-  const i = +s.dataset.i; let off = 0;
-  const pos = e => { const r = s.getBoundingClientRect(); return 1 - (e.clientY - r.top - 12) / (r.height - 24); };
-  s.onpointerdown = e => { rort = true; s.setPointerCapture(e.pointerId); const p = pos(e); off = Math.abs(p - vis[i]) < .16 ? vis[i] - p : 0; sett(i, p + off); };
-  s.onpointermove = e => { if (s.hasPointerCapture(e.pointerId)) sett(i, pos(e) + off); };
-  s.onkeydown = e => { const d = { ArrowUp: .02, ArrowRight: .02, ArrowDown: -.02, ArrowLeft: -.02, PageUp: .1, PageDown: -.1 }[e.key]; if (d) { e.preventDefault(); rort = true; sett(i, vis[i] + d); } };
-});
-K.forEach((_, i) => tegn(i));
-/* Viser det fram av seg selv til noen tar over */
-if (!ro) { let syn = false; new IntersectionObserver(e => { syn = e[0].isIntersecting; }, { threshold: .4 }).observe($('.bord')); const r = ['mon', 'fx', 'foh']; let n = 0; const iv = setInterval(() => { if (rort) return clearInterval(iv); if (syn && !document.hidden) bytt(r[n++ % 3]); }, 3200); }
-
 /* Telefonen finner utstyret */
 { const s = $('#sok'), L = [...s.querySelectorAll('.gk'), s.querySelector('.klar')]; let T = [];
   const kjor = () => { T.forEach(clearTimeout); L.forEach(e => e.classList.remove('ok')); T = L.map((e, i) => setTimeout(() => e.classList.add('ok'), 900 + i * 750)); T.push(setTimeout(kjor, 9000)); };
