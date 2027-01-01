@@ -52,6 +52,11 @@ K.forEach((_, i) => tegn(i));
 /* Viser det fram av seg selv til noen tar over */
 if (!ro) { let syn = false; new IntersectionObserver(e => { syn = e[0].isIntersecting; }, { threshold: .4 }).observe($('.bord')); const r = ['mon', 'fx', 'foh']; let n = 0; const iv = setInterval(() => { if (rort) return clearInterval(iv); if (syn && !document.hidden) bytt(r[n++ % 3]); }, 3200); }
 
+/* Telefonen finner utstyret */
+{ const s = $('#sok'), L = [...s.querySelectorAll('.gk'), s.querySelector('.klar')]; let T = [];
+  const kjor = () => { T.forEach(clearTimeout); L.forEach(e => e.classList.remove('ok')); T = L.map((e, i) => setTimeout(() => e.classList.add('ok'), 900 + i * 750)); T.push(setTimeout(kjor, 9000)); };
+  if (ro) L.forEach(e => e.classList.add('ok')); else new IntersectionObserver(e => { if (e[0].isIntersecting) kjor(); else T.forEach(clearTimeout); }, { threshold: .3 }).observe(s); }
+
 /* Oppsettet */
 const led = (id, d, k = '') => `<g class="ut" data-d="${id}"><path class="led" d="${d}"/><path class="puls ${k}" d="${d}"/></g>`;
 const tx = (x, y, a, b = '') => `<text x="${x}" y="${y}" text-anchor="middle">${a}</text>` + (b ? `<text class="sm" x="${x}" y="${y + 20}" text-anchor="middle">${b}</text>` : '');

@@ -68,6 +68,29 @@ a{color:inherit}
 .foto2 img{border-radius:10px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
 .foto2 p{margin:16px 0 20px;color:#cfd0d4}
 .foto2 ul{list-style:none;padding:0}.foto2 li{padding:13px 0;border-top:1px solid var(--kant)}
+/* koble til */
+.finn{background:radial-gradient(70% 90% at 78% 45%,#1d7a42,#0000 75%),#0d3a20;padding:clamp(70px,9vw,120px) 0;overflow:clip}
+.finng{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.finn ol{list-style:none;padding:0;margin:36px 0 24px;counter-reset:n}
+.finn li{counter-increment:n;position:relative;padding:18px 0 18px 62px;border-top:1px solid #ffffff2e}
+.finn li::before{content:counter(n);position:absolute;left:0;top:10px;font-weight:800;font-stretch:118%;font-size:2.5rem;line-height:1.1}
+.finn li b{display:block;font-size:1.22rem;font-weight:750}.finn li span{display:block;margin-top:5px;max-width:50ch;color:#dcebe1}
+.merk{font-size:16px;color:#dcebe1}
+.to{position:relative;height:620px}
+.to .tlf{position:absolute;box-shadow:inset 0 0 0 1.5px #83868c,0 40px 70px -14px #03160acc}
+.to .bak{width:270px;right:0;top:0;transform:rotate(5deg)}.to .bak img{border-radius:35px;width:100%}
+.to .sok{width:310px;left:0;bottom:0}
+.sok>div{border-radius:35px;background:#111214;padding:26px 14px 18px;border-top:3px solid var(--rod)}
+.sh{font-weight:750;font-size:1.25rem;padding:0 4px 12px}
+.gk{display:grid;grid-template-columns:1fr auto;gap:1px 10px;background:#1b1e22;border-radius:9px;padding:13px 14px;margin-bottom:9px;font-size:16px;line-height:1.35;transition:background .4s,transform .4s}
+.gk b{font-weight:700}.gk span{grid-column:1;font-size:14px;color:#a9abb0;opacity:0;transition:opacity .4s}
+.gk em{grid-area:1/2/3/3;align-self:center;font-style:normal;font-weight:700;font-size:14px;color:#c9ccd1}
+.gk em::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#e8b23a;animation:blink .8s ease-in-out infinite alternate}
+.gk em::after{content:"Søker"}
+@keyframes blink{to{opacity:.25}}
+.gk.ok{background:#1d2b23}.gk.ok span{opacity:1}.gk.ok em{color:#62e08f}.gk.ok em::before{background:#3fd675;animation:none}.gk.ok em::after{content:attr(data-f)}
+.klar{margin-top:14px;padding:15px;border-radius:9px;text-align:center;font-weight:750;background:linear-gradient(#f0262e,#c00c14);opacity:0;transform:translateY(8px);transition:.4s}
+.klar.ok{opacity:1;transform:none}
 /* oppsett */
 .opp{padding:clamp(70px,9vw,130px) 0;color:var(--blekk);background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 3px),linear-gradient(100deg,#c5c8ca,#e2e3e3 40%,#cbcdcf 75%,#dcdddd)}
 .opp h2{max-width:20ch}
@@ -131,13 +154,13 @@ figcaption{position:relative;z-index:1;margin-top:20px;color:#cfd0d4}figcaption 
 .slutt h2{font-size:clamp(2.4rem,7vw,6rem)}.slutt p{margin:24px 0 32px;font-size:1.15rem}
 footer{padding:34px 0;background:#060607;color:#b4b6ba;font-size:15px}footer .inn{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}footer p{flex:1 1 380px}footer a{padding:10px 0}
 @media(max-width:860px){
- .nav nav{display:none}.topp2,.foto2,.oppl,.tur,.musg,.opt2{grid-template-columns:1fr}
+ .nav nav{display:none}.topp2,.foto2,.finng,.oppl,.tur,.musg,.opt2{grid-template-columns:1fr}
  .app,.xt{grid-template-columns:repeat(5,1fr)}.st:nth-child(n+6){display:none}
  .app{padding:7px;gap:4px}.xt{padding-inline:6px}.sl{height:170px}
  .foto2 img{aspect-ratio:1}.faar{min-height:0}
  .rigg{flex-direction:column;min-height:0;align-items:stretch;padding-top:54px}.rigg h2{max-width:none}.rigg img{position:static;width:100%;height:auto;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}.rigg div{padding:10px 0 30px;margin-top:-60px}
  .vis{display:none}.steg{display:grid;gap:60px;margin-top:40px}.steg article{min-height:0;opacity:1}.steg img{display:block;margin-top:22px;border-radius:8px;border:1px solid #3a3d42}
- .lyd{padding-bottom:20px}.tlf{width:min(300px,82%);margin:auto}
+ .to{height:580px;width:min(350px,100%);margin:auto}.to .tlf{width:min(280px,80%);margin:0}.to .bak{width:min(240px,68%)}.lyd{padding-bottom:20px}.tlf{width:min(300px,82%);margin:auto}
  .skj{margin-inline:-8px}.skj text{font-size:19px}.skj .sm{font-size:16.5px}
 }
 @media(max-width:420px){.qr{align-items:flex-start;flex-direction:column}}
