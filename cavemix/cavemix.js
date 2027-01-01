@@ -51,7 +51,7 @@ ${led('pi', 'M380 374V440', 'g')}${led('pi', 'M330 480H250V150H330', 'b')}${led(
 const T = {
   '00': ['Bare WING og appen', 'Nettbrettet snakker rett med mikseren. Koble til samme nett, så finner appen WING selv.', ['Full kontroll over FOH, effekter og busser', 'Opptak og virtuell lydsjekk', 'Musikerne styrer nivåene sine via QR']],
   '10': ['Med Raspberry Pi', 'Pi-en står i racket og regner ut egne monitormikser. Lyden går over USB til og fra WING.', ['EQ, kompressor, klang og delay per musiker', 'Alltid på, også når nettbrettet er lukket', 'Pausemusikk over Bluetooth', 'Styring fra PC og Mac i nettleseren']],
-  '01': ['Med X-Touch, uten Pi', 'X-Touch kobles til nettbrettet, som styrer WING. Du får ekte fadere uten noe ekstra i racket.', ['Åtte motorfadere pluss main', 'Navn og farger i displayene', 'Alt fra WING-oppsettet uten Pi']],
+  '01': ['Med X-Touch, uten Pi', 'X-Touch går via ruteren til nettbrettet, som styrer WING trådløst. Du får ekte fadere uten noe ekstra i racket.', ['Åtte motorfadere pluss main', 'Navn og farger i displayene', 'Alt fra WING-oppsettet uten Pi']],
   '11': ['Hele riggen', 'Pi-en holder orden på WING, X-Touch, nettbrett og telefoner samtidig. Alle viser det samme.', ['Motorfadere for FOH, monitor og effekter', 'EQ, kompressor, klang og delay per musiker', 'Pausemusikk over Bluetooth', 'Nettverket trenger ikke internett']],
 };
 const bPi = $('#bPi'), bXt = $('#bXt');
