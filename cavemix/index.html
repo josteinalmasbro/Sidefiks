@@ -53,6 +53,7 @@
         <li><b>FLIP</b> legger sendene på faderne.</li>
         <li><b>Hjulet</b> finjusterer det du sist tok i.</li>
         <li><b>MUTE og SOLO</b> lyser likt på pulten og i appen.</li>
+        <li><b>F1</b> tar appen og skjermen på WING til FOH, kanal 1–8.</li>
       </ul>
     </div>
   </div>
@@ -63,8 +64,8 @@
     <div>
       <h2>Koble til. Appen finner resten.</h2>
       <ol>
-        <li><b>Koble WING til ruteren</b><span>Nettbrettet eller telefonen skal være på samme nett. Det trenger ikke internett.</span></li>
-        <li><b>Åpne CaveMix</b><span>Appen søker opp mikseren og kobler seg til. Den ser også hvilken stageboks du har, hvor mange innganger den gir deg, og hvilket kort som står i WING.</span></li>
+        <li><b>Koble WING til ruteren</b><span>Nettbrettet eller telefonen skal være på samme nett. Det trenger ikke internett når dere spiller.</span></li>
+        <li><b>Åpne CaveMix</b><span>Appen søker med en gang og kobler seg til. Svarer ikke mikseren, tar den deg gjennom strøm, kabel og nett, ett spørsmål om gangen. Den ser også hvilken stageboks du har, hvor mange innganger den gir deg, og hvilket kort som står i WING.</span></li>
         <li><b>Si hvor mange dere er</b><span>Oppsettsguiden spør om antall kanaler og monitorer, navn og farger. Så er miksen klar.</span></li>
       </ol>
       <p class="merk">X-Touch kobler seg til av seg selv med USB. Går den over nettverk, skriver du inn adressen én gang.</p>
@@ -106,6 +107,7 @@
           <tr><th scope="row">Lytte på en monitormiks i nettbrettet</th><td>Nei</td><td>Ja</td></tr>
           <tr><th scope="row">X-Touch</th><td>Koblet til nettbrettet</td><td>Koblet til Pi-en eller nettverket</td></tr>
           <tr><th scope="row">Pausemusikk</th><td>Fra en inngang på WING</td><td>Også over Bluetooth</td></tr>
+          <tr><th scope="row">Nye versjoner</th><td>Installeres på nettbrettet</td><td>Ett trykk i innstillingene, så har alle skjermene den</td></tr>
           <tr><th scope="row">Bruk fra PC og Mac</th><td>Nei</td><td>Ja, i nettleseren</td></tr>
         </tbody></table></div>
     </details>
@@ -116,12 +118,14 @@
   <div class="inn"><h2>Alt WING kan, uten å lete</h2></div>
   <div class="inn tur">
     <div class="steg">
-      <article data-s="0"><h3>EQ du drar i</h3><p>Hele EQ-en ligger i kurven. Dra et punkt for frekvens og gain, dra hakene for Q. Lavkutt og høykutt har egne punkter og valgfri bratthet.</p><img loading="lazy" src="/cavemix/media/t_eq.webp" width="1680" height="1050" alt="EQ på vokalkanalen"></article>
-      <article data-s="1"><h3>Kompressorer med sjel</h3><p>WING har modeller av klassiske kompressorer. I CaveMix får de paneler med knotter, brytere og en VU-nål som viser hvor mye de jobber.</p><img loading="lazy" src="/cavemix/media/t_komp.webp" width="1680" height="1050" alt="Kompressor med VU-meter på skarptromma"></article>
-      <article data-s="2"><h3>FX-rack med fadere</h3><p>Sett inn en klang, skyv opp kanalene som skal dit, og bestem hvor returen går. Alt skjer i samme bilde, for PA og for hver monitor.</p><img loading="lazy" src="/cavemix/media/t_rack.webp" width="1680" height="1050" alt="FX-rack med hall og sends"></article>
-      <article data-s="3"><h3>Grafisk på main</h3><p>Main, busser og matrix har bare det du trenger der: parametrisk eller 31-bånds grafisk EQ, kompressor og limiter.</p><img loading="lazy" src="/cavemix/media/t_geq.webp" width="1680" height="1050" alt="31-bånds grafisk EQ på Main LR"></article>
+      <article data-s="0"><h3>EQ du drar i</h3><p>Hele EQ-en ligger i kurven. Dra et punkt for frekvens og gain, dra hakene for Q. Bak kurven ser du lyden i sanntid, så du finner frekvensen som plager deg.</p><img loading="lazy" src="/cavemix/media/t_eq.webp?2" width="1680" height="1050" alt="EQ på vokalkanalen"></article>
+      <article data-s="1"><h3>Kompressorer med sjel</h3><p>WING har modeller av klassiske kompressorer. I CaveMix får de paneler med knotter og en VU-nål som viser hvor mye de jobber. Alle har samme vippebryter: opp og grønt er på, ned og rødt er av.</p><img loading="lazy" src="/cavemix/media/t_komp.webp?2" width="1680" height="1050" alt="Kompressor med VU-meter på skarptromma"></article>
+      <article data-s="2"><h3>FX-rack med fadere</h3><p>Sett inn en klang, skyv opp kanalene som skal dit, og bestem hvor returen går. Alt skjer i samme bilde, for PA og for hver monitor.</p><img loading="lazy" src="/cavemix/media/t_rack.webp?2" width="1680" height="1050" alt="FX-rack med hall og sends"></article>
+      <article data-s="3"><h3>Sends på ekte fadere</h3><p>Monitorene og effektene ligger først, med masteren rett under. Sendene følger også med nederst mens du jobber med gate, EQ, kompressor og insert.</p><img loading="lazy" src="/cavemix/media/t_sends.webp?2" width="1680" height="1050" alt="Sends fra vokalkanalen til monitorer og effekter, med mastere under"></article>
+      <article data-s="4"><h3>Grafisk på main</h3><p>Main, busser og matrix har bare det du trenger der: parametrisk eller 31-bånds grafisk EQ, kompressor og limiter.</p><img loading="lazy" src="/cavemix/media/t_geq.webp?2" width="1680" height="1050" alt="31-bånds grafisk EQ på Main LR"></article>
+      <article data-s="5"><h3>Mastering til slutt</h3><p>Sett båndmaskin, EQ, enhancer og limiter rett på main, samlet i ett rack. Det settes inn avslått, så PA-en endrer seg først når du vipper bryteren.</p><img loading="lazy" src="/cavemix/media/t_master.webp?2" width="1680" height="1050" alt="Mastering-rack på Main LR"></article>
     </div>
-    <div class="vis" aria-hidden="true"><div class="pad"><img class="paa" src="/cavemix/media/t_eq.webp" alt=""><img loading="lazy" src="/cavemix/media/t_komp.webp" alt=""><img loading="lazy" src="/cavemix/media/t_rack.webp" alt=""><img loading="lazy" src="/cavemix/media/t_geq.webp" alt=""></div></div>
+    <div class="vis" aria-hidden="true"><div class="pad"><img class="paa" src="/cavemix/media/t_eq.webp?2" alt=""><img loading="lazy" src="/cavemix/media/t_komp.webp?2" alt=""><img loading="lazy" src="/cavemix/media/t_rack.webp?2" alt=""><img loading="lazy" src="/cavemix/media/t_sends.webp?2" alt=""><img loading="lazy" src="/cavemix/media/t_geq.webp?2" alt=""><img loading="lazy" src="/cavemix/media/t_master.webp?2" alt=""></div></div>
   </div>
 </section>
 
