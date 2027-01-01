@@ -3,6 +3,16 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ro = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Menyen: åpnes med knappen på telefon, og viser hvor på siden du er */
+{ const k = $('#mk'), m = $('#meny'), L = [...m.querySelectorAll('a')];
+  const sett = a => { k.setAttribute('aria-expanded', a); m.classList.toggle('aapen', a); };
+  k.onclick = () => sett(k.getAttribute('aria-expanded') !== 'true');
+  L.forEach(a => a.addEventListener('click', () => sett(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('aapen')) { sett(false); k.focus(); } });
+  addEventListener('pointerdown', e => { if (!e.target.closest('.nav')) sett(false); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) L.forEach(a => a.classList.toggle('her', !a.classList.contains('hj') && a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -65% 0px' });
+  $$('main > section').forEach(s => io.observe(s)); }
+
 /* Filmene går bare når de er synlige */
 const fio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .15 });
 $$('.film').forEach(v => { if (ro) v.controls = true; else fio.observe(v); });
