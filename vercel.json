@@ -65,6 +65,14 @@
       "destination": "/trafikk/index.html"
     },
     {
+      "source": "/cavemix",
+      "destination": "/cavemix/index.html"
+    },
+    {
+      "source": "/cavemix/",
+      "destination": "/cavemix/index.html"
+    },
+    {
       "source": "/ribbe",
       "destination": "/ribbe/index.html"
     },

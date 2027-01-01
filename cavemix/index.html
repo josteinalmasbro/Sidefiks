@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaveMix – hele lydbordet i hånda</title>
+<meta name="description" content="CaveMix styrer Behringer WING fra nettbrett og telefon. Musikerne mikser sin egen monitor, og X-Touch gir deg ekte motorfadere.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CaveMix – hele lydbordet i hånda">
+<meta property="og:description" content="Styr Behringer WING fra nettbrett og telefon. Med eller uten Raspberry Pi og X-Touch.">
+<meta property="og:url" content="https://www.sidefiks.no/cavemix">
+<meta property="og:image" content="https://www.sidefiks.no/cavemix/media/deling.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/cavemix/media/ikon.png">
+<link rel="preload" href="/cavemix/media/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cavemix/cavemix.css">
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+<header class="nav">
+  <a class="logo" href="#topp" aria-label="CaveMix, til toppen"><img src="/cavemix/media/mancave-studio.svg" alt="Mancave Studio" width="128" height="34"><b>CaveMix</b></a>
+  <nav aria-label="Innhold"><a href="#fadere">X-Touch</a><a href="#oppsett">Oppsett</a><a href="#lyden">Lyden</a><a href="#musikerne">Musikerne</a><a href="#opptak">Opptak</a></nav>
+</header>
+
+<main id="innhold">
+<section class="hero" id="topp">
+  <div class="lys" aria-hidden="true"></div>
+  <div class="hero-t">
+    <h1>Hele lydbordet i&nbsp;hånda</h1>
+    <p>CaveMix styrer Behringer WING fra nettbrett og telefon. Musikerne mikser sin egen monitor, og fysiske fadere følger med på alt du gjør.</p>
+    <div class="knapper"><a class="kn rod" href="#fadere">Ta i en fader</a><a class="kn" href="#oppsett">Se oppsettet</a></div>
+  </div>
+  <div class="scene">
+    <div class="pad" id="pad"><video class="film" muted loop playsinline preload="metadata" poster="/cavemix/media/film.webp" width="1280" height="800" aria-label="Film av CaveMix på nettbrett: fadere, EQ, kompressor og klang"><source src="/cavemix/media/film.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<section class="fad" id="fadere">
+  <div class="inn topp2">
+    <h2>Flytt én fader. Resten følger.</h2>
+    <p>Dra i appen eller på X-Touch. Velg så hva faderne skal styre, og se motorene gå på plass. Slik oppfører riggen seg også i virkeligheten.</p>
+  </div>
+  <div class="inn bord">
+    <div class="velg" role="group" aria-label="Hva faderne styrer">
+      <button data-m="foh" aria-pressed="true">FOH</button><button data-m="mon" aria-pressed="false">Ida sin monitor</button><button data-m="fx" aria-pressed="false">Send til klang</button>
+    </div>
+    <div class="app" id="app" aria-label="Fadere i appen"></div>
+    <div class="kabel" aria-hidden="true"><i></i><span>samme verdi begge veier</span><i></i></div>
+    <div class="xt" id="xt" aria-label="Fadere på X-Touch"></div>
+  </div>
+  <div class="inn foto2">
+    <figure><img loading="lazy" src="/cavemix/media/foto-xtouch.webp" width="867" height="1500" alt="X-Touch i grønt og rødt scenelys. Displayene viser EQ på knottene."></figure>
+    <div>
+      <h3>Navnene står i displayene</h3>
+      <p>X-Touch viser kanaler, busser og effekter med de samme navnene og fargene som i appen. Knottene er pan til vanlig, og blir EQ, kompressor, gain eller sends når du trenger det.</p>
+      <ul>
+        <li><b>SELECT</b> åpner kanalen på skjermen.</li>
+        <li><b>FLIP</b> legger sendene på faderne.</li>
+        <li><b>Hjulet</b> finjusterer det du sist tok i.</li>
+        <li><b>MUTE og SOLO</b> lyser likt på pulten og i appen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="opp" id="oppsett">
+  <div class="inn">
+    <h2>Start med en WING. Bygg på når du vil.</h2>
+    <div class="bryt" role="group" aria-label="Hva er med i riggen">
+      <span class="fast">WING + app</span>
+      <label><input type="checkbox" id="bPi" checked><i></i>Raspberry Pi</label>
+      <label><input type="checkbox" id="bXt" checked><i></i>X-Touch</label>
+    </div>
+    <div class="oppl">
+      <div class="skj" id="skj"></div>
+      <div class="faar" aria-live="polite"><h3 id="fT"></h3><p id="fP"></p><ul id="fL"></ul></div>
+    </div>
+    <details class="sml"><summary>Sammenlign med og uten Pi</summary>
+      <div class="tb"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Uten Pi</th><th scope="col">Med Pi</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fadere, EQ, dynamikk, effekter, DCA og matrix</th><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">Opptak og virtuell lydsjekk</th><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">Musikerne mikser selv via QR</th><td>Ja, nivåene i egen miks. Appen må være åpen</td><td>Ja, alltid på</td></tr>
+          <tr><th scope="row">Egen EQ, kompressor, klang og delay per musiker</th><td>Nei</td><td>Ja, i opptil seks mikser</td></tr>
+          <tr><th scope="row">Lytte på en monitormiks i nettbrettet</th><td>Nei</td><td>Ja</td></tr>
+          <tr><th scope="row">X-Touch</th><td>Koblet til nettbrettet</td><td>Koblet til Pi-en eller nettverket</td></tr>
+          <tr><th scope="row">Pausemusikk</th><td>Fra en inngang på WING</td><td>Også over Bluetooth</td></tr>
+          <tr><th scope="row">Bruk fra PC og Mac</th><td>Nei</td><td>Ja, i nettleseren</td></tr>
+        </tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="rigg"><img loading="lazy" src="/cavemix/media/foto-rigg.webp" width="1100" height="1279" alt="X-Touch oppå et flightcase med WING Rack, i rødt og grønt scenelys">
+  <div><h2>Laget på golvet, ikke ved et skrivebord</h2><p>CaveMix blir til på en ekte rigg hos Mancave Studio: WING Rack, stageboks, X-Touch og en Raspberry Pi 5. Det som er tungvint på scenen, blir rettet.</p></div>
+</section>
+
+<section class="lyd" id="lyden">
+  <div class="inn"><h2>Alt WING kan, uten å lete</h2></div>
+  <div class="inn tur">
+    <div class="steg">
+      <article data-s="0"><h3>EQ du drar i</h3><p>Hele EQ-en ligger i kurven. Dra et punkt for frekvens og gain, dra hakene for Q. Lavkutt og høykutt har egne punkter og valgfri bratthet.</p><img loading="lazy" src="/cavemix/media/t_eq.webp" width="1680" height="1050" alt="EQ på vokalkanalen"></article>
+      <article data-s="1"><h3>Kompressorer med sjel</h3><p>WING har modeller av klassiske kompressorer. I CaveMix får de paneler med knotter, brytere og en VU-nål som viser hvor mye de jobber.</p><img loading="lazy" src="/cavemix/media/t_komp.webp" width="1680" height="1050" alt="Kompressor med VU-meter på skarptromma"></article>
+      <article data-s="2"><h3>FX-rack med fadere</h3><p>Sett inn en klang, skyv opp kanalene som skal dit, og bestem hvor returen går. Alt skjer i samme bilde, for PA og for hver monitor.</p><img loading="lazy" src="/cavemix/media/t_rack.webp" width="1680" height="1050" alt="FX-rack med hall og sends"></article>
+      <article data-s="3"><h3>Grafisk på main</h3><p>Main, busser og matrix har bare det du trenger der: parametrisk eller 31-bånds grafisk EQ, kompressor og limiter.</p><img loading="lazy" src="/cavemix/media/t_geq.webp" width="1680" height="1050" alt="31-bånds grafisk EQ på Main LR"></article>
+    </div>
+    <div class="vis" aria-hidden="true"><div class="pad"><img class="paa" src="/cavemix/media/t_eq.webp" alt=""><img loading="lazy" src="/cavemix/media/t_komp.webp" alt=""><img loading="lazy" src="/cavemix/media/t_rack.webp" alt=""><img loading="lazy" src="/cavemix/media/t_geq.webp" alt=""></div></div>
+  </div>
+</section>
+
+<section class="mus" id="musikerne">
+  <div class="inn musg">
+    <div class="tlf"><video class="film" muted loop playsinline preload="none" poster="/cavemix/media/musiker.webp" width="480" height="976" aria-label="Film av musikerens miks på telefon"><source src="/cavemix/media/musiker.mp4" type="video/mp4"></video></div>
+    <div>
+      <h2>«Litt mer av meg selv, takk»</h2>
+      <p class="stor">Den setningen slipper du. Musikeren skanner en QR-kode og får sin egen monitormiks på telefonen. Ingen app, ingen innlogging.</p>
+      <p>Hver musiker styrer bare sin egen miks. FOH er låst for dem. Med Pi får de også egen EQ, kompressor, klang og delay på ørene.</p>
+      <div class="qr"><div id="qr"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR-kode til sidefiks.no/cavemix"><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM16 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg><span></span></div><p>Prøv koden. Den åpner denne siden på telefonen din, akkurat som musikerne åpner miksen sin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="opt" id="opptak">
+  <div class="inn">
+    <h2>Lydsjekk uten band</h2>
+    <p class="ing">Ta opp konserten på SD-kortene i WING. Neste gang spiller du opptaket tilbake gjennom de samme kanalene og setter lyden før bandet har kommet.</p>
+    <div class="band" id="band" aria-hidden="true"></div>
+    <div class="opt2">
+      <figure><div class="pad"><img loading="lazy" src="/cavemix/media/t_rec.webp" width="1113" height="834" alt="Opptaksvinduet med to SD-kort"></div><figcaption><b>Opptak.</b> Sikkerhetskopi på kort nummer to, og du ser hvor mye tid som er igjen.</figcaption></figure>
+      <figure><div class="pad"><img loading="lazy" src="/cavemix/media/t_pause.webp" width="1113" height="834" alt="Vinduet for pausemusikk"></div><figcaption><b>Pausemusikk.</b> Ett trykk toner ned scenen, muter den og toner inn musikken. Ett trykk til, og bandet er tilbake.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slutt">
+  <div class="inn"><h2>Kom og ta i den</h2>
+  <p>CaveMix testes nå på Android, iPhone og nettbrett sammen med WING Rack. Den er ikke i butikkene ennå. Ta kontakt med Mancave Studio hvis du vil se den i bruk.</p>
+  <a class="kn rod" href="#topp">Til toppen</a></div>
+</section>
+</main>
+<footer><div class="inn"><img src="/cavemix/media/mancave-studio.svg" alt="Mancave Studio" width="128" height="34"><p>CaveMix er et selvstendig prosjekt fra Mancave Studio og er ikke tilknyttet Behringer. WING og X-Touch er varemerker for sine eiere. Navnene i skjermbildene er oppdiktet.</p><a href="/">Siden ligger hos Sidefiks</a></div></footer>
+<script src="/cavemix/cavemix.js" defer></script>
+</body></html>
